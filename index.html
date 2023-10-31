@@ -3,200 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="style.css" rel="stylesheet" />
-    <link href="font/fontawesome-free-6.4.2/css/all.css" rel="stylesheet">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="X-UA-Compatible" content="IE=7" />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/384243f50c.js"
+      crossorigin="anonymous"
+    ></script>
     <title>Welcome to BookStore</title>
   </head>
   <body>
-    <div class="main">
-      <header class="header">
-    <!-- Begin Nav -->
-        <div class="grid">
-            <nav class="header__navbar">
-              <ul class="navbar-list">
-                <li class="navbar-item navbar-item--separate">
-                    <a href="" class="navbar-item-link">Trở thành Nhân viên BookStore</a></li>
-                <li class="navbar-item">Kết Nối 
-                    <a href="" class="navbar-item-link icon-fb">
-                        <i class="fa-brands fa-facebook"></i>
-                    </a>
-                    <a href="" class="navbar-item-link icon-tiktok">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
+    <div class="header-container">
+      <!-- Begin Contact & Option -->
+      <header class="user-header header">
+        <section class="header-conectivity header-group_container">
+          <ul class="header-contact">
+            <li class="header-contact_items">Trở thành Nhân Viên BookStore</li>
+            <li><span>| Kết nối</span></li>
+            <li class="header-contact_items"><i class="fa-brands fa-facebook"></i></li>
+            <li class="header-contact_items"><i class="fa-brands fa-tiktok"></i></li>
+          </ul>
+          <!--  -->
+          <ul class="header-option">
+            <li class="header-option_items">
+              <i class="fa-regular fa-bell"></i> Thông báo
+            </li>
+            <li class="header-option_items">
+              <i class="fa-sharp fa-regular fa-circle-question"></i> Hỗ trợ
+            </li>
+            <li class="header-option_items">
+              <button class="header-account"><i class="fa-regular fa-user"></i> Tài khoản</button>
+            </li>
+            <!-- Login with Js -->
+            <li class="header-option_items header-user">
+              <i class="fa-solid fa-circle-user"></i>
+              <span id="user-name">AbcXyz</span>
+              <ul class="user-list">
+                <li class="user-items">
+                  <button class="user-items-button">Đăng Xuất</button>
                 </li>
               </ul>
-              <ul class="navbar-list">
-                <li class="navbar-item">
-                  <a href="" class="navbar-item-link"><i class="fa-regular fa-bell"></i> Thông Báo</a>
-                </li>
-                <li class="navbar-item">
-                  <a href="" class="navbar-item-link"><i class="fa-sharp fa-regular fa-circle-question"></i> Hỗ Trợ</a>
-                </li>
-                <li class="navbar-item">
-                  <a href="" class="navbar-item-link "><i class="fa-regular fa-user"></i> Tài Khoản</a>
-                  <ul class="subnav--User">
-                    <li><a href="#">Đăng Nhập</a></li>
-                    <li><a href="#">Đăng Ký</a></li>
-                  </ul>
-                </li>
+            </li>
 
-                <!-- Xử lý lúc đã login vào -->
-                <!-- <li class="navbar-item navbar-user">
-                    <i class="fa-solid fa-circle-user .navbar-user-img"></i>
-                    <span class="navbar-user-name">Thụy An</span>
-                    <ul class="navbar-user-menu">
-                        <li class="navbar-user-item">
-                            <a href="">Tài khoản</a>
-                        </li>
-                        <li class="navbar-user-item">
-                            <a href="">Giảm giá</a>
-                        </li>
-                        <li class="navbar-user-item navbar-user-item--separate">
-                            <a href="">Đăng xuất</a>
-                        </li>
-                    </ul>
-                </li> -->
-              </ul>
-            </nav>
-
-    <!-- Begin Header with Search-->
-            <div class="header__container">
-              <div class="header__logo">
-                <a href="/" class="header__logo-link">
-                    <i class="fa-solid fa-store"></i>BookStore
-                </a>
-              </div>
-              <div class="header__search">
-                <input type="text" class="header__search-input" placeholder="Tìm kiếm loại sách bạn yêu thích">
-                <button class="header__search-btn"><i class="header__search-icon-btn fa-solid fa-magnifying-glass"></i></button>
-            </div>
-              <div class="header__cart">
-                    <a href="" class="header__cart-icon"> <i class="fa-solid fa-cart-shopping"></i></a> 
-                </div>
-            </div>
-
-            <!-- Begin Navbar Menu -->
-    </div>
-</header>
-    <div class="grid">
-        <nav class="navbar__menu grid">
-            <ul class="navbar__menu-list">
-                <li class="navbar__menu-item">
-                    <a href="/Webteam/">Trang Chủ</a></li>
-                <li class="navbar__menu-item">
-                    <a href="">Giới Thiệu</a></li>
-                <li class="navbar__menu-item">
-                    <a href="">Sản Phẩm</a></li>
-                <li class="navbar__menu-item">
-                    <a href="">Dịch Vụ</a></li>
-                <li class="navbar__menu-item">
-                    <a href="">Liên Hệ</a></li>
-            </ul>
-        </nav>
-    </div>
-    <div class="slider">
+          </ul>
+        </section>
+        <!-- Begin Logo & Search -->
+        <section class="header-utility header-group_container">
+          <button class="header-utility_icon header-utility_logo">
+            <i class="fa-solid fa-store"></i>BookStore
+          </button>
+          <div class="header-utility_search">
+            <input type="text" name="" class="header-search_input" placeholder="Tìm kiếm loại sách bạn yêu thích"/>
+            <button type="button" class="header-search_search header-utility_icon">
+              <i class="header__search-icon-btn fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+          <button class="header-utility_icon header-utility_cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </section>
+      </header>
     </div>
 
+      <!-- Begin Nav -->
+      <nav class="nav-container">
+        <button class="nav-button">Trang chủ</button>
+        <button class="nav-button">Giới thiệu</button>
+        <button class="nav-button">Sản phẩm</button>
+        <button class="nav-button">Dịch vụ</button>
+        <button class="nav-button">Liên hệ</button>
+      </nav>
 
-      <div class="container"></div>
 
-      <footer class="footer"></footer>
-    </div>
   </body>
-
-
-
-
-  <!-- thành phần chung nền đen Modal OverPlay -->
-<!--   <div class="modal">
-    <div class="modal__overplay"></div>
-    <div class="modal__body"> -->
-            <!-- Register form  -->
-            <!-- <div class="auth-form">
-                <div class="auth-form__container">
-                    <div class="auth-form__header">
-                        <h3 class="auth-form__heading">Đăng Ký</h3>
-                        <button class="auth-form__switch-btn">Đăng nhập</button>
-                    </div>
-                    <div class="auth-form__form">
-                        <div class="auth-form__group">
-                            <input type="text" class="auth-form__input" placeholder="Tên đăng nhập...">
-                            <input type="password" class="auth-form__input" placeholder="Mật Khẩu...">
-                            <input type="password" class="auth-form__input" placeholder="Nhập Lại Mật Khẩu...">
-                        </div>
-                    </div>
-                    <div class="auth-form__controls">
-                        <button class="btn btn--primary">ĐĂNG KÝ</button>
-                    </div>
-                    <div class="auth-form__or">
-                        <div class="auth-form__or-ize"></div>
-                        <p class="auth-form__or-text">HOẶC</p>
-                        <div class="auth-form__or-ize"></div>
-                    </div>
-                    <div class="auth-form__social">
-                        <button  class="auth-form__social-fb btn">
-                            <i class="fa-brands fa-square-facebook"></i>
-                             Facebook
-                        </button>
-                        <button  class="auth-form__social-gg btn">
-                            <i class="fa-brands fa-google"></i>
-                             Google
-                        </button>
-                    </div>
-                    <div class="auth-form__aside">
-                        <p class="auth-form__policy-text">
-                            Bằng việc đăng kí, bạn đã đồng ý với BookStore về 
-                            <a href="" class="auth-form__text-link">Điều Khoản Dịch vụ</a> & 
-                            <a href="" class="auth-form__text-link">Chính Sách bảo mật</a>
-                        </p>
-                    </div>
-                    
-                </div>
-            </div> -->
-            <!-- Login form  -->
-            <!-- <div class="auth-form">
-                <div class="auth-form__container">
-                    <div class="auth-form__header">
-                        <h3 class="auth-form__heading">Đăng Nhập</h3>
-                        <button class="auth-form__switch-btn">Đăng Ký</button>
-                    </div>
-                    <div class="auth-form__form">
-                        <div class="auth-form__group">
-                            <input type="text" class="auth-form__input" placeholder="Tên Đăng Nhập...">
-                            <input type="password" class="auth-form__input" placeholder="Mật Khẩu...">
-                        </div>
-                    </div>
-                    <div class="auth-form__controls">
-                        <button class="btn btn--primary">ĐĂNG NHẬP</button>
-                    </div>
-                    <div class="auth-form__or">
-                        <div class="auth-form__or-ize"></div>
-                        <p class="auth-form__or-text">HOẶC</p>
-                        <div class="auth-form__or-ize"></div>
-                    </div>
-                    <div class="auth-form__social">
-                        <button  class="auth-form__social-fb btn">
-                            <i class="fa-brands fa-square-facebook"></i>
-                            <span class="auth-form__social-tittle">Đăng Nhập Với Facebook</span>
-                        </button>
-                        <button  class="auth-form__social-gg btn">
-                            <i class="fa-brands fa-google"></i>
-                            <span class="auth-form__social-tittle">Đăng Nhập Với Google</span>
-                            
-                        </button>
-                    </div>
-                    <div class="auth-form__aside">
-                        <div class="auth-form__help">
-                            <a href="" class="auth-form__help-link help-forgot">Quên Mật Khẩu</a>
-                            <span class="auth-form__help-separate"></span>
-                            <a href="" class="auth-form__help-link help-needhelp">Cần Trợ Giúp?</a>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div> -->
-<!--         </div>
-    </div> -->
-
-  </div>
 </html>
