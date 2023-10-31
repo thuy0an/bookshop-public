@@ -100,8 +100,9 @@
     cursor: pointer;
   }
   /* User */
-  .header-option_items.user-list {
+  .header-user{
     position: relative;
+    display: none;
   }
 
   .user-list{
@@ -110,10 +111,10 @@
 
   .user-items-button {
     position: absolute;
-    margin-top: 0.2rem;
     background-color: #fff;
     border-radius: 8px;
-    font-size: 1rem;
+    margin-top: 4px;
+    font-size: 0.9rem;
     padding: 4px;
   }
 
