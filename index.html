@@ -13,67 +13,24 @@
     <title>Welcome to BookStore</title>
   </head>
   <body>
-    <div class="header-container">
+    <div class=" header-container_admin">
       <!-- Begin Contact & Option -->
-      <header class="user-header header">
-        <section class="header-conectivity header-group_container">
-          <ul class="header-contact">
-            <li class="header-contact_items">Trở thành Nhân Viên BookStore</li>
-            <li><span>| Kết nối</span></li>
-            <li class="header-contact_items"><i class="fa-brands fa-facebook"></i></li>
-            <li class="header-contact_items"><i class="fa-brands fa-tiktok"></i></li>
-          </ul>
-          <!--  -->
-          <ul class="header-option">
-            <li class="header-option_items">
-              <i class="fa-regular fa-bell"></i> Thông báo
-            </li>
-            <li class="header-option_items">
-              <i class="fa-sharp fa-regular fa-circle-question"></i> Hỗ trợ
-            </li>
-            <li class="header-option_items">
-              <button class="header-account"><i class="fa-regular fa-user"></i> Tài khoản</button>
-            </li>
-            <!-- Login with Js -->
-            <li class="header-option_items">
-              <i class="fa-solid fa-circle-user"></i>
-              <span id="user-name">AbcXyz</span>
-              <ul class="user-list">
-                <li class="user-items">
-                  <button class="user-items-button">Đăng Xuất</button>
-                </li>
-              </ul>
-            </li>
-
-          </ul>
-        </section>
-        <!-- Begin Logo & Search -->
-        <section class="header-utility header-group_container">
-          <button class="header-utility_icon header-utility_logo">
-            <i class="fa-solid fa-store"></i>BookStore
-          </button>
-          <div class="header-utility_search">
-            <input type="text" name="" class="header-search_input" placeholder="Tìm kiếm loại sách bạn yêu thích"/>
-            <button type="button" class="header-search_search header-utility_icon">
-              <i class="header__search-icon-btn fa-solid fa-magnifying-glass"></i>
-            </button>
-          </div>
-          <button class="header-utility_icon header-utility_cart">
-            <i class="fa-solid fa-cart-shopping"></i>
-          </button>
-        </section>
+      <header class="header admin-header">
+        <h1 class="admin_nav-label">Bookshop Management</h1>
       </header>
     </div>
-
-      <!-- Begin Nav -->
-      <nav class="nav-container">
-        <button class="nav-button">Trang chủ</button>
-        <button class="nav-button">Giới thiệu</button>
-        <button class="nav-button">Sản phẩm</button>
-        <button class="nav-button">Dịch vụ</button>
-        <button class="nav-button">Liên hệ</button>
-      </nav>
-
-
+  
+    <main class="user-main admin-main">
+      <section class="sidenav-admin">
+        <button class="sidenav-option option-product">Pending Orders</button>
+        <button class="sidenav-option option-orders">Manage Product</button>
+        <button class="sidenav-option option-statistics">Statistics</button>
+      </section>
+      <section class="option-container">
+        <div class="book-container">
+          
+        </div>
+      </section>
+    </main>
+    <script src="main.js"></script>
   </body>
-</html>
