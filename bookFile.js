@@ -1,6 +1,6 @@
 
 
- const bookList=new Array([ {
+ const bookList=new Array( {
         name:"Giải thích ngữ pháp tiếng Anh",
         author:"M.L Hương",
         price:59,
@@ -469,5 +469,5 @@
         type:"psychology",
         id:51
     }
-    ]);
+    );
 export {bookList};
