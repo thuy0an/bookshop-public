@@ -41,7 +41,7 @@ prevSliderBtn.addEventListener("click", () => {
   else active--;
   reloadSlider();
 });
-
+//
 const customerList = new Map();
 let currentCustomer = {
   name: "thai",
@@ -53,11 +53,58 @@ const cartList = new Map();
 const favoriteList = new Map();
 const orderList = new Map();
 const adminManageContainer = document.querySelector(".admin-manage_container");
-const bookBtnCartList = document.querySelectorAll(".book-cart");
+let bookBtnCartList;
 const btnManageProduct = document.querySelector(".admin-product");
 const btnPendingOrders = document.querySelector(".admin-orders");
 const btnStatistics = document.querySelector(".admin-statistics");
-// cart= set([])
+const reccomendContainer = document.querySelector(".recommend-book_container");
+const addEventBtnBookCart = () => {
+  bookBtnCartList.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const bookId = btn.getAttribute("id");
+      addToCart(bookList[bookId.slice(5 - bookId.length)]);
+    });
+  });
+};
+
+const displayStar = (rating) => {
+  let star = "";
+  for (let i = 0; i < rating; i++) star += "⭐";
+  return star;
+};
+const insertBook = (parent) => {
+  for (let i = 0; i < 10; i++) {
+    const html = `
+    <div class="book-outer_container">
+    <div class="book-inner_container">
+      <img
+        src="${bookList[i].url}"
+        alt=""
+        class="book-img"
+        width="200px"
+        height="250px"
+      />
+      <h1 class="book-name">${bookList[i].name}</h1>
+      <p class="book-author">
+        <small><i>${bookList[i].author}</i></small>
+      </p>
+      <p class="book-rating">${displayStar(bookList[i].rating)}</p>
+      <p class="book-price">${bookList[i].price}</p>
+      <div class="book-interaction">
+      <button class="book-favorite book-btn" id="book-${bookList[i].id}">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <button class="book-cart book-btn" id="book-${bookList[i].id}">
+        <i class="fa-solid fa-cart-plus"></i>
+      </button>
+    </div>
+    </div>
+    </div>
+      `;
+    parent.insertAdjacentHTML("beforeend", html);
+  }
+};
+
 const addToCart = (book) => {
   if (!cartList.has(currentCustomer.id)) {
     const set = new Set();
@@ -82,46 +129,57 @@ const addToCart = (book) => {
   console.log(cartList.get(currentCustomer.id));
 };
 
-const addEventBtnBookCart = () => {
-  bookBtnCartList.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const bookId = btn.getAttribute("id");
-      addToCart(bookList[bookId.slice(5 - bookId.length)]);
-    });
-  });
-};
 const addToOrder = () => {
   const customerCart = cartList.get(currentCustomer.id);
+  const customerOrder = orderList.get(currentCustomer.id);
   const order = {
     id: "",
     date: "",
     total: 0,
     bookArr: [],
   };
- if(!customerCart) return;
- if(!orderList.has(currentCustomer.id)){
-    const orderArr=new Array();
-  order.id=0;
-  // orderDate=
-  order.books=customerCart;
-  order.total=calcTotalOrder(order.books);
-  orderArr.push(order);
- }else{
-  const customerOrderArr=orderList.get(currentCustomer.id);
-  const customerOrder={};
-  cus
- }
+  order.bookArr = customerCart;
+  order.total = calcTotalOrder(customerCart);
+  order.date = new Intl.DateTimeFormat("vi-VN", {
+    second: "2-digit",
+    minute: "2-digit",
+    hour: "2-digit",
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+  }).format(new Date());
+  if (!customerCart) return;
+  if (!orderList.has(currentCustomer.id)) {
+    const orderArr = new Array();
+    order.id = 0;
+    orderArr.push(order);
+    orderList.set(currentCustomer.id, orderArr);
+  } else {
+    customerOrder.push(order);
+    order.id = customerOrder.length - 1;
+  }
+  console.log(orderList);
 };
 const calcTotalOrder = (bookSet) => {
-  const books=Array.from(bookSet);
-  return books.reduce((total, book) => {
-    total += book.price;
-  }, 0);
+  const books = Array.from(bookSet);
+  const total = books.reduce((accumulator, book) => 
+     accumulator+= book.price
+  , 0);
+  return total;
 };
 document.querySelector(".header-utility_cart").addEventListener("click", () => {
   addToOrder();
 });
-addEventBtnBookCart(); // const displayManageProduct = () => {
+
+const onload1 = () => {
+  insertBook(reccomendContainer);
+  setTimeout(() => {
+    bookBtnCartList = document.querySelectorAll(".book-cart");
+    addEventBtnBookCart();
+  }, 1000);
+};
+onload1();
+// const displayManageProduct = () => {
 // orderList.forEach((bookArr, customerId) => {
 //     const parentHtml = `<div class="customer-order_container-${customerId} customer-order_container">Customer id ${customerId}</div>`;
 //     optionContainer.insertAdjacentHTML("beforeend", html);
@@ -153,12 +211,7 @@ addEventBtnBookCart(); // const displayManageProduct = () => {
 //         .querySelector(`.customer-order_container-${key}`)
 //         .insertAdjacentHTML("beforeend", html);
 //     });
-orderList.set();
-const displayStar = (rating) => {
-  let star = "";
-  for (let i = 0; i < rating; i++) star += "⭐";
-  return star;
-};
+
 // const checkOrderList = () => {
 //   if (orderList.size > 0)
 //     orderList.forEach((value, customerId) => {
@@ -181,7 +234,4 @@ const displayStar = (rating) => {
 // };
 
 //
-
-const map = new Map();
-map.set(1, 1);
-console.log("new", map.keys());
+console.log(bookList[0].id);
