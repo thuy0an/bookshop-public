@@ -1,5 +1,5 @@
 import { bookList } from "./bookFile.js";
-
+console.log(bookList);
 // Js for slider
 const sliderList = document.querySelector(".slider-list");
 const sliderItems = document.querySelectorAll(".slider-item");
@@ -43,29 +43,35 @@ prevSliderBtn.addEventListener("click", () => {
 });
 
 const customerList = new Map();
-let currentCustomer = {
-  name: "thai",
-  username: "thaikid204",
-  pass: 123,
-  id: 0,
-};
+const orderList = new Map();
 const cartList = new Map();
 const favoriteList = new Map();
-const orderList = new Map();
-const adminManageContainer = document.querySelector(".admin-manage_container");
-const bookBtnCartList = document.querySelectorAll(".book-cart");
-const btnManageProduct = document.querySelector(".admin-product");
-const btnPendingOrders = document.querySelector(".admin-orders");
-const btnStatistics = document.querySelector(".admin-statistics");
-// cart= set([])
-const addToCart = (book) => {
-  if (!cartList.has(currentCustomer.id)) {
+const btnManageProduct = document.querySelector(".option-product");
+const btnPendingOrders = document.querySelector(".opntion-orders");
+const btnStatistics = document.querySelector(".option-statistics");
+const optionContainer = document.querySelector(".option-container");
+const btnCartList = document.querySelectorAll(".book-cart");
+const addEventBtnCart = () => {
+  btnCartList.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const bookId = btn.getAttribute("id").slice(-1);
+      addToCart(bookList[bookId], currentCustomer.id);
+    });
+  });
+};
+const displayStar = (rating) => {
+  let star = "";
+  for (let i = 0; i < rating; i++) star += "⭐";
+  return star;
+};
+const addToCart = (book, customerId) => {
+  if (!cartList.has(customerId)) {
     const set = new Set();
     book.quantity = 1;
     set.add(book);
-    cartList.set(currentCustomer.id, set);
+    cartList.set(customerId, set);
   } else {
-    const cartValue = cartList.get(currentCustomer.id);
+    const cartValue = cartList.get(customerId);
     const oldSize = cartValue.size;
     cartValue.add(book);
     if (oldSize === cartValue.size) {
@@ -76,56 +82,38 @@ const addToCart = (book) => {
       });
     } else {
       book.quantity = 1;
-      cartList.get(currentCustomer.id).add(book);
+      cartList.get(customerId).add(book);
     }
   }
-  console.log(cartList.get(currentCustomer.id));
 };
 
-const addEventBtnBookCart = () => {
-  bookBtnCartList.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const bookId = btn.getAttribute("id");
-      addToCart(bookList[bookId.slice(5 - bookId.length)]);
-    });
-  });
+const addToOrder = (customerId, date) => {
+  const customerCart = customerId.get(customerID);
+  if (!orderList.has(customerId)) {
+    const obj = {
+      id: "",
+      array: "",
+    };
+    const array = new Array();
+    array.push(customerCart);
+    obj.id = array.length - 1;
+    obj.array = array;
+    orderList.set(customerId, obj);
+  } else {
+    const orderValue = orderList.get(customerId);
+    orderValue.array.push(customerCart);
+    orderValue.id = orderValue.array.length - 1;
+  }
 };
-const addToOrder = () => {
-  const customerCart = cartList.get(currentCustomer.id);
-  const order = {
-    id: "",
-    date: "",
-    total: 0,
-    bookArr: [],
-  };
- if(!customerCart) return;
- if(!orderList.has(currentCustomer.id)){
-    const orderArr=new Array();
-  order.id=0;
-  // orderDate=
-  order.books=customerCart;
-  order.total=calcTotalOrder(order.books);
-  orderArr.push(order);
- }else{
-  const customerOrderArr=orderList.get(currentCustomer.id);
-  const customerOrder={};
-  cus
- }
-};
-const calcTotalOrder = (bookSet) => {
-  const books=Array.from(bookSet);
-  return books.reduce((total, book) => {
-    total += book.price;
-  }, 0);
-};
-document.querySelector(".header-utility_cart").addEventListener("click", () => {
-  addToOrder();
-});
-addEventBtnBookCart(); // const displayManageProduct = () => {
-// orderList.forEach((bookArr, customerId) => {
-//     const parentHtml = `<div class="customer-order_container-${customerId} customer-order_container">Customer id ${customerId}</div>`;
-//     optionContainer.insertAdjacentHTML("beforeend", html);
-//     orderList.forEach((book) => {
+addEventBtnCart();
+// const displayManageProduct = () => {
+//   orderList.forEach((bookArr, key) => {
+//     const html = `<div class="customer-order_container-${key} customer-order_container">Customer id ${key}</div>`;
+//     const orderedBookArr = new Map();
+//     document
+//       .querySelector(".option-container")
+//       .insertAdjacentHTML("beforeend", html);
+//     bookArr.forEach((book) => {
 //       if (orderedBookArr.has(`${book.name}`))
 //         orderedBookArr.set(
 //           `${book.name}`,
@@ -153,35 +141,7 @@ addEventBtnBookCart(); // const displayManageProduct = () => {
 //         .querySelector(`.customer-order_container-${key}`)
 //         .insertAdjacentHTML("beforeend", html);
 //     });
-orderList.set();
-const displayStar = (rating) => {
-  let star = "";
-  for (let i = 0; i < rating; i++) star += "⭐";
-  return star;
-};
-// const checkOrderList = () => {
-//   if (orderList.size > 0)
-//     orderList.forEach((value, customerId) => {
-//       const parentHtml = `<div class="customer-order-${customerId} customer-order_container">Customer id ${customerId}</div>`;
-//      adminManageContainer.insertAdjacentElement("beforeend", parentHtml);
-//       const parentDom = document.querySelector(`.customer-order-${customerId}`);
-//       const bookArr = value.array;
-//       bookArr.forEach((book) => {
-//         const childHtml = `<div class="book-container_order">
-//         <p class="book-name">${book.name}</p>
-//         <p class="book-author">
-//           <small><i>${book.author}</i></small>
-//         </p>
-//         <p class="book-price">${book.price}</p>
-//       </div>
-//       `;
-//         parentDom.insertAdjacentHTML("beforeend", childHtml);
-//       });
-//     });
+//   });
 // };
 
 //
-
-const map = new Map();
-map.set(1, 1);
-console.log("new", map.keys());
