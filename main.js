@@ -179,59 +179,5 @@ const onload1 = () => {
   }, 1000);
 };
 onload1();
-// const displayManageProduct = () => {
-// orderList.forEach((bookArr, customerId) => {
-//     const parentHtml = `<div class="customer-order_container-${customerId} customer-order_container">Customer id ${customerId}</div>`;
-//     optionContainer.insertAdjacentHTML("beforeend", html);
-//     orderList.forEach((book) => {
-//       if (orderedBookArr.has(`${book.name}`))
-//         orderedBookArr.set(
-//           `${book.name}`,
-//           orderedBookArr.get(`${book.name}`) + 1
-//         );
-//       else orderedBookArr.set(`${book.name}`, 1);
-//       const html = `
-//     <div class="book-inner_container">
-//       <img
-//         src="${book.url}"
-//         alt=""
-//         class="book-img"
-//         width="200px"
-//         height="250px"
-//       />
-//       <h1 class="book-name">Harry Potter</h1>
-//       <p class="book-author">
-//         <small><i>${book.author}</i></small>
-//       </p>
-//       <p class="book-rating">${displayStar(book.rating)}</p>
-//       <p class="book-price">${book.price}</p>
-//     </div>
-//       `;
-//       document
-//         .querySelector(`.customer-order_container-${key}`)
-//         .insertAdjacentHTML("beforeend", html);
-//     });
 
-// const checkOrderList = () => {
-//   if (orderList.size > 0)
-//     orderList.forEach((value, customerId) => {
-//       const parentHtml = `<div class="customer-order-${customerId} customer-order_container">Customer id ${customerId}</div>`;
-//      adminManageContainer.insertAdjacentElement("beforeend", parentHtml);
-//       const parentDom = document.querySelector(`.customer-order-${customerId}`);
-//       const bookArr = value.array;
-//       bookArr.forEach((book) => {
-//         const childHtml = `<div class="book-container_order">
-//         <p class="book-name">${book.name}</p>
-//         <p class="book-author">
-//           <small><i>${book.author}</i></small>
-//         </p>
-//         <p class="book-price">${book.price}</p>
-//       </div>
-//       `;
-//         parentDom.insertAdjacentHTML("beforeend", childHtml);
-//       });
-//     });
-// };
-
-//
 console.log(bookList[0].id);
