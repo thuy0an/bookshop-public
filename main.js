@@ -42,13 +42,8 @@ prevSliderBtn.addEventListener("click", () => {
   reloadSlider();
 });
 //
-const customerList = new Map();
-let currentCustomer = {
-  name: "thai",
-  username: "thaikid204",
-  pass: 123,
-  id: 0,
-};
+
+let currentCustomer ;
 const cartList = new Map();
 const favoriteList = new Map();
 const orderList = new Map();
@@ -179,59 +174,44 @@ const onload1 = () => {
   }, 1000);
 };
 onload1();
-// const displayManageProduct = () => {
-// orderList.forEach((bookArr, customerId) => {
-//     const parentHtml = `<div class="customer-order_container-${customerId} customer-order_container">Customer id ${customerId}</div>`;
-//     optionContainer.insertAdjacentHTML("beforeend", html);
-//     orderList.forEach((book) => {
-//       if (orderedBookArr.has(`${book.name}`))
-//         orderedBookArr.set(
-//           `${book.name}`,
-//           orderedBookArr.get(`${book.name}`) + 1
-//         );
-//       else orderedBookArr.set(`${book.name}`, 1);
-//       const html = `
-//     <div class="book-inner_container">
-//       <img
-//         src="${book.url}"
-//         alt=""
-//         class="book-img"
-//         width="200px"
-//         height="250px"
-//       />
-//       <h1 class="book-name">Harry Potter</h1>
-//       <p class="book-author">
-//         <small><i>${book.author}</i></small>
-//       </p>
-//       <p class="book-rating">${displayStar(book.rating)}</p>
-//       <p class="book-price">${book.price}</p>
-//     </div>
-//       `;
-//       document
-//         .querySelector(`.customer-order_container-${key}`)
-//         .insertAdjacentHTML("beforeend", html);
-//     });
+const customerList=new Array();
+customerList.push({
+  username:"thaikid204",
+  password:2411,
+  id:10
+})
+const inputUsername=document.querySelector('.input-username');
+const inputPassword=document.querySelector('.input-password');
+const btnLogin=document.querySelector('.login-login');
+const btnAccount=document.querySelector('.header-account');
+const loginForm=document.querySelector('.login-form')
 
-// const checkOrderList = () => {
-//   if (orderList.size > 0)
-//     orderList.forEach((value, customerId) => {
-//       const parentHtml = `<div class="customer-order-${customerId} customer-order_container">Customer id ${customerId}</div>`;
-//      adminManageContainer.insertAdjacentElement("beforeend", parentHtml);
-//       const parentDom = document.querySelector(`.customer-order-${customerId}`);
-//       const bookArr = value.array;
-//       bookArr.forEach((book) => {
-//         const childHtml = `<div class="book-container_order">
-//         <p class="book-name">${book.name}</p>
-//         <p class="book-author">
-//           <small><i>${book.author}</i></small>
-//         </p>
-//         <p class="book-price">${book.price}</p>
-//       </div>
-//       `;
-//         parentDom.insertAdjacentHTML("beforeend", childHtml);
-//       });
-//     });
-// };
+const layout=document.querySelector('.layout')
+btnAccount.addEventListener("click",()=>{
+  loginForm.classList.remove('hidden');
+  layout.classList.remove('hidden');
+})
+layout.addEventListener("click",()=>{
+  loginForm.classList.add('hidden');
+  layout.classList.add('hidden');
+})
 
-//
-console.log(bookList[0].id);
+const validateLogin = () => {
+  btnLogin.addEventListener("click", (e) => {
+    e.preventDefault(); // Prevent the default form submission
+
+    if (!inputUsername.value || !inputPassword.value) return;
+
+    const customer = customerList.find(
+      (customer, index) => customer.username === inputUsername.value
+    );
+
+    if (!customer) return;
+      console.log(customer);
+    if (customer.password == inputPassword.value) currentCustomer = customer;
+    loginForm.classList.add('hidden');
+    layout.classList.add('hidden');
+  });
+};
+validateLogin();
+
