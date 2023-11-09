@@ -42,13 +42,8 @@ prevSliderBtn.addEventListener("click", () => {
   reloadSlider();
 });
 //
-const customerList = new Map();
-let currentCustomer = {
-  name: "thai",
-  username: "thaikid204",
-  pass: 123,
-  id: 0,
-};
+
+let currentCustomer ;
 const cartList = new Map();
 const favoriteList = new Map();
 const orderList = new Map();
@@ -179,5 +174,57 @@ const onload1 = () => {
   }, 1000);
 };
 onload1();
+const customerList=new Array();
+customerList.push({
+  username:"thaikid204",
+  password:2411,
+  id:10
+})
+const inputUsername=document.querySelector('.input-username');
+const inputPassword=document.querySelector('.input-password');
+const btnLogin=document.querySelector('.login-login');
+const btnAccount=document.querySelector('.header-account');
+const loginForm=document.querySelector('.login-form')
+const btnAdmin=document.querySelector(".admin-switch");
+const admin={
+  username:"thaikid204",
+  password:2411,
+  id:10
+}
+const layout=document.querySelector('.layout')
+btnAccount.addEventListener("click",()=>{
+  loginForm.classList.remove('hidden');
+  layout.classList.remove('hidden');
+})
+layout.addEventListener("click",()=>{
+  loginForm.classList.add('hidden');
+  layout.classList.add('hidden');
+})
 
-console.log(bookList[0].id);
+const validateLogin = () => {
+  btnLogin.addEventListener("click", (e) => {
+    e.preventDefault(); // Prevent the default form submission
+
+    if (!inputUsername.value || !inputPassword.value) return;
+
+    const customer = customerList.find(
+      (customer, index) => customer.username === inputUsername.value
+    );
+
+    if (!customer) return;
+      console.log(customer);
+    if (customer.password == inputPassword.value) currentCustomer = customer;
+    if(currentCustomer.name==admin.name && currentCustomer.id==admin.id) btnAdmin.classList.remove("hidden");
+    loginForm.classList.add('hidden');
+    layout.classList.add('hidden');
+  });
+};
+const addBtnAdminEvent=()=>{
+  btnAdmin.addEventListener("click",()=>{
+    
+  })
+}
+validateLogin();
+
+
+
