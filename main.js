@@ -185,7 +185,12 @@ const inputPassword=document.querySelector('.input-password');
 const btnLogin=document.querySelector('.login-login');
 const btnAccount=document.querySelector('.header-account');
 const loginForm=document.querySelector('.login-form')
-
+const btnAdmin=document.querySelector(".admin-switch");
+const admin={
+  username:"thaikid204",
+  password:2411,
+  id:10
+}
 const layout=document.querySelector('.layout')
 btnAccount.addEventListener("click",()=>{
   loginForm.classList.remove('hidden');
@@ -209,9 +214,12 @@ const validateLogin = () => {
     if (!customer) return;
       console.log(customer);
     if (customer.password == inputPassword.value) currentCustomer = customer;
+    if(currentCustomer.name==admin.name && currentCustomer.id==admin.id) btnAdmin.classList.remove("hidden");
     loginForm.classList.add('hidden');
     layout.classList.add('hidden');
   });
 };
 validateLogin();
+
+
 
