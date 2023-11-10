@@ -219,6 +219,11 @@ const validateLogin = () => {
     layout.classList.add('hidden');
   });
 };
+const addBtnAdminEvent=()=>{
+  btnAdmin.addEventListener("click",()=>{
+    
+  })
+}
 validateLogin();
 
 
