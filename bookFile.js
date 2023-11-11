@@ -28,7 +28,7 @@
         id:2
     },
     {
-        name:"Tự hoc 2000 từ vựng tiếng Anh",
+        name:"Tự học 2000 từ vựng tiếng Anh",
         author:"Đỗ Nhung",
         price:69,
         url:"Img/English/img3.jpg",
@@ -46,7 +46,7 @@
         id:4
     },
     {
-        name:"Thì và sử5 phối hợp thì tron tiếng Anh",
+        name:"Thì và sự phối hợp thì tron tiếng Anh",
         author:"M.L Hương",
         price:78,
         url:"Img/English/img5.jpg",
@@ -64,7 +64,7 @@
         id:6
     },
     {
-        name:"expression for English speaking",
+        name:"Expression for English speaking",
         author:"Siwon Lee",
         price:111,
         url:"Img/English/img7.jpg",
@@ -437,7 +437,7 @@
         name:"Atomic Habits",
         author:"James Clear",
         price:53,
-        url:"Img/Psychology/img4".jpg,
+        url:"Img/Psychology/img4.jpg",
         rating:4,
         type:"psychology",
         id:48
@@ -460,14 +460,6 @@
         type:"psychology",
         id:50
     },
-    {
-        name:"Sức mạnh ngôn từ",
-        author:"Don Gabor",
-        price:88,
-        url:"Img/Psychology/img7.gif",
-        rating:5,
-        type:"psychology",
-        id:51
-    }
+ 
     );
 export {bookList};

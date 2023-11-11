@@ -15,8 +15,8 @@
   --NAV-BG: url(img/navbar_menu.png);
   --INPUT-BG: #fff;
   --SEARCH-BG: rgba(0, 0, 0, 0.05);
-  --SLIDER-BUTTON-BG: rgba(255, 255, 255, 0.55);
-  --BTN-INTERACTION-BG: #f3f3f3;
+  --SLIDER-BUTTON-BG: rgba(255, 255, 255, 0.7);
+  --BTN-INTERACTION-BG: #3333337b;
   /* COLOR */
   --HEADER-COLOR: #000;
   --NAV-COLOR: #000;
@@ -48,7 +48,7 @@ button {
 
 body {
   min-height: 100vh;
-  background-color: #e8e8e8;
+  background-color: rgb(232,232,232);
 }
 
 /*  */
@@ -472,32 +472,44 @@ header {
   display: block;
 }
 /* BOOK-CONTAINER */
-.recommend-book_container {
+.book-section_container {
   width: 100%;
   display: flex;
   flex-flow: row wrap;
   padding: 2rem 1rem;
   gap: 2rem;
+  justify-content: center;
+  
 }
 .book-outer_container {
   position: relative;
   width: 200px;
+  padding-bottom:1.5rem;
+  background-color: #fff;
+  overflow:hidden;
+  border-radius:7px;
 }
 .book-inner_container {
   display: flex;
   flex-flow: column nowrap;
   justify-content: center;
   align-items: center;
-  background-color: #7bdf23;
   width: 100%;
 }
+
 .book-name,
 .book-author {
+  padding:0rem 1rem;
+  
   display: -webkit-box;
+  font-size:1rem;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1; /* Adjust the number of lines to display before truncating with ellipsis */
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.book-name{
+  padding-top:0.5rem;
 }
 .book-interaction {
   display: flex;
@@ -515,23 +527,27 @@ header {
   background-color: var(--BTN-INTERACTION-BG);
 }
 .book-interaction:hover {
-  opacity: 0.94;
+  opacity: 1;
 }
+
 .book-btn {
+  font-size:1.4rem;
   width: 50px;
   height: 50px;
   border-radius: 50%;
   background-color: transparent;
-  transition: background-color 0.6s ease-in;
+  transition: background-color 0.1s ease-in;
 }
 .book-favorite {
+  
   color: #f53b57;
 }
 .book-cart {
-  color: rgba(0, 0, 0, 0.65);
+  color:whitesmoke;
 }
 .book-btn:hover {
-  background-color: gray;
+  color:#00d664;
+  background-color: #e3e3e3;
 }
 .book-container_order {
   display: flex;
@@ -626,6 +642,103 @@ header {
   color: white;
   font-weight: 700;
 }
+.hidden{
+  display:none;
+}
+.layout{
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.5);
+  top:0;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:1;
+}
+.btn-admin_container{
+  z-index:1;
+  position:fixed;
+  width:80.5px;
+  height:80.5px;
+  right:2rem;
+  bottom:2rem;
+  border-radius: 50%;
+  text-align: center;
+  color:whitesmoke;
+}
+.btn-option_admin{
+  
+  position:absolute;
+  background-color:#25cf60;
+  transition: background-color 0.1s ease-in, color 0.1s ease-in;
+
+  width:80.5px;
+  height:80.5px;
+ bottom:0;
+ right: 0;
+  border-radius: 50%;
+  background-color: #25cf60;
+  font-size: 1.7rem;
+  text-align: center;
+  color:whitesmoke;
+}
+
+.btn-option_admin:hover{
+  background-color: whitesmoke;
+  color:#25cf60;
+}
+.btn-option_admin:active{
+  background-color: #25cf60;
+  color:whitesmoke;
+}
+.btn-option_manage{
+  z-index:1;
+  width:80.5px;
+  height:80.5px;
+}
+.btn-option_order{
+  transition: transform 0.2s linear ;
+}
+.btn-option_product{
+  transition: transform 0.2s linear ;
+}
+.btn-option_statistic{
+  transition: transform 0.2s linear ;
+}
+.btn-option_user{
+  transition: transform 0.2s linear ;
+}
+
+.btn-admin_container:hover .btn-option_order {
+  transform: translateY(-120%);
+
+}
+
+.btn-admin_container:hover .btn-option_product {
+  transform: translateY(-240%);
+
+}
+
+.btn-admin_container:hover .btn-option_statistic {
+  transform: translateY(-360%);
+
+}
+
+.btn-admin_container:hover .btn-option_user {
+  transform: translateY(-480%);
+
+}
+.btn-admin_container:hover{
+  height:500px;
+}
+.product-container{
+
+
+}
+
+.admin-book_container{
+  display:flex;
+  flex-flow:row nowrap;
+}
 /* FOOTER */
 .footer {
   display: flex;
@@ -654,16 +767,4 @@ header {
 /* ULTILITY */
 .highlight {
   font-weight: 700;
-}
-.hidden{
-  display:none;
-}
-.layout{
-  position: fixed;
-  background-color: rgba(0, 0, 0, 0.5);
-  top:0;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:1;
 }
