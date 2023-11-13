@@ -474,17 +474,11 @@ header {
 /* BOOK-CONTAINER */
 .book-section_container {
   position:relative;
-  /* width: 100%;
-  display: flex;
-  flex-flow: row wrap;
-  padding: 2rem 2rem;
-  gap: 2rem;
-  */
+  padding:1rem 2rem;
   display:grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   grid-gap:1.5rem;
   justify-items: center;
-  padding: 2rem 2rem;
   
 }
 .book-outer_container {
@@ -511,12 +505,13 @@ header {
   font-size:1rem;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1; /* Adjust the number of lines to display before truncating with ellipsis */
-  overflow: hidden;
+  overflow: hidden;  
   text-overflow: ellipsis;
+  word-wrap:break-word
 }
-.book-name{
+/* .book-name{
   padding-top:0.5rem;
-}
+} */
 .book-interaction {
   display: flex;
   flex-flow: row nowrap;
