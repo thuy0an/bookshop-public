@@ -25,11 +25,13 @@ const nextSliderBtn = document.getElementById("next");
 
 // Admin
 let adminStatus = 0;
+let productManipulateDetail;
+let btnProductDetailCloseList;
 let btnAdmin; //= document.querySelector(".admin-btn");
 let btnManageProduct = document.querySelector(".btn-option_product");
 let btnManageProductAdd; //=document.querySelector("btn-manipulate_add")
 let btnManageProductDeleteList; //=document.querySelectorAll("book-delete")
-let btnManageOrder; //= document.querySelector(".admin-order_btn");
+let btnManageOrder = document.querySelector(".btn-option_order");
 let btnManageUser; //= document.querySelector(".admin-user_btn");
 let btnViewStatistic; //= document.querySelector(".admin-statistic_btn");
 let manageProductContainer; //= document.querySelector(".admin-product_container");
@@ -38,6 +40,7 @@ let manageUserContainer; // = document.querySelector(".admin-user_container");
 let viewStatisticContainer; //= document.querySelector(".admin-statistic_container");
 let adminHeaderContainer = document.querySelector(".admin-header_container");
 const body = document.querySelector("body");
+let btnProductManipulateList;
 // Login , Signup
 const inputUsernameRegister = document.querySelector(
   ".input-username_register"
@@ -52,10 +55,12 @@ const btnLogin = document.querySelector(".login_btn");
 // Element
 const main = document.querySelector("main");
 
+// Ultility
+const layout = document.querySelector(".layout");
 // Product Page
 // //
 // //
-let totalPages=0;
+let totalPages = 0;
 let currentPage = 0;
 const bookPerPage = 12;
 let bookSectionOuterContainer;
@@ -205,13 +210,22 @@ let btnPageNext = ""; //=document.querySelector('.product-btn_next);
 // };
 
 // // Display Book
+const toggleHidden = (element) => {
+  element.classList.toggle("hidden");
+};
+const addLayoutEvent = () => {
+  layout.addEventListener("click", () => {
+    toggleHidden(layout);
+  });
+};
+
 const displayStar = (rating) => {
   let star = "";
   for (let i = 0; i < rating; i++) star += "⭐";
   return star;
 };
 const btnHtml = () => {
-  let page = (bookList.length-deletedBook) / bookPerPage;
+  let page = (bookList.length - deletedBook) / bookPerPage;
   let btnHtml = "";
   let count = 1;
   while (count < page + 1) {
@@ -224,19 +238,18 @@ const btnHtml = () => {
 };
 const addBookDeleteEvent = () => {
   btnManageProductDeleteList.forEach((btn) => {
-   
     btn.addEventListener("click", () => {
       if (window.confirm("Xac nhan xoa san pham: ") == false) return;
       const bookId = btn.getAttribute("id").split("-");
       bookList[bookId[1]].isDeleted = true;
       deletedBook++;
-      totalPages = Math.ceil((bookList.length-deletedBook) / bookPerPage);
+      totalPages = Math.ceil((bookList.length - deletedBook) / bookPerPage);
       addBookSectionBtn(main);
     });
   });
 };
 const addBtnEvent = () => {
-   totalPages = Math.ceil((bookList.length-deletedBook) / bookPerPage);
+  totalPages = Math.ceil((bookList.length - deletedBook) / bookPerPage);
   btnPageList[0].classList.add("active-btn");
   const updateButtonStates = () => {
     btnPagePrevious.disabled = currentPage === 0;
@@ -267,24 +280,29 @@ const addBtnEvent = () => {
   btnPageNext.addEventListener("click", () => {
     currentPage++;
     displayBook();
-    if(adminStatus==1) addBookDeleteEvent();
+    if (adminStatus == 1) addBookDeleteEvent();
     updateButtonStates();
     highlightActiveButton();
+    addManipulateEvent();
   });
 
   btnPagePrevious.addEventListener("click", () => {
     if (currentPage === 0) return;
     currentPage--;
     displayBook();
-    if(adminStatus==1) addBookDeleteEvent();
+    if (adminStatus == 1) addBookDeleteEvent();
     updateButtonStates();
     highlightActiveButton();
+    addManipulateEvent();
   });
 
   btnPageList.forEach((btn) => {
     btn.addEventListener("click", () => {
       handlePageButtonClick(btn);
-      if(adminStatus==1)  addBookDeleteEvent();
+      if (adminStatus == 1) {
+        addBookDeleteEvent();
+        addManipulateEvent();
+      }
     });
   });
 };
@@ -334,22 +352,24 @@ const addBookSectionBtn = (parent) => {
 
   displayBook();
   addBtnEvent();
-  if(adminStatus==1) addBookDeleteEvent();
+  if (adminStatus == 1) {
+    addBookDeleteEvent();
+    addManipulateEvent();
+  }
 };
 
 const displayBook = () => {
   let bookHTML = "";
-  let bookCount=currentPage * bookPerPage + bookPerPage;
+  let bookCount = currentPage * bookPerPage + bookPerPage;
   for (
     let i = currentPage * bookPerPage;
-    i < bookCount &&
-    i < bookList.length;
+    i < bookCount && i < bookList.length;
     i++
   ) {
     if (bookList[i]?.isDeleted != undefined) {
       bookCount++;
       continue;
-    };
+    }
     bookHTML += `<div class="book-outer_container">
     <div class="book-inner_container">
       <img
@@ -372,14 +392,13 @@ const displayBook = () => {
     </div>
     </div>
     </div>`;
-   
   }
   bookSecionInnerContainer.innerHTML = bookHTML;
   btnManageProductDeleteList = document.querySelectorAll(".book-delete");
+  btnProductManipulateList = document.querySelectorAll(".book-manipulate");
 };
 
 btnManageProduct.addEventListener("click", () => {
-  if (adminStatus == 1) return;
   adminStatus = 1;
   addBookSectionBtn(main);
   body.insertAdjacentHTML(
@@ -391,3 +410,113 @@ btnManageProduct.addEventListener("click", () => {
   `
   );
 });
+
+
+const manipulateBookInfo = (book) => {
+  const confirmManipulate = document.querySelector(".manipulate_confirm");
+  const bookImgManipulate = document.querySelector(".book-img_manipulate");
+  const bookNameManipulate = document.querySelector(".book-name_manipulate");
+  const bookAuthorManipulate = document.querySelector(".book-author_manipulate");
+
+  let inputFile = book.url;
+
+  bookImgManipulate.addEventListener('change', (event) => {
+    const selectedFile = event.target.files[0];
+
+    if (selectedFile) {
+      const reader = new FileReader();
+
+      reader.onload = function (event) {
+        inputFile = event.target.result;
+      };
+
+      reader.readAsDataURL(selectedFile);
+      if(inputFile) document.querySelector(".abc").src=inputFile;
+    } else {
+      // Reset the image if no file is selected
+      return;
+    }
+  });
+
+  confirmManipulate.addEventListener("click", () => {
+    const newUrl = inputFile || book.url;
+    const newName = bookNameManipulate.value || book.name;
+    const newAuthor = bookAuthorManipulate.value || book.author;
+    
+    book.url = newUrl;
+    book.name = newName;
+    book.author = newAuthor;
+
+    console.log(book);
+    window.alert("Book info has been changed!");
+    toggleHidden(layout);
+    toggleHidden(productManipulateDetail);
+    addBookSectionBtn(main);
+  });
+};
+
+const closeProductManipulateDetail = () => {
+  const productManipulateDetailClose = document.querySelector(".product-manipulate_close");
+
+  if (productManipulateDetail != null) {
+    layout.onclick = (event) => {
+      toggleHidden(productManipulateDetail);
+    };
+  }
+
+  productManipulateDetailClose.addEventListener("click", () => {
+    toggleHidden(layout);
+    toggleHidden(productManipulateDetail);
+  });
+};
+
+const openProductManipulateDetail = (btn) => {
+  const btnId = parseInt(btn.getAttribute("id").split("-")[1]);
+  const book = bookList.find((bookToFind) => bookToFind.id === btnId);
+
+  console.log(book);
+  const html = `
+    <article class="product-manipulate">
+      <button class="product-manipulate_close">
+        <i class="fa-solid fa-x"></i>
+      </button>
+      <section class="product-manipulate_image">
+        <img src="${book.url}" alt="" width="180px" height="280px" />
+        <img src="Img/blank_img.png" alt="" width="180px" height="280px" class="abc" />
+      </section>
+      <section class="product-manipulate_info">
+        <label>Image:</label>
+        <input type="file" name="" class="book-img_manipulate" />
+        <label>Name:</label>
+        <input type="text" placeholder="${book.name}" class="book-name_manipulate"/>
+        <label>Author:</label>
+        <input type="text" placeholder="${book.author}" class="book-author_manipulate" />
+        <label>Price:</label>
+        <input type="text" placeholder="${book.price}(.000&#8363;)" class="book-price_manipulate" />
+      </section>
+      <button class="manipulate_confirm" id="${book.id}"><i class="fa-solid fa-check"></i></button>
+    </article>
+  `;
+
+  main.insertAdjacentHTML("afterbegin", html);
+  productManipulateDetail = document.querySelector(".product-manipulate");
+  toggleHidden(layout);
+  return book;
+};
+
+const toggleProductManipulateDetail = (btn) => {
+  const book = openProductManipulateDetail(btn);
+  manipulateBookInfo(book);
+  closeProductManipulateDetail();
+};
+
+const addManipulateEvent = () => {
+  btnProductManipulateList.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      toggleProductManipulateDetail(btn);
+    });
+  });
+};
+
+
+addLayoutEvent();
