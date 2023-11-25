@@ -848,6 +848,14 @@ td {
   padding: 0 2rem;
 }
 
+.statistic-p{
+  font-weight: 800;
+  font-size: calc(1.2vw + 1.1vh);
+}
+.statistic-label{
+  color:#00d664;
+  font-size:calc(1.4vw + 1.3vh);  
+}
 /* FOOTER */
 .footer {
   display: flex;

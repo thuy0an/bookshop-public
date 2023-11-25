@@ -169,6 +169,10 @@ const nextSliderBtn = document.getElementById("next");
 
 // Admin
 // Login , Signup
+let totalRevenue = 0;
+let totalSold = 0;
+let statisticRevenueLabel; //=document.querySelector(".statistic-revenue");
+let statisticSoldLabel; //=document.querySelector(".statistic-sold");
 let btnDeleteUserList; //=document.querySelectorAll(".user-data_button");
 const btnLogin = document.querySelector(".login_btn");
 const btnOpenLogin = document.querySelector(".login-open_btn");
@@ -679,16 +683,22 @@ const openProductManipulateDetail = (btn) => {
         <i class="fa-solid fa-x"></i>
       </button>
       <section class="manipulate-image_container">
-        <img src="${book.url}" alt="" width="180px" height="300px" class="manipulate-image_old"/>
+        <img src="${
+          book.url
+        }" alt="" width="180px" height="300px" class="manipulate-image_old"/>
         <img src="Img/blank_img.png" alt="" width="180px" height="300px" class="manipulate-image_new" />
       </section>
       <section class="manipulate-input_container">
         <label>Image:</label>
         <input type="file" name="" class="manipulate-image_input" />
         <label>Name:</label>
-        <input type="text" placeholder="${book.name}" class="manipulate-name_input"/>
+        <input type="text" placeholder="${
+          book.name
+        }" class="manipulate-name_input"/>
         <label>Author:</label>
-        <input type="text" placeholder="${book.author}" class="manipulate-author_input" />
+        <input type="text" placeholder="${
+          book.author
+        }" class="manipulate-author_input" />
         <label>Type:</label>
         <select class="manipulate-type_select">
           <option value="english">English</option>
@@ -707,9 +717,13 @@ const openProductManipulateDetail = (btn) => {
         <option value="5">5</option>
       </select>
         <label>Price:</label>
-        <input type="text" placeholder="${formatTotal(book.price)}&#8363;" class="manipulate-price_input" />
+        <input type="text" placeholder="${formatTotal(
+          book.price
+        )}&#8363;" class="manipulate-price_input" />
       </section>
-      <button class="manipulate_confirm" id="${book.id}"><i class="fa-solid fa-check"></i></button>
+      <button class="manipulate_confirm" id="${
+        book.id
+      }"><i class="fa-solid fa-check"></i></button>
     </article>
     
   `;
@@ -1183,12 +1197,14 @@ const insertStatisticSection = () => {
 
       </tbody>
     </table>
-    <p>Total Sold:</p>
-    <p>Total Revenue</p>
+    <p class="statistic-p">Total Sold: <span class="statistic-sold statistic-label"></span></p>
+    <p class="statistic-p">Total Revenue: <span class="statistic-revenue statistic-label"</p>
   </section>
   <button class="btn-statistic_chart btn-statistic btn-admin"><i class="fa-solid fa-chart-simple"></i></button>`;
   main.innerHTML = statisticSectionHtml;
   containerStatisticSection = document.querySelector(".statistic-section");
+  statisticRevenueLabel = document.querySelector(".statistic-revenue");
+  statisticSoldLabel = document.querySelector(".statistic-sold");
   btnStatistic = document.querySelector(".btn-statistic");
   addBtnStatisticEvent();
   insertStatisticData();
@@ -1198,7 +1214,7 @@ const insertStatisticData = () => {
   const bookCountMap = new Map();
   orderList.forEach((order) => {
     order.bookArr.forEach((book) => {
-      const { id, quantity, name, type } = book;
+      const { id, quantity, name, type, price } = book;
 
       if (bookCountMap.has(id)) {
         bookCountMap.set(id, {
@@ -1207,29 +1223,36 @@ const insertStatisticData = () => {
           type,
         });
       } else {
-        bookCountMap.set(id, { count: quantity, name, type });
+        bookCountMap.set(id, { count: quantity, name, type, price });
       }
     });
-    console.log(bookCountMap);
     //chuyen doi thanh map de de su dung
-    bookCountArray = [...bookCountMap].map(([id, details]) => ({
-      id,
-      count: details.count,
-      name: details.name,
-      type: details.type,
-    }));
-    let bookTdHtml = "";
-    const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
-    bookTempArr.forEach((book) => {
-      bookTdHtml += ` <tr class="statistic-data">
-  <td class="statistic-data_id">${book.id}</td>
-  <td class="statistic-data_name">${book.name}</td>
-  <td class="statistic-data_type">${book.type}</td>
-  <td class="statistic-data_count">${book.count}</td>
-</tr>`;
-    });
-    containerStatisticSection.innerHTML = bookTdHtml;
   });
+  bookCountArray = [...bookCountMap].map(([id, details]) => ({
+    id,
+    count: details.count,
+    name: details.name,
+    type: details.type,
+    price: details.price,
+  }));
+  let bookTdHtml = "";
+  const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
+  bookTempArr.forEach((book) => {
+    console.log(book);
+    bookTdHtml += ` <tr class="statistic-data">
+<td class="statistic-data_id">${book.id}</td>
+<td class="statistic-data_name">${book.name}</td>
+<td class="statistic-data_type">${book.type}</td>
+<td class="statistic-data_count">${book.count}</td>
+</tr>`;
+    totalSold+=book.count;
+    totalRevenue+=(book.count*book.price);
+    console.log(totalRevenue);
+  });
+
+  containerStatisticSection.innerHTML = bookTdHtml;
+  statisticSoldLabel.textContent=totalSold
+  statisticRevenueLabel.textContent=formatTotal(totalRevenue);
 };
 
 const loadChartJsAndRender = () => {
