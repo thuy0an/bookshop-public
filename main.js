@@ -1,186 +1,50 @@
-import { bookList } from "./bookFile.js";
 
-//List
-const orderList = new Array();
-orderList.unshift(
-  {
-    userId: 15,
-    orderId: 14,
-    date: "03-11-2023",
-    total: 2000,
-    status: 1,
-    bookArr: [
-      { ...bookList[10], quantity: 19 },
-      { ...bookList[11], quantity: 2 },
-      { ...bookList[12], quantity: 3 },
-      { ...bookList[13], quantity: 5 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 15,
-    date: "05-11-2023",
-    total: 3500,
-    status: 0,
-    bookArr: [
-      { ...bookList[20], quantity: 21 },
-      { ...bookList[21], quantity: 3 },
-      { ...bookList[22], quantity: 3 },
-      { ...bookList[23], quantity: 4 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 16,
-    date: "10-11-2023",
-    total: 4800,
-    status: 2,
-    bookArr: [
-      { ...bookList[30], quantity: 5 },
-      { ...bookList[31], quantity: 3 },
-      { ...bookList[32], quantity: 1 },
-      { ...bookList[33], quantity: 1 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 17,
-    date: "12-11-2023",
-    total: 2700,
-    status: 1,
-    bookArr: [
-      { ...bookList[40], quantity: 2 },
-      { ...bookList[41], quantity: 3 },
-      { ...bookList[42], quantity: 4 },
-      { ...bookList[43], quantity: 5 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 18,
-    date: "15-11-2023",
-    total: 4200,
-    status: 0,
-    bookArr: [
-      { ...bookList[5], quantity: 6 },
-      { ...bookList[6], quantity: 7 },
-      { ...bookList[7], quantity: 2 },
-      { ...bookList[8], quantity: 2 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 19,
-    date: "18-11-2023",
-    total: 3000,
-    status: 2,
-    bookArr: [
-      { ...bookList[15], quantity: 1 },
-      { ...bookList[16], quantity: 2 },
-      { ...bookList[17], quantity: 3 },
-      { ...bookList[18], quantity: 3 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 20,
-    date: "20-11-2023",
-    total: 2500,
-    status: 1,
-    bookArr: [
-      { ...bookList[25], quantity: 1 },
-      { ...bookList[26], quantity: 1 },
-      { ...bookList[27], quantity: 1 },
-      { ...bookList[28], quantity: 1 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 21,
-    date: "22-11-2023",
-    total: 1800,
-    status: 0,
-    bookArr: [
-      { ...bookList[35], quantity: 2 },
-      { ...bookList[36], quantity: 2 },
-      { ...bookList[37], quantity: 2 },
-      { ...bookList[38], quantity: 1 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 22,
-    date: "23-11-2023",
-    total: 3200,
-    status: 2,
-    bookArr: [
-      { ...bookList[45], quantity: 3 },
-      { ...bookList[46], quantity: 3 },
-      { ...bookList[47], quantity: 3 },
-      { ...bookList[48], quantity: 4 },
-    ],
-  },
-  {
-    userId: 15,
-    orderId: 23,
-    date: "25-11-2023",
-    total: 3800,
-    status: 1,
-    bookArr: [
-      { ...bookList[1], quantity: 1 },
-      { ...bookList[2], quantity: 3 },
-      { ...bookList[3], quantity: 2 },
-      { ...bookList[4], quantity: 5 },
-    ],
-  }
-);
+// Element
+const main = document.querySelector("main");
+const body = document.querySelector("body");
 
-//
-const cartList = new Map();
-const favoriteList = new Map();
-// Cart
-const btnOpenCart = document.querySelector(".btn-open_cart");
-// Order
-const btnAddToOrder = document.querySelector(".btn-add_order");
 // Book
-let deletedBook = 0; //Global variables to count how many books has been deleted in other to display the exact amount of book needed for a page
-let btnBookCartList; //=document.querySelector(".btn-book_cart");
-let btnBookFavoriteList; //=document.querySelector(".btn-book_favorite");
 
-// Customer
-let currentUser;
-const userList = new Array();
-userList.push({
-  username: "Thai",
-  id: 2,
-});
-userList.push({
-  username: "Duy ",
-  id: 1,
-});
-let bookCountArray = new Array();
+let btnAddToFavoriteList; //=document.querySelector(".book-favorite_btn");
+let deletedBook = 0;
 
 // Slider
+
 const sliderList = document.querySelector(".slider-list");
 const sliderItems = document.querySelectorAll(".slider-item");
 const dots = document.querySelectorAll(".slider-dots li");
 const prevSliderBtn = document.getElementById("prev");
 const nextSliderBtn = document.getElementById("next");
 
-// Admin
 // Login , Signup
+
+const inputUsernameSignUp = document.querySelector(".input-username_signup");
+const inputPasswordSignup = document.querySelector(".input-password_signup");
+const inputEmailSignUp = document.querySelector(".input-email_signup");
+const userLogin = document.querySelector(".input-username_login");
+const passLogin = document.querySelector(".input-password_login");
+const userLogout = document.querySelectorAll(".userLogout");
+const fillPassSignup=document.querySelector("#fillpassword");
+const btnOpenRegister = document.querySelector(".register-open_btn");
+const btnOpenLogin = document.querySelector(".login-open_btn");
+const accountBtn=document.querySelectorAll(".accountBtn");
+const modalLogin=document.querySelector("#myModalLogin");
+const modalRegister=document.querySelector("#myModalRegister");
+const closeFormBtn=document.querySelectorAll(".closeForm");
+
+// Menu mobile
+
+const navContainer=document.querySelector(".nav-container");
+const mobiMenuBtn=document.querySelector(".mobile-menu-btn");
+const navContainerHeight=navContainer.clientHeight;
+
+// Admin
+
 let totalRevenue = 0;
 let totalSold = 0;
 let statisticRevenueLabel; //=document.querySelector(".statistic-revenue");
 let statisticSoldLabel; //=document.querySelector(".statistic-sold");
 let btnDeleteUserList; //=document.querySelectorAll(".user-data_button");
-const btnLogin = document.querySelector(".login_btn");
-const btnOpenLogin = document.querySelector(".login-open_btn");
-const btnOpenRegister = document.querySelector(".register-open_btn");
-const btnRegister = document.querySelector(".register_btn");
-const inputPassword = document.querySelector(".input-password_register");
-const inputPasswordLogin = document.querySelector(".input-password_login");
-const inputUsernameLogin = document.querySelector(".input-username_login");
 let addBookAuthorInput; //=document.querySelector(".add-author_input");
 let addBookFileInput; //=document.querySelector(".add-file_input");
 let addBookNameInput; //=document.querySelector("add-name_input");
@@ -200,10 +64,7 @@ let containerStatisticSection; //= document.querySelector(".statistic-section");
 let btnNavigationOrder = document.querySelector(".btn-navigation_order");
 let btnNavigationProduct = document.querySelector(".btn-navigation_product");
 let btnStatistic; //=document.querySelector("btn-statistic");
-let btnNavigationStatistic = document.querySelector(
-  ".btn-navigation_statistic"
-);
-
+let btnNavigationStatistic = document.querySelector(".btn-navigation_statistic");
 let btnNavigationUser = document.querySelector(".btn-navigation_user");
 let btnOrderClose; //=document.querySelector(".btn-order_close");
 let btnOrderConfirm; //=document.querySelector(".btn-order_confirm");
@@ -225,18 +86,10 @@ let containerOrderDetail; //=document.querySelector(".order-detail")
 let containerOrderSection; //=document.querySelector(".order-section");
 let containerUserSection; //=document.querySelectir(".user-section");
 let manipulateAddImage;
-const inputUsernameRegister = document.querySelector(
-  ".input-username_register"
-);
-// Element
-const main = document.querySelector("main");
-const body = document.querySelector("body");
 // Ultility
+
 const layout = document.querySelector(".layout");
-// Product Page
-// //
-// //
-const bookPerPage = 12;
+const bookPerPage = 15;
 let bookSecionInnerContainer;
 let bookSectionOuterContainer;
 let btnPaginationList = ""; //=document.querySelectorAll(".btn-pagination");
@@ -244,157 +97,1118 @@ let btnPaginationNext = ""; //=document.querySelector('.btn-pagination_next);
 let btnPaginationPrevious = ""; //=document.querySelector(".btn-pagination-prev");
 let currentPage = 0;
 let totalPage = 0;
-// // Onload
-// //
-// //
-// const onload = function () {
-//   window.onload = () => {};
-// };
+// Onload
 
-// // Slider function
-// //
-// //
-// let active = 0;
-// const sliderItemsSize = sliderItems.length - 1;
-// let refreshSlider = setInterval(() => {
-//   next.click();
-// }, 4000);
-// const reloadSlider = () => {
-//   let checkLeft = sliderItems[active].offsetLeft;
-//   sliderList.style.left = -checkLeft + "px";
-//   let lastActiveDot = document.querySelector(".slider-dots li.active");
-//   lastActiveDot.classList.remove("active");
-//   dots[active].classList.add("active");
-//   clearInterval(refreshSlider);
-//   refreshSlider = setInterval(() => {
-//     next.click();
-//   }, 4000);
-// };
-// dots.forEach((li, index) => {
-//   li.addEventListener("click", function () {
-//     active = index;
-//     reloadSlider();
-//   });
-// });
-// nextSliderBtn.addEventListener("click", () => {
-//   if (active + 1 > sliderItemsSize) active = 0;
-//   else active++;
-//   reloadSlider();
-// });
-// prevSliderBtn.addEventListener("click", () => {
-//   if (active - 1 < 0) active = sliderItemsSize;
-//   else active--;
-//   reloadSlider();
-// });
+createProduct();
+checklogin();
+headerCartQuantity();
+let bookCountArray = new Array();
 
-// // Signup function
-// //
-// //
+var userList = [];
+createAdmin();
+function createAdmin() {
+  if (localStorage.getItem('user') === null) {
+    let user = { username: 'admin', email: 'admin@gmail.com', password: 'admin', id: 1, dateSignUp: "11/11/2023" };
+    userList.push(user);
+    localStorage.setItem('user', JSON.stringify(userList));
+  }
+}
 
-// //Login function
-// const validateLogin = function () {
-//   const username = inputUsernameLogin.value;
-//   const password = inputPasswordLogin.value;
-//   if (!username || !password) return;
-//   currentUser = userList.find((user) => {
-//     if (user.username == username && user.password == password)
-//       return user;
-//   });
-// };
-// const addLoginEvent = function () {
-//   btnOpenLogin.addEventListener("click", (event) => {
-//     event.preventDefault();
-//     validateLogin();
-//   });
-// };
-// addLoginEvent();
+function headerCartQuantity(){
 
-// // Cart function
-// //
-// //
+  let cartListArray=JSON.parse(localStorage.getItem("cartCustomer"));
+  if ( cartListArray)
+  {
+    let totalQuantity = cartListArray.reduce((total, item) => total + parseInt(item.quantity), 0);
+    document.querySelector(".cart-quantity").textContent=totalQuantity;
+  }
+  else
+  document.querySelector(".cart-quantity").textContent=0;
+  
+}
 
-// const updateCart = (book) => {
-//   const currentCart = cartList.get(currentUser.id);
-//   if (!currentCart) {
-//     const bookSet = new Set();
-//     book.quantity = 1;
-//     bookSet.add(book);
-//     cartList.set(currentUser.id, bookSet);
-//   } else {
-//     const oldCartSize = currentCart.size;
-//     currentCart.add(book);
-//     if ((oldSize = currentCart.size)) {
-//       currentCart.forEach((bookToFind) => {
-//         if (bookToFind.name == book.name && bookToFind.id == book.id)
-//           book.quantity++;
-//       });
-//     } else {
-//       book.quantity = 1;
-//       currentCart.add(book);
-//     }
-//   }
-// };
-// const addBtnCartEvent = () => {
-//   btnBookCartList.forEach((btn) => {
-//     btn.addEventListener("click", updateCart);
-//   });
-// };
-// addBtnCartEvent();
+const formatTotal = (number) => {
+  const numberString = String(number);
+  let result = "";
+  for (let i = numberString.length - 1, count = 0; i >= 0; i--, count++) {
+    if (count > 0 && count % 3 === 0) {
+      result = "." + result;
+    }
+    result = numberString[i] + result;
+  }
+  return result;
+};
 
-// // Order function
-// //
-// //
-// const calcTotalOrder = (bookSet) => {
-//   const bookArr = Array.from(bookSet);
-//   let total = books.reduce((accumulator, book) => {
-//     accumulator += (book.price*book.quantity);
-//   }, 0);
-//   return total;
-// };
-// const getOrderInfo=(books)=>{
-//   let bookName = books.reduce((accumulator, book) => {
-//   accumulator += `${book.quantity+"x"+book.name}; `;
-// }, "");
-// return bookName;
-// }
-// const updateOrder = () => {
-//   const currentUserCart = cartList.get(currentUser.id);
-//   const order = {
-//     userId: "",
-//     orderId: "",
-//     date: "",
-//     total: 0,
-//     status:0,
-//     bookArr:[],
-//    info:""
-//   };
-//   if (!currentUserCart) return;
-//   order.bookArr = currentUserCart;
-//   order.total = calcTotalOrder(currentUserCart);
-//   order.date = new Intl.DateTimeFormat("vi-VN", {
-//     second: "2-digit",
-//     minute: "2-digit",
-//     hour: "2-digit",
-//     day: "2-digit",
-//     month: "2-digit",
-//     year: "2-digit",
-//   }).format(new Date());
-//     order.bookArr=currentUserCart;
-//     order.info=getOrderInfo(currentUserCart);
-//   orderList.unshift(order);
-//   order.orderId = orderList.length;
-//   cartList.delete(currentUser.id);
-// };
-// const addOrderEvent = () => {
-//   btnAddToOrder.addEventListener("click", updateOrder);
-// };
+// hàm chỉ dùng 1 lần
 
-// // Display Book
+function createProduct(){
+  if ( localStorage.getItem('product')===null)
+  {
+    var productArray =[
+      { name:"Giải thích ngữ pháp tiếng Anh",                     author:"M.L Hương; Abc; Xyz; Gef; Pali; ", price:130000,url:"img/English/img0.jpg",rating:5,type:"English",id:0},
+      { name:"Mind map English",                                  author:"Hoàng Ngân",                       price:109200, url:"img/English/img1.jpg", rating:3, type:"English", id:1},
+      { name:"Destination B1",                                    author:"Malcom Mann",                      price:118000, url:"img/English/img2.jpg", rating:4, type:"English", id:2},
+      { name:"Tự học 2000 từ vựng tiếng Anh",                     author:"Đỗ Nhung",                         price:42250, url:"img/English/img3.jpg", rating:4, type:"English", id:3},
+      { name:"IELTS ACADEMIC 18",                                 author:"Cambridge",                        price:195000, url:"img/English/img4.jpg", rating:5, type:"English", id:4},
+      { name:"Thì và sự phối hợp thì tron tiếng Anh",             author:"M.L Hương",                        price:51100, url:"img/English/img5.jpg", rating:4, type:"English", id:5},
+      { name:"Tiếng Anh 3",                                       author:"Võ Đại Phúc",                      price:60800, url:"img/English/img6.jpg", rating:4, type:"English", id:6},
+      { name:"Expression for English speaking",                   author:"Siwon Lee",                        price:103000, url:"img/English/img7.jpg", rating:3, type:"English", id:7},
+      { name:"Động từ bất quy tắc & ngữ pháp tiếng Anh căn bản",  author:"M.L Hương",                        price:45000, url:"img/English/img8.jpg", rating:5, type:"English", id:8},
+      { name:"Chiến tranh tiền tệ",                               author:"Song Hong Bin",                    price:103200, url:"img/Finance/img0.jpg", rating:3, type:"Finance", id:9},
+      { name:"Làm chủ Business Analytics",                        author:"Trần Hùng Thiện & Tăng Thúy Nga",  price:228650, url:"img/Finance/img1.jpg", rating:2, type:"Finance", id:10},
+      { name:"Doanh nghiệp của thế kỷ 21",                        author:"Robert T.Kiyosaki",                price:84000, url:"img/Finance/img2.jpg", rating:4, type:"Finance", id:11},
+      { name:"Các cuộc chién tranh tiền tệ",                      author:"James Rickards",                   price:144000, url:"img/Finance/img3.jpg", rating:4, type:"Finance", id:12},
+      { name:"Kinh tế học thời khó nhọc",                         author:"Abhijit V. Banerjee",              price:175000, url:"img/Finance/img4.jpg", rating:4, type:"Finance", id:13},
+      { name:"Tiền đấu với vàng ",                                author:"James Rickards",                   price:123500, url:"img/Finance/img5.jpg", rating:2, type:"Finance", id:14},
+      { name:"Những đối thủ Châu Á",                              author:"Philip Kotler",                    price:184500, url:"img/Finance/img6.jpg", rating:3, type:"Finance", id:15},
+      { name:"Tinh hoa kinh tế học",                              author:"Paul Krugman",                     price:412000, url:"img/Finance/img7.jpg", rating:4, type:"Finance", id:16},
+      { name:"Mã Gen cải cách",                                   author:"Jeff Dyer Halgregersen",           price:111200, url:"img/Finance/img8.jpg", rating:3, type:"Finance", id:17},
+      { name:"Economix",                                          author:"Michael Goodwin",                  price:98800, url:"img/Finance/img9.jpg", rating:2, type:"Finance", id:18},
+      { name:"Tự học viết tiếng Nhật căn bản Hiragana",           author:"Jim Gleeson",                      price:37000, url:"img/Japanese/img0.jpg", rating:2, type:"Japanese", id:19},
+      { name:"2000 từ vựng dành cho kỳ thi năng lưc Nhật ngữ N3", author:"Arc Academy",                      price:75200, url:"img/Japanese/img1.jpg", rating:3, type:"Japanese", id:20},
+      { name:"Tiếng Nhật công nghệ thông tin",                    author:"Komaki Michiko",                   price:213000, url:"img/Japanese/img2.jpg", rating:1, type:"Japanese", id:21},
+      { name:"Luyện thi Nhật ngữ N2",                             author:"Sasaki Hikoto",                    price:64000, url:"img/Japanese/img3.jpg", rating:4, type:"Japanese", id:22},
+      { name:"Sổ tay tiếng Nhật thương mại",                      author:"Maki Okumura",                     price:68000, url:"img/Japanese/img4.jpg", rating:2, type:"Japanese", id:23},
+      { name:"Giáo trình luyện thi Nhật ngữ N3 TRY!",             author:"Hiệp Hội Văn Hóa Sinh Viên Châu Á",price:53000, url:"img/Japanese/img5.jpg", rating:5, type:"Japanese", id:24},
+      { name:"Ngôn ngữ và văn hóa Nhật Bản",                      author:"Uzumaki Naruto",                   price:149000, url:"img/Japanese/img6.jpg", rating:2, type:"Japanese", id:25},
+      { name:"Mind Map tiếng Nhật",                               author:"Trà My",                           price:207000, url:"img/Japanese/img7.jpg", rating:4, type:"Japanese", id:26},
+      { name:"Bộ đề luyện thi năng lực Nhật ngữ N5",              author:"ASK",                              price:115000, url:"img/Japanese/img8.jpg", rating:27, type:"Japanese", id:27},
+      { name:"Giáo trình chuẩn HSK 1",                            author:"Khương Lệ Bình",                   price:147000, url:"img/Chinese/img0.jpg", rating:5, type:"Chinese", id:28},
+      { name:"Giáo trình Hán Ngữ",                                author:"Đại học ngôn ngữ Bắc Kinh",       price:170800, url:"img/Chinese/img1.jpg", rating:5, type:"Chinese", id:29},
+      { name:"Giáo trình chuẩn YCT",                              author:"Tô Anh Hà",                        price:148000, url:"img/Chinese/img2.jpg", rating:1, type:"Chinese", id:30},
+      { name:"Giáo trình Hán ngữ",                                author:"Trương Văn Giới ",                 price:85000, url:"img/Chinese/img3.jpg", rating:3, type:"Chinese", id:31},
+      { name:"Giáo trình Hán ngữ Boya",                           author:"Lý Hiểu Kỳ",                       price:97000, url:"img/Chinese/img4.jpg", rating:3, type:"Chinese", id:32},
+      { name:"Tập viết chữ Hán",                                  author:"McBooks",                          price:58500, url:"img/Chinese/img5.jpg", rating:4, type:"Chinese", id:33},
+      { name:"Luyện viết chữ Hán",                                author:"Nguyễn Phước Lộc",                 price:129000, url:"img/Chinese/img6.jpg", rating:5, type:"Chinese", id:34},
+      { name:"3000 câu giao tiếp Hoa Việt",                       author:"Nguyễn Thiện Chí",                 price:69400, url:"img/Chinese/img7.jpg", rating:2, type:"Chinese", id:35},
+      { name:"MindMap từ vựng tiếng Trung theo giáo trình Hán Ngữ",author:"Hoàng Minh Hồng",                 price:165350, url:"img/Chinese/img8.jpg", rating:1, type:"Chinese", id:36},
+      { name:"Bluelock",                                          author:"Muneshiro Kanesaki",               price:45000, url:"img/Manga/img0.png", rating:5, type:"Manga", id:37},
+      { name:"Moriaty The Patriot",                               author:"Ryosuke Takeuchi ",                price:42750, url:"img/Manga/img1.jpg", rating:5, type:"Manga", id:38},
+      { name:"Oshi No Ko",                                        author:"Aka Akasaka",                      price:54000, url:"img/Manga/img2.jpg", rating:4, type:"Manga", id:39},
+      { name:"Kaguya-sama Love is war",                           author:"Aka Asaka",                        price:58000, url:"img/Manga/img3.jpg", rating:5, type:"Manga", id:40},
+      { name:"Spy X Family",                                      author:"Tatsuya Endo",                     price:42000, url:"img/Manga/img4.jpg", rating:5, type:"Manga", id:41},
+      { name:"Solo Leveling",                                     author:"Chugong",                          price:78880, url:"img/Manga/img5.jpg", rating:5, type:"Manga", id:42},
+      { name:"One Punch Man",                                     author:"Yusuke Murata",                    price:23000, url:"img/Manga/img6.jpg", rating:5, type:"Manga", id:43},
+      { name:"Thay đổi cuộc sống với Nhân số học",                author:"Lê Đỗ Quỳnh Hương",                price:171000, url:"img/Psychology/img0.png", rating:3, type:"Psychology", id:44},
+      { name:"Dám nghĩ lại",                                      author:"Adam Grant",                       price:116000, url:"img/Psychology/img1.png", rating:4, type:"Psychology", id:45},
+      { name:"Hiểu về trái tim",                                  author:"Minh Niệm",                        price:124000, url:"img/Psychology/img2.jpg", rating:2, type:"Psychology", id:46},
+      { name:"Nóng giận là bản năng tĩnh lặng là bản lĩnh",       author:"Tống mặc",                         price:55340, url:"img/Psychology/img3.png", rating:5, type:"Psychology", id:47},
+      { name:"Atomic Habits",                                     author:"James Clear",                      price:186000, url:"img/Psychology/img4.jpg", rating:4, type:"Psychology", id:48},
+      { name:"Tiền không mua được gì ",                          author:"Michael Sandel",                   price:98100, url:"img/Psychology/img5.jpg", rating:3, type:"Psychology", id:49},
+      { name:"Sức mạnh tiềm thức",                                author:"Dr.Joseph Murphy",                 price:88100, url:"img/Psychology/img6.jpg", rating:4, type:"Psychology", id:50},
+    ];
+  localStorage.setItem('product',JSON.stringify(productArray))
+  }
+}
+
+
+// Reset Page 
+
+document.addEventListener("DOMContentLoaded", ()=> {
+  let logoBtn=document.querySelector(".header-utility_logo");
+  logoBtn.addEventListener("click", ()=>{
+    window.location.reload();
+  });
+
+  let mainPage=document.querySelector(".main-page");
+  mainPage.addEventListener("click", ()=>{
+    window.location.reload();
+  });
+});
+
+// Menu Header responsive
+
+mobiMenuBtn.addEventListener("click", ()=>{
+
+  let isClose=navContainer.clientHeight===navContainerHeight;
+  if (isClose)
+    navContainer.style.height='auto';
+  else
+    navContainer.style.height=null;
+});
+
+// Slider function
+
+let active = 0;
+const sliderItemsSize = sliderItems.length - 1;
+let refreshSlider = setInterval(() => {next.click();}, 4000);
+const reloadSlider = () => {
+  let checkLeft = sliderItems[active].offsetLeft;
+  sliderList.style.left = -checkLeft + "px";
+
+  let lastActiveDot = document.querySelector(".slider-dots li.active");
+
+  lastActiveDot.classList.remove("active");
+  dots[active].classList.add("active");
+
+  clearInterval(refreshSlider);
+  refreshSlider = setInterval(() => { next.click();}, 4000);
+};
+
+dots.forEach((li, index) => {
+  li.addEventListener("click", function () {
+    active = index;
+    reloadSlider();
+  });
+});
+
+nextSliderBtn.addEventListener("click", () => {
+  if (active + 1 > sliderItemsSize) 
+    active = 0;
+  else 
+    active++;
+  reloadSlider();
+});
+prevSliderBtn.addEventListener("click", () => {
+
+  if (active - 1 < 0) 
+    active = sliderItemsSize;
+  else active--;
+  reloadSlider();
+});
+
+
+// JS for searchbar
+// Populate the list with products
+
+document.querySelector('.header-search_input').addEventListener('keyup', ()=>{
+  let input = document.querySelector('.header-search_input');
+  let filter = input.value.toUpperCase();
+  let ul = document.querySelector(".myUL");
+  let li = ul.getElementsByTagName('li');
+    if (input.value.length > 0) 
+      ul.style.display = "block";
+    else 
+      ul.style.display = "none";
+    for ( let i = 0; i < li.length; i++)
+    {
+      let txtValue = li[i].textContent || li[i].innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) 
+        li[i].style.display = "";
+      else 
+        li[i].style.display = "none";
+    }
+});
+
+document.querySelector('.header-search_input').addEventListener("blur", ()=> {
+    setTimeout(function() { document.querySelector('.myUL').style.display = "none";}, 200);
+});
+
+document.querySelector('.header-search_input').addEventListener("focus", (name)=> {
+  if (name.value !== "") 
+    document.querySelector('.myUL').style.display = "block";
+});
+
+
+var addedTypes = {};
+
+let bookListArray=JSON.parse(localStorage.getItem("product"))
+bookListArray.forEach(function(product) 
+{
+  let liName = document.createElement('li');
+  let aName = document.createElement('a');
+  liName.textContent = product.name;
+  liName.addEventListener('click',() =>{
+    showProductsByName(product.name);
+  });
+  aName.href = '#';
+  liName.appendChild(aName);
+  document.querySelector('.myUL').appendChild(liName);
+  // Kiểm tra xem loại sản phẩm đã được thêm vào danh sách chưa
+  if (!addedTypes[product.type]) 
+  {
+    let liType = document.createElement('li');
+    let aType = document.createElement('a');
+    liType.textContent = product.type;
+    liType.addEventListener('click',()=>{
+      showProducts(product.type);
+    });
+    aType.href = '#'; // Add the appropriate link for the category here
+    liType.appendChild(aType);
+    document.querySelector('.myUL').appendChild(liType);
+    // Đánh dấu loại sản phẩm đã được thêm vào danh sách
+    addedTypes[product.type] = true;
+  }
+});
+
+function showProducts(type) {
+  let container = document.querySelector('.book-section_container');
+  container.innerHTML = ''; // Clear the container
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
+  bookListArray.filter(book => book.type === type).forEach(book => 
+  {
+    var html = `
+        <div class="book-outer_container">
+          <div class="book-inner_container">
+            <img src="${book.url}" alt="" class="book-img"/>
+            <h1 class="book-name">${book.name}</h1>
+            <p class="book-author"><small><i>${book.author}</i></small></p>
+            <p class="book-rating">${displayStar(book.rating)}</p>
+            <p class="book-price">${formatTotal(book.price)}&#x20AB;</p>
+            <div class="book-interaction">
+              <button class="book-favorite book-btn" id="${book.id}">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <button class="book-cart book-btn" id="${book.id}">
+                <i class="fa-solid fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>`;
+    container.innerHTML += html;
+  });
+}
+
+function showProductsByName(name) {
+  var container = document.querySelector('.book-section_container');
+  container.innerHTML = ''; // Clear the container
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
+  bookListArray.filter(book=> book.name === name).forEach(book => {
+   
+    var html = `
+    <div class="book-outer_container">
+      <div class="book-inner_container">
+        <img src="${book.url}" alt="" class="book-img"/>
+        <h1 class="book-name">${book.name}</h1>
+        <p class="book-author"><small><i>${book.author}</i></small></p>
+        <p class="book-rating">${displayStar(book.rating)}</p>
+        <p class="book-price">${formatTotal(book.price)}&#x20AB;</p>
+        <div class="book-interaction">
+          <button class="book-favorite book-btn" id="${book.id}">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button class="book-cart book-btn" id="${book.id}">
+            <i class="fa-solid fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>`;
+    container.innerHTML += html;
+  });
+}
+
+
+// Filter in dropdown
+
+var flag=0;// cờ kiểm tra nếu là lọc theo loại
+var filterProducts=JSON.parse(localStorage.getItem("product"));
+
+function filter(typeBook, typeSort)
+{
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
+  filterProducts=bookListArray;
+  if ( typeBook)
+    filterProducts=filterProducts.filter(product => product.type === typeBook)
+  if (typeSort==="Asc")
+    filterProducts.sort((a,b)=>a.price-b.price)
+  else
+    filterProducts.sort((a,b)=>b.price-a.price)
+  
+    return filterProducts;
+};
+
+const btnList = document.querySelectorAll(".BookList");
+btnList.forEach(button => {
+  button.addEventListener("click", (type) => {
+    filterProducts=filter(type.target.textContent, null);
+    flag=1;
+    displayPageBook();
+    displayContentBook();
+  });
+});
+const btnSort=document.querySelectorAll(".sortBook");
+btnSort.forEach((button)=>{
+  button.addEventListener("click",()=>{
+    let typeSort=button.id;
+    filterProducts=filter(null,typeSort);
+    displayPageBook();
+    displayContentBook();
+  })
+});
+
+// Book container JS
+
+const bookPerPages = 15;
+let totalPages = 0;
+let currentPages = 1; // Current page
+totalPages = Math.ceil(filterProducts.length / bookPerPages);
+
 const displayStar = (rating) => {
   let star = "";
-  for (let i = 0; i < rating; i++) star += "⭐";
+  for (let i = 0; i < rating; i++) 
+    star += "⭐";
   return star;
 };
+
+displayPageBook();
+displayContentBook();
+
+function displayContentBook() {
+  let bookList=JSON.parse(localStorage.getItem("product"));
+    const productMain = document.querySelector(".book-section_container");
+    let bookListArray= filterProducts;
+    productMain.innerHTML = "";
+    // tính vị trí sách bắt đầu để hiển thị trong từng trang
+    let beginBook = (currentPages - 1) * bookPerPages;
+    let endBook = beginBook + bookPerPages;
+    let pageBtn=document.querySelectorAll(".product-btn_page");
+    pageBtn.forEach((button)=>{
+        if ( button.textContent==currentPages)
+        {
+          button.style.color="#fff";
+          button.style.backgroundColor="#00d664"
+        }
+        else {
+          button.style.color="#00d664";
+          button.style.backgroundColor="#fff";
+        }
+    });
+    if (flag)
+    {
+      for( let i=0; i<bookList.length; i++)
+      {
+        if (bookListArray[i].isDeleted != undefined)
+        {
+          continue;
+        }
+        let html=`
+        <div class="book-outer_container">
+          <div class="book-inner_container">
+            <img src="${bookListArray[i].url}" alt="" class="book-img"/>
+            <h1 class="book-name">${bookListArray[i].name}</h1>
+            <p class="book-author"><small><i>${bookListArray[i].author}</i></small></p>
+            <p class="book-rating">${displayStar(bookListArray[i].rating)}</p>
+            <p class="book-price">${formatTotal(bookListArray[i].price)}&#x20AB;</p>
+            <div class="book-interaction">
+              <button class="book-favorite book-btn" id="${bookListArray[i].id}">
+                <i class="fa-solid fa-heart"></i>
+              </button>
+              <button class="book-cart book-btn" id="${bookListArray[i].id}">
+                <i class="fa-solid fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        `
+        productMain.innerHTML += html;
+      }
+      flag=0;
+    }
+    else 
+    {
+      for (let i = beginBook; i < endBook; i++) 
+      if( bookListArray[i] && bookListArray[i].isDeleted ==undefined)
+      {
+        let html = `
+        <div class="book-outer_container">
+          <div class="book-inner_container">
+            <img src="${bookListArray[i].url}" alt="" class="book-img"/>
+            <h1 class="book-name">${bookListArray[i].name}</h1>
+            <p class="book-author"><small><i>${bookListArray[i].author}</i></small></p>
+            <p class="book-rating">${displayStar(bookListArray[i].rating)}</p>
+            <p class="book-price">${formatTotal(bookListArray[i].price)}&#x20AB;</p>
+            <div class="book-interaction">
+              <button class="book-favorite book-btn" id="${bookListArray[i].id}">
+                <i class="fa-solid fa-heart"></i>
+              </button>
+              <button class="book-cart book-btn" id="${bookListArray[i].id}">
+                <i class="fa-solid fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      productMain.innerHTML += html;
+      }
+    }
+
+    let bookBtn=document.querySelectorAll(".book-cart");
+    bookBtn.forEach((item)=>{item.addEventListener('click',()=> displayBookLayout(item.id))});
+
+}
+
+function displayPageBook() {
+  const productContainer = document.querySelector(".product-btn_container");
+  productContainer.innerHTML="";
+  totalPages = Math.ceil(filterProducts.length / bookPerPages);
+    productContainer.innerHTML += `<button class="product-btn product-btn_prev">&lt;</button>`;
+
+    for (let i = 0; i < totalPages; i++) {
+      let html = `
+        <button class="product-btn product-btn_page" id="page-${i + 1}">${i + 1}</button>
+      `;
+      productContainer.innerHTML += html;
+    }
+
+    productContainer.innerHTML += `<button class="product-btn product-btn_next">&gt;</button>`;
+
+    // xử lý ấn chuyển trang
+    let pageBtn=document.querySelectorAll(".product-btn_page");
+    let prevBtn=document.querySelector(".product-btn_prev");
+    let nextBtn=document.querySelector(".product-btn_next");
+
+    pageBtn.forEach((button)=>{
+      button.addEventListener("click", ()=>{
+        currentPages=button.textContent;
+        if ( button.textContent== currentPages)
+        {
+          button.style.color="#fff";
+          button.style.backgroundColor="#00d664"
+        }
+        else {
+          button.classList.toggle("hidden");
+        }
+        displayContentBook();
+      })
+    });
+
+    prevBtn.addEventListener("click", ()=>{
+      if(currentPages >1)
+      currentPages--;
+      displayContentBook();
+    });
+
+    nextBtn.addEventListener("click",()=>{
+      if( currentPages <totalPages)
+      currentPages++;
+      displayContentBook();
+    });
+}
+
+
+// book layout to cart
+
+function displayBookLayout(id)
+{
+
+  let bookLayout=document.querySelector("#bookLayout");
+  let bookContent=document.querySelector(".product-content");
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
+
+  let bookInfo=bookListArray.filter(book => book.id==id);
+  bookContent.innerHTML="";
+
+  let description="";
+  if ( bookInfo[0].type=="english" || bookInfo[0].type=="japanese" || bookInfo[0].type=="chinese")
+    description="Sách về ngôn ngữ là hướng dẫn sâu sắc, khám phá vùng đất phong phú của từ ngữ, ngữ pháp và văn hóa ngôn ngữ. Từ vựng đa dạng và ví dụ thực tế giúp độc giả nâng cao kỹ năng ngôn ngữ một cách hiệu quả và thú vị."
+  else if ( bookInfo[0].type=="finance")
+    description="Cuốn sách kinh tế này cung cấp cái nhìn tổng quan sắc bén về thị trường và chính trị kinh tế, giúp độc giả hiểu rõ về các khía cạnh quan trọng của nền kinh tế hiện đại."
+  else if( bookInfo[0].type =="manga")
+    description="Manga là truyện tranh đặc sắc của Nhật Bản. Kết hợp nét vẽ tinh tế với những câu chuyện đa dạng, cảm xúc và tình tiết hấp dẫn, manga mở ra góc nhìn về thế giới văn hóa độc đáo của đất nước Nhật Bản."
+  else if ( bookInfo[0].type=="psychology")
+    description="Cuốn sách về tâm lý này là một hướng dẫn sâu sắc, khám phá những chiều sâu của tâm hồn con người. Tác giả nêu rõ về cảm xúc, quyết định và mối quan hệ, tạo nên một hành trình tìm hiểu bản thân và phát triển tinh thần, giúp độc giả đạt được cân bằng và sự tự chủ trong cuộc sống."
+    let html=
+  `
+  <div class="product-close"><span>X</span></div>
+  <div class="product-img"><img src="${bookInfo[0].url}" alt=""></div>
+  <div class="product-info">
+      <div class="product-name"><h2>${bookInfo[0].name}</h2></div>
+      <div class="product-type"><h4>Thể loại: ${bookInfo[0].type}</h4></div>
+      <div class="product-rating"><h4>Đánh giá: ${displayStar(bookInfo[0].rating)}</h4></div>
+      <div class="product-price"><h4>Giá Tiền: ${bookInfo[0].price}</h4></div>
+      <div class="product-description"><p>${description}</p></div>
+      <div class="product-control-quantity">
+          <button class="btn-des">-</button>
+          <input type="text" value="1" id="product-quantity">
+          <button class="btn-ins">+</button>
+      </div> 
+      <div><button class="add-to-cart">Thêm Vào Giỏ</button></div>
+  </div>
+  `
+
+  bookContent.innerHTML+=html;
+  bookLayout.style.display="block";
+
+
+  document.querySelector(".product-close").addEventListener('click',()=> {
+    bookLayout.style.display="none";
+  });
+
+  let valueQuantity=document.querySelector("#product-quantity");
+  document.querySelector(".btn-des").addEventListener('click',()=> {
+    if (valueQuantity.value>1)
+      valueQuantity.value--;
+  });
+  document.querySelector(".btn-ins").addEventListener('click',()=> {
+    valueQuantity.value++;
+  });
+  document.querySelector(".add-to-cart").addEventListener('click',()=> addToCart(bookInfo[0],valueQuantity.value))
+
+}
+
+// LOGIN, REGISTER
+
+accountBtn.forEach((btn) =>{
+  btn.addEventListener("click",()=>{
+    modalLogin.style.display="block";
+    modalRegister.style.display="none";
+  });
+});
+
+closeFormBtn.forEach((btn)=>{
+  btn.addEventListener("click",()=>{
+    modalLogin.style.display="none";
+    modalRegister.style.display="none";
+  });
+});
+
+btnOpenLogin.addEventListener("click",(event) => {
+  event.preventDefault();
+  modalLogin.style.display="block";
+  modalRegister.style.display="none";
+});
+btnOpenRegister.addEventListener("click",(event) => {
+  event.preventDefault();
+  modalLogin.style.display="none";
+  modalRegister.style.display="block";
+});
+// Register form 
+
+function validateEmail(email){
+  let regex=/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/;
+  return regex.test(email);
+}
+function validateUser(user){
+  let regex=/^[a-zA-Z0-9._-]{3,}$/
+  return regex.test(user);
+}
+
+function checkInputFromSignup(event){
+  let inputElement=event.target.value.trim();
+  let errorElement=event.target.parentElement.querySelector(".form-message");
+
+  if ( inputElement ==="")
+    errorElement.innerHTML="Vui lòng nhập thông tin vào!";
+  else if ( event.target.id==="username" &&!validateUser(inputElement))
+    errorElement.innerHTML="Tài khoản đăng nhập phải có ít nhất 3 kí tự trở lên, không chứa kí tự đặc biệt"
+  else if ( event.target.id==="password" && inputElement.length <6)
+    errorElement.innerHTML="Mật khẩu phải có ít nhất 6 kí tự.";
+  else if ( event.target.id==="email" && !validateEmail(inputElement))
+    errorElement.innerHTML="Địa chỉ email không hợp lệ.";
+  else if ( event.target.id==="fillpassword" && inputElement !== inputPasswordSignup.value)
+    errorElement.innerHTML="Mật khẩu nhập lại không giống nhau"
+  else
+    errorElement.innerHTML="";
+}
+
+inputUsernameSignUp.addEventListener("blur",checkInputFromSignup);
+inputEmailSignUp.addEventListener("blur",checkInputFromSignup);
+inputPasswordSignup.addEventListener("blur",checkInputFromSignup);
+fillPassSignup.addEventListener("blur",checkInputFromSignup);
+
+document.querySelector(".signupForm").addEventListener("submit",createUser);
+document.querySelector(".loginForm").addEventListener("submit",login);
+
+function createUser(event){
+  event.preventDefault();
+  userList=JSON.parse(localStorage.getItem('user'));
+  let username=inputUsernameSignUp.value.trim();
+  let email=inputEmailSignUp.value.trim();
+  let password=inputPasswordSignup.value.trim();
+  if (!username || !email || !password)
+  {
+    alert("Vui lòng nhập thông tin vào!");
+    return false;
+  }
+  let newUser= {
+    username: username,
+    password: password,
+    email: email,
+    id: userList.length+1,
+    dateSignUp: "",
+  };
+  // kiểm tra trùng tên đăng nhập
+  for (let i = 0; i < userList.length; i++) {
+    if (newUser.username == userList[i].username) {
+      inputUsernameSignUp.parentElement.querySelector(".form-message").innerHTML = "Tên đăng nhập đã có người sử dụng";
+      inputUsernameSignUp.focus();
+      return false;
+    }
+  }
+  newUser.dateSignUp= new Intl.DateTimeFormat("vi-VN",{
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  }).format(new Date());
+  userList.push(newUser);
+  localStorage.setItem('user',JSON.stringify(userList));
+  alert("Đã đăng ký thành công");
+  modalRegister.style.display="none";
+  window.location.reload();
+};
+// Login form
+//
+var currentCustomer;
+function login(event){
+  event.preventDefault();
+  userList=JSON.parse(localStorage.getItem('user'));
+  if ( !userLogin.value || !passLogin.value)
+  {
+    alert("Vui lòng nhập thông tin vào!");
+    return false;
+  }
+
+  for( let i=0; i < userList.length; i++ )
+  {
+    if(userLogin.value==userList[i].username && passLogin.value==userList[i].password)
+    {
+      localStorage.setItem('userLogin',JSON.stringify(userList[i]));
+      currentCustomer=userList[i];
+      window.location.reload();
+      return true;
+    }
+  }
+  document.querySelector(".loginForm .form-message").innerHTML="Tên đăng nhập hoặc mật khẩu không đúng"
+}
+
+userLogout.forEach((item)=>{
+  item.addEventListener("click",()=>{
+    localStorage.removeItem('userLogin');
+    location.href='index.html';
+  });
+});
+
+function checklogin()
+{
+  if(localStorage.getItem('userLogin')){
+    let user=JSON.parse(localStorage.getItem('userLogin'));
+
+    if (user.isDeleted == true)
+    {
+      alert("Tài khoản đã bị vô hiệu hóa !!!");
+    }
+    else {
+      let headerUser=document.querySelectorAll(".header-user");
+      headerUser.forEach((item)=>{
+        item.style.display="block";
+      });
+      let userName=document.querySelectorAll(".user-name");
+      userName.forEach((item)=>{
+        item.innerHTML=user.username;
+      });
+      let headerAccount=document.querySelectorAll(".header-account");
+      headerAccount.forEach((item)=>{
+        item.style.display="none";
+      });
+      if ( user.username=="admin" && user.password=="admin")
+        document.querySelector(".adminControl").style.display="block";
+    }
+
+
+  }
+}
+//cart 
+// add to cart and show
+
+function addToCart(book,quantityBook) {
+  let productArray = JSON.parse(localStorage.getItem('product'));
+  let productArrayLength = productArray.length;
+
+  let productItem = {
+    name: '',
+    type:'',
+    price: 0,
+    url: '',
+    id: '',
+    quantity: 0
+  };
+
+  let cartArray = JSON.parse(localStorage.getItem('cartCustomer')) || [];
+
+  for (let i = 0; i < productArrayLength; i++) {
+    if (productArray[i].id == book.id) {
+      productItem.name = productArray[i].name;
+      productItem.type=productArray[i].type;
+      productItem.price = productArray[i].price;
+      productItem.url = productArray[i].url;
+      productItem.id = productArray[i].id;
+      productItem.quantity= quantityBook;
+
+      let existProduct = cartArray.findIndex(item => item.id === productItem.id);
+      if (existProduct !== -1)
+        cartArray[existProduct].quantity=parseInt( cartArray[existProduct].quantity)+parseInt(productItem.quantity);
+        
+      else
+        cartArray.unshift(productItem);
+        
+
+      localStorage.setItem('cartCustomer', JSON.stringify(cartArray));
+      alert("Thêm sách thành công");
+      showCart();
+      headerCartQuantity();
+      let bookLayout=document.querySelector("#bookLayout");
+      bookLayout.style.display="none";
+    }
+  }
+
+}
+
+showCart();
+function showCart(){
+  let cartList=document.querySelector("#showcart .header-cart-list");
+  let cartArray=JSON.parse(localStorage.getItem('cartCustomer'));
+  
+  cartList.innerHTML=`<div class="cartTittle"><h5>Sản phẩm thêm vào</h5></div>`;
+  if (cartArray !== null)
+    for (let i=0; i<cartArray.length; i++){
+      let html=
+      `<div class="cartItem">
+        <div class="cart-item-img"><img src="${cartArray[i].url}" alt=""></div>
+        <div class="cart-item-name">${cartArray[i].name}</div>
+        <div class="cart-item-price">${formatTotal(cartArray[i].price)}&#x20AB;</div>
+        <button><i class="cart-item-remove fa-solid fa-x"></i></button>
+      </div>
+      `
+      cartList.innerHTML+=html;
+    }
+  else 
+  {
+    let html=`
+      <div><p>Không có sản phẩm nào trong giỏ hàng</p></div>
+    `
+    cartList.innerHTML+=html;
+  }
+
+}
+// remove from cart 
+let btnRemoveAllCart=document.querySelector(".removeAllCart");
+
+function removeCartItem(item)
+{
+  let cartArray=JSON.parse(localStorage.getItem('cartCustomer'));
+    cartArray.splice(item,1);
+    localStorage.setItem('cartCustomer',JSON.stringify(cartArray));
+    showCart();
+    headerCartQuantity();
+    showCustomerCart();
+    cartLayout();
+}
+
+btnRemoveAllCart.addEventListener("click", ()=> {
+  localStorage.removeItem("cartCustomer");
+  showCart();
+  headerCartQuantity();
+  showCustomerCart();
+})
+
+document.querySelector('.header-cart-list').addEventListener("click", (event) => {
+  if (event.target.classList.contains('cart-item-remove')) {
+    removeCartItem(event.target);
+  }
+});
+
+// Main Cart Layout
+
+ function showCustomerCart()
+  {
+    let contentCart=document.querySelector(".content-cart .boxcontent");
+    let cartArray=JSON.parse(localStorage.getItem('cartCustomer'));
+    let totalPrice=0;
+    contentCart.innerHTML="";
+    contentCart.innerHTML+=`
+    <div class="content-cart-group">
+      <div class="content-cart-info">STT</div>
+      <div class="content-cart-info">Sản Phẩm</div>
+      <div class="content-cart-info">Giá</div>
+      <div class="content-cart-info">Số Lượng</div>
+      <div class="content-cart-info">Thành Tiền</div>
+      <div class="content-cart-info">Thao Tác</div>
+    </div>`;
+    if (cartArray !== null)
+      for (let i=0; i<cartArray.length; i++){
+        let html=
+        ` <div class="cart-item-group">
+            <div class="cart--item cart--item-stt">${i+1}</div>
+            <div class="cart--item cart--item-img"><img src="${cartArray[i].url}"></div>
+            <div class="cart--item cart--item-price">${formatTotal(cartArray[i].price)}&#x20AB;</div>
+            <div class="cart--item cart--item-quantity">${cartArray[i].quantity}</div>
+            <div class="cart--item cart--item-sumPrice">${formatTotal(cartArray[i].price*cartArray[i].quantity)}&#x20AB;</div>
+            <button class="cart--item"><i class="cart--item-remove fa-solid fa-x"></i></button>
+          </div>
+        `
+        totalPrice+=cartArray[i].price*cartArray[i].quantity;
+        contentCart.innerHTML+=html;
+      }
+      contentCart.innerHTML+=`
+        <div class=cart-item-group>
+          <div class="cart--item cart--price">Tổng</div>
+          <div class="cart--item cart--price">${formatTotal(totalPrice)}&#x20AB;</div>
+      `
+ }
+
+ function cartLayout()
+{
+  let mainContent=document.querySelector('.main-content');
+  mainContent.innerHTML="";
+  let html=`<div class="Customer-info">
+  <div class="content-customer">
+    <h1 class="boxtitle">THÔNG TIN NHẬN HÀNG</h1>
+    <div class="boxcontent">
+      <div class="customer-group">
+        <label for="">Họ Tên:</label>
+        <div>
+          <input type="text" class="customer-input customer-name" id="customerName" placeholder="Nhập Họ Tên...">
+          <span class="errorCustomer"></span>
+        </div>
+      </div>
+      <div class="customer-group">
+        <label for="">Địa Chỉ Giao:</label>
+        <div>
+          <input type="text" class="customer-input customer-location" id="customerLocation" placeholder="Nhập Địa Chỉ Giao...">
+          <span class="errorCustomer"></span>
+        </div>
+      </div>
+      <div class="customer-group">
+        <label for="">Số Điện Thoại:</label>
+        <div>
+          <input type="text" class="customer-input customer-phone" id="customerPhone" placeholder="Nhập Số Điện Thoại...">
+          <span class="errorCustomer"></span>
+        </div>
+      </div>
+      <div class="customer-group">
+        <label for="">Email:</label>
+        <div>
+          <input type="text" class="customer-input customer-email" id="customerEmail" placeholder="Nhập Email...">
+          <span class="errorCustomer"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-customer">
+      <h1 class="boxtitle">PHƯƠNG THỨC THANH TOÁN</h1>
+      <div class="boxcontent">
+          <div class="payment_menthod">
+            <div class="payment"><input type="radio" name="payment_menthods" value="Tiền mặt">Tiền mặt</div>
+            <div class="payment"><input type="radio" name="payment_menthods" value="Chuyển khoản Ngân Hàng">Chuyển khoản Ngân Hàng</div>
+          </div>
+      </div>
+  </div>
+
+</div>
+
+<div class="content-cart">
+    <h1 class="boxtitle">GIỎ HÀNG</h1>
+    <div class="boxcontent">
+    </div>
+    <div class="btnCart-submit" style="position: absolute; right: 10px;">
+  <button class="submit-order">ĐỒNG Ý ĐẶT HÀNG</button>
+</div>
+</div>
+`
+  mainContent.innerHTML+=html;
+
+
+  showCustomerCart();
+  
+  document.querySelectorAll(".cart--item-remove").forEach((item)=>{
+    item.addEventListener("click", (event) => {
+      removeCartItem(event.target)
+    });
+  });
+  
+  // xử lý đặt hàng
+  // thông tin đặt
+
+  function validateName(name){
+    let fullnameRegex = /^[A-Za-z][a-z]*(\s[A-Za-z][a-z]*)*$/;
+    return fullnameRegex.test(name)
+  }
+  function validateEmail(email){
+    let emailRegex=/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/;
+    return emailRegex.test(email);
+  }
+  function validatePhone(phone){
+    let phoneRegex=/^[0][0-9]{8,9}$/;
+    return phoneRegex.test(phone);
+  }
+  let customerName=document.querySelector(".customer-name");
+  let customerLocation=document.querySelector(".customer-location");
+  let customerPhone=document.querySelector(".customer-phone");
+  let customerEmail=document.querySelector(".customer-email");
+  let customerPayMethod=document.querySelector(".payment_menthod");
+  let payMethod;
+
+  function checkInfo(event)
+  {
+    let inputCustomer=event.target.value.trim();
+    let errorMessage=event.target.parentElement.querySelector(".errorCustomer")
+    if ( inputCustomer ==="")
+    errorMessage.innerHTML="Vui lòng nhập thông tin giao hàng!";
+  else if ( event.target.id==="customerName" &&!validateName(inputCustomer))
+    errorMessage.innerHTML="Họ và tên nhập vào không hợp lệ, chỉ nhận kí tự"
+  else if ( event.target.id==="customerPhone" && !validatePhone(inputCustomer))
+    errorMessage.innerHTML="Số điện thoại nhập không hợp lệ";
+  else if ( event.target.id==="customerEmail" && !validateEmail(inputCustomer))
+    errorMessage.innerHTML="Email không đúng định dạng"
+  else
+    errorMessage.innerHTML="";
+  }
+
+  customerName.addEventListener("blur",checkInfo);
+  customerLocation.addEventListener("blur",checkInfo);
+  customerPhone.addEventListener("blur",checkInfo);
+  customerEmail.addEventListener("blur",checkInfo);
+  customerPayMethod.addEventListener("change",(event)=>{
+    if ( event.target.tagName==="INPUT" && event.target.type==="radio");
+        payMethod=event.target.value;
+  });
+
+  function addToOrder()
+  {
+    let customerCart=JSON.parse(localStorage.getItem("cartCustomer"));
+    let customerInfo=JSON.parse(localStorage.getItem("userLogin"));
+
+    const cartLength=customerCart.length;
+    let orderBook="";
+    let totalPrice=0;
+    if( !customerInfo)
+    {
+      alert("vui lòng đăng nhập trước khi đặt hàng !"); 
+      return false;
+    }
+    if (!customerCart || customerCart=="")
+    {
+      alert("Giỏ hàng trống không có gì để đặt cả :< ");
+      return false;
+    }
+    if (!customerName.value.trim() || !customerPhone.value.trim() || !customerEmail.value.trim() || !customerLocation.value.trim() )
+    {
+      alert("Vui lòng nhập đủ thông tin nhận hàng !");
+      return false;
+    }
+    if (!payMethod)
+    {
+      alert("Vui lòng chọn phương thức thanh toán !");
+      return false;
+    }
+    let orderInfo={
+      id: "",
+      name: "",
+      phone: "",
+      address: "",
+      accCustomer: "",
+      bookInfo: "",
+      dateOrder: "",
+      totalPrice: 0,
+      status: 0,
+      orderBook: ""
+    };
+    orderInfo.id=0;
+    orderInfo.name=customerName.value.trim();
+    orderInfo.phone=customerPhone.value.trim();
+    orderInfo.address=customerLocation.value.trim();
+    orderInfo.accCustomer=customerInfo;
+    orderInfo.bookArr=customerCart;
+    
+    for( let i=0; i < cartLength; i++)
+    {
+      totalPrice+= customerCart[i].price*customerCart[i].quantity;
+      orderBook+=`${customerCart[i].quantity + " x " + customerCart[i].name +"; "}`
+    }
+    orderInfo.totalPrice=totalPrice;
+    orderInfo.orderBook=orderBook;
+    orderInfo.dateOrder= new Intl.DateTimeFormat("vi-VN",{
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    }).format(new Date());
+
+    if (localStorage.getItem("orderCustomer"))
+    {
+      let customerOrder=JSON.parse(localStorage.getItem("orderCustomer"));
+      orderInfo.id=customerOrder.length;
+      customerOrder.unshift(orderInfo);
+      localStorage.setItem("orderCustomer", JSON.stringify(customerOrder));
+    }
+    else 
+    {
+      let customerOrder=[];
+      orderInfo.id=customerOrder.length;
+      customerOrder.unshift(orderInfo);
+      localStorage.setItem("orderCustomer",JSON.stringify(customerOrder));
+    }
+
+    alert("Cảm ơn bạn đã tin tưởng đặt hàng của chúng tôi ^^");
+    localStorage.removeItem("cartCustomer");
+    showCart();
+    showCustomerCart();
+  }
+
+  var submitOrder=document.querySelector(".submit-order")
+  submitOrder.addEventListener("click",addToOrder);
+
+  
+ }
+
+ let cartContent=document.querySelectorAll(".header-utility_cart");
+ cartContent.forEach((item)=>{
+    item.addEventListener("click",cartLayout);
+ });
+
+// xử lý layout  order
+ function showCustomerOrder(){
+  let contentOrder=document.querySelector(".Customer-order .boxcontent");
+  let orderArray=JSON.parse(localStorage.getItem("orderCustomer"));
+  let userLogin=JSON.parse(localStorage.getItem("userLogin"))
+  contentOrder.innerHTML="";
+  contentOrder.innerHTML+=`
+  <div class="content-order-group">
+      <div class="content-order-info">MÃ ĐƠN HÀNG</div>
+      <div class="content-order-info content-order-product">SẢN PHẨM</div>
+      <div class="content-order-info">NGÀY ĐẶT</div>
+      <div class="content-order-info">TỔNG TIỀN</div>
+      <div class="content-order-info">TRẠNG THÁI</div>
+    </div>
+  `
+
+  for( let i=0; i < orderArray.length; i++)
+  {
+    console.log(userLogin.id);
+    console.log(orderArray[i].accCustomer.id);
+    let html=``;
+    if ( userLogin.id==orderArray[i].accCustomer.id)
+    {
+      html=`
+      <div class="order-item-group">
+        <div class="order-item">${orderArray[i].id}</div>
+        <div class="order-item order-item-info">${orderArray[i].orderBook.split(";").join("<br>")}</div>
+        <div class="order-item">${orderArray[i].dateOrder}</div>
+        <div class="order-item">${formatTotal(orderArray[i].totalPrice)}&#x20AB;</div>
+        <div class="order-item" style="color: ${orderStatusStyle(orderArray[i].status)};font-weight: bolder;">${orderStatus(orderArray[i].status)}</div>
+    </div>
+      `
+    }
+    else 
+    {
+      contentOrder.innerHTML+=html;
+    }
+    contentOrder.innerHTML+=html;
+  }
+
+ }
+
+ function orderLayout(){
+  let mainContent=document.querySelector(".main-content");
+  mainContent.innerHTML="";
+  let html=`
+  <div class="Customer-order">
+  <h1 class="boxtitle">ĐƠN HÀNG CỦA BẠN</h1>
+  <div class="boxcontent">
+  </div>
+</div>
+  `
+  mainContent.innerHTML+=html;
+
+  showCustomerOrder();
+
+ }
+
+ let orderContent=document.querySelectorAll(".header-utility_order");
+ orderContent.forEach((item)=>item.addEventListener("click",orderLayout));
+
+// Admin
+
 const toggleHidden = (element) => {
   element.classList.toggle("hidden");
 };
@@ -405,7 +1219,8 @@ const addLayoutEvent = () => {
 };
 addLayoutEvent();
 const generatePaginationButton = () => {
-  let page = (bookList.length - deletedBook) / bookPerPage;
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
+  let page = (bookListArray.length - deletedBook) / bookPerPage;
   let btnHtml = "";
   let count = 1;
   while (count < page + 1) {
@@ -413,11 +1228,22 @@ const generatePaginationButton = () => {
       count
     )}">${Math.round(count)}</button>\n`;
     count++;
-  }
-  return btnHtml;
+  }  return btnHtml;
 };
+
+function headerAdmin(){
+  let headerUtility=document.querySelector(".header-utility");
+  let headerSearch=document.querySelector(".header-search");
+  let headerCart=document.querySelector(".header-cart");
+  let headerOrder=document.querySelector(".header-order");
+  headerUtility.style.display="flex";
+  headerUtility.style.justifyContent="center"; 
+  headerSearch.style.display="none";
+  headerCart.style.display="none";
+  headerOrder.style.display="none";
+}
+
 const generateConditionalInteract = (book) => {
-  //Tao layout interact va cac button tuong ung voi trang admn hoac user
   const buttonHtml =
     adminMode == 1
       ? ` <button class="btn-book_manipulate btn-book" id="book-${book.id}">
@@ -435,14 +1261,10 @@ const generateConditionalInteract = (book) => {
 
   return buttonHtml;
 };
+
 const insertBookSection = (parent) => {
   currentPage = 0;
-  const btnAddHtml =
-    adminMode == 1
-      ? ` 
-  <button class="btn-option_manipulate btn-manipulate_add btn-admin"><i class="fa-solid fa-plus"></i></button>
-`
-      : "";
+  const btnAddHtml =adminMode == 1? ` <button class="btn-option_manipulate btn-manipulate_add btn-admin"><i class="fa-solid fa-plus"></i></button>`: "";
   const bookSectionHtml = `<section class="book-section_outer">
     <section class="admin-product_container book-section_inner"></section>
     <div class="pagination-btn_container">
@@ -455,7 +1277,7 @@ const insertBookSection = (parent) => {
       </button>
     </div>
   </section>
-  ${btnAddHtml}`; ///
+  ${btnAddHtml}`;
 
   parent.innerHTML = bookSectionHtml; //Them bookSection vao trang
   bookSectionOuterContainer = document.querySelector(".book-section_outer");
@@ -465,45 +1287,40 @@ const insertBookSection = (parent) => {
   btnPaginationList = document.querySelectorAll(".btn-pagination_page");
   displayBook();
   addPaginationEvent();
-  if (adminMode == 1) {
-    //Chi add cac su kien delete va manipulate neu vao che do chinh sua sach cua admin
+  if (adminMode == 1) {   //Chi add cac su kien delete va manipulate neu vao che do chinh sua sach cua admin
     btnManipulateAdd = document.querySelector(".btn-manipulate_add");
     addDeleteProductEvent();
     addManipulateEvent();
     manipulateAddBook();
   }
+  headerAdmin();
 };
+
 const displayBook = () => {
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
   let bookHTML = "";
   const bookStartIndex = currentPage * bookPerPage;
   let bookCount = currentPage * bookPerPage + bookPerPage; //Vi tri cua cuon sach cuoi cung phai display trong vong lap
   for (
     let i = bookStartIndex; //Vi tri index cua cuon sach phai display dau tien dua theo trang hien tai
-    i < bookCount && i < bookList.length; //Vong lap chi dung khi den vi tri sach cuoi cung phai display trong trang hoac khi da het Array sach
+    i < bookCount && i < bookListArray.length; //Vong lap chi dung khi den vi tri sach cuoi cung phai display trong trang hoac khi da het Array sach
     i++
   ) {
-    if (bookList[i]?.isDeleted != undefined) {
+    if (bookListArray[i]?.isDeleted != undefined) {
       bookCount++;
-      continue;
-      //Neu sach da co thuoc tinh da~ xoa' thi tang so sach phai display trong trang len va nhay qu alan lap tiep theo
+      continue;       //Neu sach da co thuoc tinh da~ xoa' thi tang so sach phai display trong trang len va nhay qu alan lap tiep theo
     }
     bookHTML += `<div class="book-outer">
     <div class="book-inner">
-      <img
-        src="${bookList[i].url}"
-        alt=""
-        class="book-img"
-        width="200px"
-        height="250px"
-      />
-      <h1 class="book-name">${bookList[i].name}</h1>
+      <img src="${bookListArray[i].url}" alt="" class="book-img"/>
+      <h1 class="book-name">${bookListArray[i].name}</h1>
       <p class="book-author">
-        <small><i>${bookList[i].author}</i></small>
+        <small><i>${bookListArray[i].author}</i></small>
       </p>
-      <p class="book-rating">${displayStar(bookList[i].rating)}</p>
-      <p class="book-price">${formatTotal(bookList[i].price)}&#x20AB;</p>
-      <div class="book-interact  id="book-${bookList[i].id}">
-     ${generateConditionalInteract(bookList[i])}
+      <p class="book-rating">${displayStar(bookListArray[i].rating)}</p>
+      <p class="book-price">${formatTotal(bookListArray[i].price)}&#x20AB;</p>
+      <div class="book-interact  id="book-${bookListArray[i].id}">
+     ${generateConditionalInteract(bookListArray[i])}
     </div>
     </div>
     </div>`;
@@ -521,7 +1338,8 @@ const displayBook = () => {
 };
 
 const addPaginationEvent = () => {
-  totalPage = Math.ceil((bookList.length - deletedBook) / bookPerPage); //Dung ceil de lam tron so trang cho cac cuon sach le ra 1 trang moi.Tru them deletebook de giam so phan tu tao ra trang moi vi se khong display no ra
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
+  totalPage = Math.ceil((bookListArray.length - deletedBook) / bookPerPage); //Dung ceil de lam tron so trang cho cac cuon sach le ra 1 trang moi.Tru them deletebook de giam so phan tu tao ra trang moi vi se khong display no ra
   btnPaginationList[0].classList.add("active-btn"); //Khi vua load pagination trang dau tien hay phan tu thu [0] cua list btnPagination se la activeButton
   const updateButtonStates = () => {
     btnPaginationPrevious.disabled = currentPage === 0; //Cap nhat button prev va next lien tuc de disable no khi bam cac so page khac nhau
@@ -561,10 +1379,9 @@ const addPaginationEvent = () => {
     displayBook();
     updateButtonStates();
     highlightActiveButton();
-    if (adminMode == 1) {
+    if (adminMode == 1) {     //Neu o trang thai admin va o mode manage product thi se them nut xoa san pham cho tung cuon sach va them su kien xoa va su kien sua thong tin sach
       addDeleteProductEvent();
       addManipulateEvent();
-      //Neu o trang thai admin va o mode manage product thi se them nut xoa san pham cho tung cuon sach va them su kien xoa va su kien sua thong tin sach
     }
   });
 
@@ -578,37 +1395,36 @@ const addPaginationEvent = () => {
     });
   });
 };
+
 const addDeleteProductEvent = () => {
   btnDeleteProductList.forEach((btn) => {
+
     btn.addEventListener("click", () => {
       if (window.confirm("Xac nhan xoa san pham: ") == false) return;
       const bookId = btn.getAttribute("id").split("-");
-      bookList[bookId[1]].isDeleted = true;
+      let bookListArray=JSON.parse(localStorage.getItem("product"));
+
+      bookListArray.filter(product => product.id == bookId[1])[0].isDeleted=true;
+
       deletedBook++;
-      totalPage = Math.ceil((bookList.length - deletedBook) / bookPerPage);
+      totalPage = Math.ceil((bookListArray.length - deletedBook) / bookPerPage);
+      localStorage.setItem("product", JSON.stringify(bookListArray));
       insertBookSection(main);
+      displayContentBook();
     });
   });
 };
 
+
 const manipulateBookInfo = (book) => {
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
   const confirmManipulate = document.querySelector(".manipulate_confirm");
-  const manipulateImageInput = document.querySelector(
-    ".manipulate-image_input"
-  );
+  const manipulateImageInput = document.querySelector(".manipulate-image_input");
   const manipulateNameInput = document.querySelector(".manipulate-name_input");
-  const manipulateAuthorInput = document.querySelector(
-    ".manipulate-author_input"
-  );
-  const manipulateTypeSelect = document.querySelector(
-    ".manipulate-type_select"
-  );
-  const manipulateRatingSelect = document.querySelector(
-    ".manipulate-rating_select"
-  );
-  const manipulatePriceInput = document.querySelector(
-    ".manipulate-price_input"
-  );
+  const manipulateAuthorInput = document.querySelector(".manipulate-author_input");
+  const manipulateTypeSelect = document.querySelector(".manipulate-type_select");
+  const manipulateRatingSelect = document.querySelector(".manipulate-rating_select");
+  const manipulatePriceInput = document.querySelector(".manipulate-price_input");
   let selectType = null;
   let selectRating = null;
   let inputFile = null;
@@ -641,25 +1457,26 @@ const manipulateBookInfo = (book) => {
     const bookType = selectType ?? book.type;
     const bookRating = selectRating ?? book.rating;
     const bookPrice = manipulatePriceInput.value ?? book.price;
-    book.url = bookImg;
-    book.name = bookName;
-    book.author = bookAuthor;
-    book.type = bookType;
-    book.price = bookPrice;
-    book.rating = bookRating;
+
+    let changeBookInfo=bookListArray.find(books => books.id ===book.id);
+    changeBookInfo.url = bookImg;
+    changeBookInfo.name = bookName;
+    changeBookInfo.author = bookAuthor;
+    changeBookInfo.type = bookType;
+    changeBookInfo.price = bookPrice;
+    changeBookInfo.rating = bookRating;
+
+    localStorage.setItem("product",JSON.stringify(bookListArray));
     window.alert("Book info has been changed!");
     toggleHidden(layout);
     toggleHidden(containerManipulateDetail);
     insertBookSection(main);
-
     //sau khi da confirm thi dong div manipulate detail va cap nhat thong tin
   });
 };
 
 const closeProductManipulateDetail = () => {
-  const containerManipulateDetailClose = document.querySelector(
-    ".btn-manipulate_close"
-  );
+  const containerManipulateDetailClose = document.querySelector(".btn-manipulate_close");
 
   if (containerManipulateDetail != null) {
     layout.onclick = (event) => {
@@ -675,30 +1492,25 @@ const closeProductManipulateDetail = () => {
 };
 
 const openProductManipulateDetail = (btn) => {
+  let bookListArray=JSON.parse(localStorage.getItem("product"));
   const btnId = parseInt(btn.getAttribute("id").split("-")[1]);
-  const book = bookList.find((bookToFind) => bookToFind.id == btnId);
+  const book = bookListArray.find((bookToFind) => bookToFind.id == btnId);
   const html = `
     <article class="manipulate-detail">
       <button class="btn-manipulate_close">
         <i class="fa-solid fa-x"></i>
       </button>
       <section class="manipulate-image_container">
-        <img src="${
-          book.url
-        }" alt="" width="180px" height="300px" class="manipulate-image_old"/>
-        <img src="Img/blank_img.png" alt="" width="180px" height="300px" class="manipulate-image_new" />
+        <img src="${book.url}" alt="" width="180px" height="300px" class="manipulate-image_old"/>
+        <img src="img/blank_img.png" alt="" width="180px" height="300px" class="manipulate-image_new" />
       </section>
       <section class="manipulate-input_container">
         <label>Image:</label>
         <input type="file" name="" class="manipulate-image_input" />
         <label>Name:</label>
-        <input type="text" placeholder="${
-          book.name
-        }" class="manipulate-name_input"/>
+        <input type="text" placeholder="${book.name}" class="manipulate-name_input"/>
         <label>Author:</label>
-        <input type="text" placeholder="${
-          book.author
-        }" class="manipulate-author_input" />
+        <input type="text" placeholder="${book.author}" class="manipulate-author_input" />
         <label>Type:</label>
         <select class="manipulate-type_select">
           <option value="english">English</option>
@@ -717,13 +1529,9 @@ const openProductManipulateDetail = (btn) => {
         <option value="5">5</option>
       </select>
         <label>Price:</label>
-        <input type="text" placeholder="${formatTotal(
-          book.price
-        )}&#8363;" class="manipulate-price_input" />
+        <input type="text" placeholder="${formatTotal(book.price)}&#8363;" class="manipulate-price_input" />
       </section>
-      <button class="manipulate_confirm" id="${
-        book.id
-      }"><i class="fa-solid fa-check"></i></button>
+      <button class="manipulate_confirm" id="${book.id}"><i class="fa-solid fa-check"></i></button>
     </article>
     
   `;
@@ -739,6 +1547,7 @@ const toggleProductManipulateDetail = (btn) => {
   manipulateBookInfo(book);
   closeProductManipulateDetail();
 };
+
 const addManipulateEvent = () => {
   btnManipulateProductList.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -799,6 +1608,7 @@ const openManipulateAdd = () => {
   btnAddBookConfirm = document.querySelector(".btn-add_confirm");
   toggleHidden(layout);
 };
+
 const closeManipulateAdd = () => {
   if (containerManipulateAdd != null) {
     layout.onclick = (event) => {
@@ -812,6 +1622,7 @@ const closeManipulateAdd = () => {
     containerManipulateAdd.remove();
   });
 };
+
 const addBookToListEvent = () => {
   let inputFile = null;
   let selectRating = addBookRatingSelect.value;
@@ -826,6 +1637,7 @@ const addBookToListEvent = () => {
           manipulateAddImage.src = inputFile;
         }
       };
+
       reader.readAsDataURL(selectedFile);
     } else {
       return;
@@ -838,20 +1650,14 @@ const addBookToListEvent = () => {
     selectType = addBookTypeSelect.value;
   });
   btnAddBookConfirm.addEventListener("click", () => {
+    let bookListArray=JSON.parse(localStorage.getItem("product"));
     const bookName = addBookNameInput.value;
     const bookPrice = parseInt(addBookPriceInput.value);
     const bookAuthor = addBookPriceInput.value;
     const bookImage = inputFile;
     const bookType = selectType;
     const bookRating = selectRating;
-    if (
-      bookName &&
-      bookAuthor &&
-      bookPrice &&
-      bookImage &&
-      bookType &&
-      bookRating
-    ) {
+    if (bookName &&bookAuthor &&bookPrice &&bookImage &&bookType &&bookRating) {
       let book = {
         name: bookName,
         price: bookPrice,
@@ -861,11 +1667,13 @@ const addBookToListEvent = () => {
         rating: bookRating,
         id: 0,
       };
-      bookList.unshift(book);
-      book.id = bookList.length;
+
+      book.id = bookListArray.length;
+      bookListArray.unshift(book);
       containerManipulateAdd.remove();
       toggleHidden(containerManipulateAdd);
       toggleHidden(layout);
+      localStorage.setItem("product",JSON.stringify(bookListArray));
       insertBookSection(main);
       window.alert("Added new book to File~");
     } else {
@@ -876,6 +1684,7 @@ const addBookToListEvent = () => {
     }
   });
 };
+
 const manipulateAddBook = () => {
   btnManipulateAdd.addEventListener("click", () => {
     openManipulateAdd();
@@ -883,27 +1692,21 @@ const manipulateAddBook = () => {
     closeManipulateAdd();
   });
 };
-const formatTotal = (number) => {
-  const numberString = String(number);
-  let result = "";
-  for (let i = numberString.length - 1, count = 0; i >= 0; i--, count++) {
-    if (count > 0 && count % 3 === 0) {
-      result = "." + result;
-    }
-    result = numberString[i] + result;
-  }
-  return result;
-};
+
+
+
 const orderStatus = (status) => {
-  if (status == 0) return "Pending";
-  if (status == 1) return "Confirm";
-  if (status == 2) return "Decline";
+  if (status == 0) return "Chưa Xử Lý";
+  if (status == 1) return "Đã Xác Nhận";
+  if (status == 2) return "Đơn Bị Từ Chối";
 };
+
 const orderStatusStyle = (status) => {
   if (status == 0) return "gold";
   else if (status == 1) return "#00d664";
   else return "#f53b57";
 };
+
 const toggleSortStatus = (element) => {
   if (element.classList.contains("down")) {
     element.classList.remove("down");
@@ -949,46 +1752,67 @@ const insertOrderSection = () => {
   btnSortConfirm = document.querySelector(".btn-sort_confirm");
   btnSortDecline = document.querySelector(".btn-sort_decline");
   btnSortPending = document.querySelector(".btn-sort_pending");
-  insertOrderData(orderList);
+  insertOrderData();
   orderSortEvent();
+  headerAdmin();
 };
-const insertOrderData = (orderList) => {
+
+const insertOrderData = (orderlist) => {
+  let orderArray=JSON.parse(localStorage.getItem("orderCustomer"));
   let orderDataHtml = " ";
-  orderList.forEach((order) => {
-    orderDataHtml += `
-    <tr class="order-data" id="order-${order.orderId}">
-    <td class="data-user_id">Cus${order.userId}</td>
-    <td class="data-order_id">Ord${order.orderId}</td>
-    <td class="data-order_date">${order.date}</td>
-    <td class="data-order_total">${formatTotal(order.total)}&#x20AB;</td>
-    <td  class="data-order_status" style="color:${orderStatusStyle(
-      order.status
-    )}">${orderStatus(order.status)}</td>
-  </tr>`;
-  });
+  if (orderlist)
+  {
+    orderlist.forEach((order) => {
+      orderDataHtml += `
+      <tr class="order-data" id="order-${order.id}">
+      <td class="data-user_id">Cus${order.accCustomer.id}</td>
+      <td class="data-order_id">Ord${order.id}</td>
+      <td class="data-order_date">${order.dateOrder}</td>
+      <td class="data-order_total">${formatTotal(order.totalPrice)}&#x20AB;</td>
+      <td  class="data-order_status" style="color:${orderStatusStyle(
+        order.status
+      )}">${orderStatus(order.status)}</td>
+    </tr>`;
+    });
+  }
+  else 
+  {
+    orderArray.forEach((order) => {
+      orderDataHtml += `
+      <tr class="order-data" id="order-${order.id}">
+      <td class="data-user_id">Cus${order.accCustomer.id}</td>
+      <td class="data-order_id">Ord${order.id}</td>
+      <td class="data-order_date">${order.dateOrder}</td>
+      <td class="data-order_total">${formatTotal(order.totalPrice)}&#x20AB;</td>
+      <td  class="data-order_status" style="color:${orderStatusStyle(
+        order.status
+      )}">${orderStatus(order.status)}</td>
+    </tr>`;
+    });
+  }
   containerOrderSection.innerHTML = orderDataHtml;
   btnOrderDataList = document.querySelectorAll(".order-data");
   addOrderDetailEvent();
 };
+
 const openOrderDetail = (orderData) => {
   const orderId = parseInt(orderData.getAttribute("id").split("-")[1]);
-
-  const order = orderList.find((orderToFind) => orderToFind.orderId == orderId);
+  const order = JSON.parse(localStorage.getItem("orderCustomer")).find((orderToFind) => orderToFind.id == orderId);
   const detailHtml = `
-  <div class="order-detail" id="order-${order.orderId}">
+  <div class="order-detail" id="order-${order.id}">
   <button class="btn-order_close"><i class="fa-solid fa-x"></i></button>
   <p class="order-label"><strong>User Id</p></strong>
-  <p class="order-user_id">${order.userId}</p>
+  <p class="order-user_id">${order.accCustomer.id}</p>
   <p class="order-label"><strong>Order Id</p></strong>
-  <p class="order-order_id">${order.orderId}</p>
+  <p class="order-order_id">${order.id}</p>
   <p class="order-label"><strong>Order info: </p></strong>
-  <p class="order-info">${order.info}</p>
+  <p class="order-info">${order.orderBook}</p>
   <p class="order-label"><strong>Order date</p></strong>
-  <p class="order-date">${order.date}</p>
+  <p class="order-date">${order.dateOrder}</p>
   <p class="order-label"><strong>Address</p></strong>
   <p order-address>${1}</p>
   <p class="order-label"><strong>Total</p></strong>
-  <p class="order-total">${order.total}&#x20AB;</p>
+  <p class="order-total">${order.totalPrice}&#x20AB;</p>
   <p class="order-label"><strong>Status</strong></p>
   <p class="order-status" style="color:${orderStatusStyle(
     order.status
@@ -1006,6 +1830,7 @@ const openOrderDetail = (orderData) => {
   validateOrderEvent(order);
   toggleHidden(layout);
 };
+
 const closeOrderDetail = () => {
   if (adminMode == 2) {
     layout.onclick = () => {
@@ -1013,6 +1838,7 @@ const closeOrderDetail = () => {
       containerOrderDetail.remove();
       return;
     };
+
     btnOrderClose.addEventListener("click", () => {
       toggleHidden(layout);
       toggleHidden(containerOrderDetail);
@@ -1020,24 +1846,29 @@ const closeOrderDetail = () => {
     });
   }
 };
+
 const validateOrderEvent = (order) => {
+  let orderListArray=JSON.parse(localStorage.getItem("orderCustomer"));
   btnOrderConfirm.addEventListener("click", () => {
-    const index = orderList.findIndex((o) => o.orderId == order.orderId);
-    orderList[index].status = 1;
+    const index = orderListArray.findIndex((o) => o.id == order.id);
+    orderListArray[index].status = 1;
     toggleHidden(layout);
     toggleHidden(containerOrderDetail);
     containerOrderDetail.remove();
     insertOrderSection();
+    localStorage.setItem("orderCustomer",JSON.stringify(orderListArray))
   });
   btnOrderDecline.addEventListener("click", () => {
-    const index = orderList.findIndex((o) => o.orderId == order.orderId);
-    orderList[index].status = 2;
+    const index = orderListArray.findIndex((o) => o.id == order.id);
+    orderListArray[index].status = 2;
     toggleHidden(layout);
     toggleHidden(containerOrderDetail);
     containerOrderDetail.remove();
     insertOrderSection();
+    localStorage.setItem("orderCustomer",JSON.stringify(orderListArray))
   });
 };
+
 const addOrderDetailEvent = () => {
   btnOrderDataList.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1046,82 +1877,88 @@ const addOrderDetailEvent = () => {
     });
   });
 };
+
 const orderSortEvent = () => {
+  let orderListArray=JSON.parse(localStorage.getItem("orderCustomer"));
   btnSortUser.addEventListener("click", () => {
-    console.log(1);
-    const orderListSort = orderList.slice();
+    const orderListSort = orderListArray.slice();
     if (btnSortUser.classList.contains("down")) {
-      orderListSort.sort((ordA, ordB) => ordB.userId - ordA.userId);
+      orderListSort.sort((ordA, ordB) => ordB.accCustomer.id - ordA.accCustomer.id);
       btnSortUser.innerHTML = `<i class="fa-solid fa-person-arrow-down-to-line"></i>`;
 
       toggleSortStatus(btnSortUser);
     } else {
-      orderListSort.sort((ordA, ordB) => ordA.userId - ordB.userId);
+      orderListSort.sort((ordA, ordB) => ordA.accCustomer.id - ordB.accCustomer.id);
       btnSortUser.innerHTML = `<i class="fa-solid fa-person-arrow-up-from-line"></i>`;
       toggleSortStatus(btnSortUser);
     }
+    localStorage.setItem("orderCustomer",JSON.stringify(orderListSort));
     insertOrderData(orderListSort);
   });
   btnSortOrder.addEventListener("click", () => {
-    const orderListSort = orderList.slice();
+    const orderListSort = orderListArray.slice();
     if (btnSortOrder.classList.contains("down")) {
-      orderListSort.sort((ordA, ordB) => ordB.orderId - ordA.orderId);
+      orderListSort.sort((ordA, ordB) => ordB.id - ordA.id);
       btnSortOrder.innerHTML = `<i class="fa-solid fa-arrow-down-9-1"></i>`;
       toggleSortStatus(btnSortOrder);
     } else {
-      orderListSort.sort((ordA, ordB) => ordA.orderId - ordB.orderId);
+      orderListSort.sort((ordA, ordB) => ordA.id - ordB.id);
       btnSortOrder.innerHTML = `<i class="fa-solid fa-arrow-up-1-9"></i>`;
       toggleSortStatus(btnSortOrder);
     }
-
+    localStorage.setItem("orderCustomer",JSON.stringify(orderListSort));
     insertOrderData(orderListSort);
   });
   btnSortAmount.addEventListener("click", () => {
-    const orderListSort = orderList.slice();
+    const orderListSort = orderListArray.slice();
 
     if (btnSortAmount.classList.contains("down")) {
-      orderListSort.sort((ordA, ordB) => ordB.total - ordA.total);
+      orderListSort.sort((ordA, ordB) => ordB.totalPrice - ordA.totalPrice);
       btnSortAmount.innerHTML = `<i class="fa-solid fa-arrow-down-wide-short"></i>`;
       toggleSortStatus(btnSortAmount);
     } else {
-      orderListSort.sort((ordA, ordB) => ordA.total - ordB.total);
+      orderListSort.sort((ordA, ordB) => ordA.totalPrice - ordB.totalPrice);
       btnSortAmount.innerHTML = `<i class="fa-solid fa-arrow-up-short-wide"></i>`;
       toggleSortStatus(btnSortAmount);
     }
-
+    localStorage.setItem("orderCustomer",JSON.stringify(orderListSort));
     insertOrderData(orderListSort);
   });
   btnSortConfirm.addEventListener("click", () => {
     const orderListSort = new Array();
-    orderList.forEach((order) => {
-      if (order.status == 1) orderListSort.push(order);
+    orderListArray.forEach((order) => {
+      if (order.status == 1) 
+        orderListSort.push(order);
     });
     insertOrderData(orderListSort);
   });
   btnSortDecline.addEventListener("click", () => {
     const orderListSort = new Array();
-    orderList.forEach((order) => {
+    orderListArray.forEach((order) => {
       if (order.status == 2) orderListSort.push(order);
     });
     insertOrderData(orderListSort);
   });
   btnSortPending.addEventListener("click", () => {
     const orderListSort = new Array();
-    orderList.forEach((order) => {
+    orderListArray.forEach((order) => {
       if (order.status == 0) orderListSort.push(order);
     });
     insertOrderData(orderListSort);
   });
 };
+
 const calcTotalSpent = (userId) => {
-  let total = orderList.reduce((accumulator, order) => {
-    if (order.userId == userId) {
-      accumulator += order.total;
+  let orderListArray=JSON.parse(localStorage.getItem("orderCustomer"));
+  let total = orderListArray.reduce((accumulator, order) => {
+    if (order.accCustomer.id == userId) {
+      accumulator += order.totalPrice;
     }
     return accumulator;
   }, 0);
   return total;
 };
+
 const insertUserSection = () => {
   adminMode = 3;
   const userSectionHtml = `  <section class="admin-user_container">
@@ -1143,44 +1980,53 @@ const insertUserSection = () => {
   containerUserSection = document.querySelector(".user-section");
   insertUserData();
   deleteUserEvent();
+  headerAdmin();
 };
 
 const insertUserData = () => {
-  userList.forEach((user) => {
+  let userListArray=JSON.parse(localStorage.getItem("user"));
+  userListArray.forEach((user) => {
     if (user.isDeleted) return;
     const userDataHtml = `
     <tr class="user-data">
           <td class="user-data_id">${user.id}</td>
           <td class="user-data_username">${user.username}</td>
-          <td class="user-data_total">${formatTotal(
-            calcTotalSpent(user.id)
-          )}</td>
-          <td class="user-data_date">${"24/11/2004"}</td>
-          <td class="user-data_button" id="user-${
-            user.id
-          }"><button class="user-data_delete" ><i class="fa-solid fa-user-slash"></i></button></td>
+          <td class="user-data_total">${formatTotal(calcTotalSpent(user.id))}</td>
+          <td class="user-data_date">${user.dateSignUp}</td>
+          <td class="user-data_button" id="user-${user.id}">
+            <button class="user-data_delete" ><i class="fa-solid fa-user-slash"></i></button>
+          </td>
     </tr>
     `;
     containerUserSection.insertAdjacentHTML("beforeend", userDataHtml);
   });
   btnDeleteUserList = document.querySelectorAll(".user-data_button");
 };
+
 const deleteUserEvent = () => {
+  let userListArray=JSON.parse(localStorage.getItem("user"));
   btnDeleteUserList.forEach((btn) => {
     btn.addEventListener("click", () => {
       let result = window.confirm("Confirm delete user?");
       if (!result) return;
       const userId = parseInt(btn.getAttribute("id").split("-")[1]);
-      if (userId) {
-        const userDelete = userList.find((user) => user.id == userId);
+      console.log(userId);
+      if (userId !=1) {
+        const userDelete = userListArray.find((user) => user.id == userId);
         if (userDelete) {
           userDelete.isDeleted = true;
+          localStorage.setItem("user",JSON.stringify(userListArray));
           insertUserSection();
         }
+      }
+      else
+      {
+        alert("Admin không thể tự xóa chính mình !!!!");
       }
     });
   });
 };
+
 const insertStatisticSection = () => {
   const statisticSectionHtml = `
   <section class="admin-statistic_container">
@@ -1197,8 +2043,8 @@ const insertStatisticSection = () => {
 
       </tbody>
     </table>
-    <p class="statistic-p">Total Sold: <span class="statistic-sold statistic-label"></span></p>
-    <p class="statistic-p">Total Revenue: <span class="statistic-revenue statistic-label"</p>
+    <p class="statistic-p">Tổng sản phẩm đã bán: <span class="statistic-sold statistic-label"></span></p>
+    <p class="statistic-p">Tổng doanh thu: <span class="statistic-revenue statistic-label"</p>
   </section>
   <button class="btn-statistic_chart btn-statistic btn-admin"><i class="fa-solid fa-chart-simple"></i></button>`;
   main.innerHTML = statisticSectionHtml;
@@ -1208,15 +2054,17 @@ const insertStatisticSection = () => {
   btnStatistic = document.querySelector(".btn-statistic");
   addBtnStatisticEvent();
   insertStatisticData();
+  headerAdmin();
 };
 
 const insertStatisticData = () => {
+  let orderListArray=JSON.parse(localStorage.getItem("orderCustomer"));
   const bookCountMap = new Map();
-  orderList.forEach((order) => {
-    order.bookArr.forEach((book) => {
+  orderListArray.forEach((order) => {
+      order.bookArr.forEach((book) => {
       const { id, quantity, name, type, price } = book;
-
       if (bookCountMap.has(id)) {
+
         bookCountMap.set(id, {
           count: bookCountMap.get(id).count + quantity,
           name,
@@ -1233,26 +2081,23 @@ const insertStatisticData = () => {
     count: details.count,
     name: details.name,
     type: details.type,
-    price: details.price,
+    price: details.price
   }));
   let bookTdHtml = "";
   const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
   bookTempArr.forEach((book) => {
-    console.log(book);
     bookTdHtml += ` <tr class="statistic-data">
 <td class="statistic-data_id">${book.id}</td>
 <td class="statistic-data_name">${book.name}</td>
 <td class="statistic-data_type">${book.type}</td>
 <td class="statistic-data_count">${book.count}</td>
 </tr>`;
-    totalSold+=book.count;
-    totalRevenue+=(book.count*book.price);
-    console.log(totalRevenue);
+  totalSold+=parseInt(book.count);
+  totalRevenue+=(parseInt(book.count)*parseInt(book.price));
   });
-
-  containerStatisticSection.innerHTML = bookTdHtml;
-  statisticSoldLabel.textContent=totalSold
+  statisticSoldLabel.textContent=totalSold;
   statisticRevenueLabel.textContent=formatTotal(totalRevenue);
+  containerStatisticSection.innerHTML = bookTdHtml;
 };
 
 const loadChartJsAndRender = () => {
@@ -1268,7 +2113,9 @@ const loadChartJsAndRender = () => {
     chartJsPluginScript.onload = () => {
       renderChartSection();
     };
+
   };
+
 };
 
 const renderChartSection = () => {
@@ -1286,38 +2133,17 @@ const createChart = () => {
   let japanese = 0;
   let manga = 0;
   let english = 0;
-  const xValue = [
-    "Psychology",
-    "Chinese",
-    "Finance",
-    "Japanese",
-    "Manga",
-    "English",
-  ];
-  console.log(bookCountArray);
+  const xValue = [ "Psychology", "Chinese", "Finance", "Japanese", "Manga", "English",];
   const barColors = ["red", "green", "blue", "orange", "yellow", "brown"];
   bookCountArray.forEach((book) => {
     switch (book.type) {
-      case "Psychology":
-        psychology += book.count;
-        break;
-      case "Chinese":
-        chinese += book.count;
-        break;
-      case "Finance":
-        finance += book.count;
-        break;
-      case "Japanese":
-        japanese += book.count;
-        break;
-      case "Manga":
-        manga += book.count;
-        break;
-      case "English":
-        english += book.count;
-        break;
-      default:
-        break;
+      case "Psychology": psychology += parseInt(book.count) ; break;
+      case "Chinese": chinese += parseInt(book.count) ; break;
+      case "Finance": finance += parseInt(book.count) ; break;
+      case "Japanese": japanese += parseInt(book.count) ; break;
+      case "Manga": manga += parseInt(book.count) ; break;
+      case "English": english += parseInt(book.count) ; break;
+      default: break;
     }
   });
 
@@ -1359,6 +2185,7 @@ const createChart = () => {
     },
   });
 };
+
 const addBtnStatisticEvent = () => {
   btnStatistic.addEventListener("click", () => {
     if (btnStatistic.classList.contains("btn-statistic_chart")) {
@@ -1368,6 +2195,7 @@ const addBtnStatisticEvent = () => {
     }
   });
 };
+
 const addNavigationAdminEvent = () => {
   btnNavigationStatistic.addEventListener("click", insertStatisticSection);
   btnNavigationOrder.addEventListener("click", insertOrderSection);
@@ -1377,4 +2205,5 @@ const addNavigationAdminEvent = () => {
   });
   btnNavigationUser.addEventListener("click", insertUserSection);
 };
+
 addNavigationAdminEvent();
