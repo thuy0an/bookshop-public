@@ -12,7 +12,7 @@
   --NAV-FS: calc(1vw + 0.7vh);
   /* BACKGROUND */
   --HEADER-BG: #00d664;
-  --NAV-BG: url(img/ImgForWeb/navbar_menu.png);
+  --NAV-BG: url(Img/ImgForWeb/navbar_menu.png);
   --INPUT-BG: #fff;
   --SEARCH-BG: rgba(0, 0, 0, 0.05);
   --SLIDER-BUTTON-BG: rgba(255, 255, 255, 0.7);
@@ -1597,7 +1597,7 @@ td {
 .footer {
   display: flex;
   width: 100%;
-  background-image: url(img/ImgForWeb/test3.jpg);
+  background-image: url(Img/ImgForWeb/test3.jpg);
   background-size: cover;
   background-repeat: no-repeat;
   padding: 100px;
