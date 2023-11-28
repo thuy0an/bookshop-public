@@ -924,6 +924,11 @@ function showProducts(type) {
         </div>`;
       container.innerHTML += html;
     });
+    let bookBtn = document.querySelectorAll(".book-cart");
+    bookBtn.forEach((item) => {
+      item.addEventListener("click", () => displayBookLayout(item.id));
+    });
+
 }
 
 function showProductsByName(name) {
@@ -952,6 +957,10 @@ function showProductsByName(name) {
       </div>
     </div>`;
       container.innerHTML += html;
+    });
+    let bookBtn = document.querySelectorAll(".book-cart");
+    bookBtn.forEach((item) => {
+      item.addEventListener("click", () => displayBookLayout(item.id));
     });
 }
 
@@ -1028,7 +1037,7 @@ function displayContentBook() {
   });
   if (flag) {
     for (let i = 0; i < filterProducts.length; i++) {
-      if (bookListArray[i].isDeleted != undefined) {
+      if (bookListArray[i]?.isDeleted != undefined) {
         continue;
       }
       let html = `
@@ -1061,7 +1070,7 @@ function displayContentBook() {
     flag = 0;
   } else {
     for (let i = beginBook; i < endBook; i++)
-      if (bookListArray[i] && bookListArray[i].isDeleted == undefined) {
+      if (bookListArray[i] && bookListArray[i]?.isDeleted == undefined) {
         let html = `
         <div class="book-outer_container">
           <div class="book-inner_container">
@@ -1155,19 +1164,19 @@ function displayBookLayout(id) {
 
   let description = "";
   if (
-    bookInfo[0].type == "english" ||
-    bookInfo[0].type == "japanese" ||
-    bookInfo[0].type == "chinese"
+    bookInfo[0].type == "English" ||
+    bookInfo[0].type == "Japanese" ||
+    bookInfo[0].type == "Chinese"
   )
     description =
       "Sách về ngôn ngữ là hướng dẫn sâu sắc, khám phá vùng đất phong phú của từ ngữ, ngữ pháp và văn hóa ngôn ngữ. Từ vựng đa dạng và ví dụ thực tế giúp độc giả nâng cao kỹ năng ngôn ngữ một cách hiệu quả và thú vị.";
-  else if (bookInfo[0].type == "finance")
+  else if (bookInfo[0].type == "Finance")
     description =
       "Cuốn sách kinh tế này cung cấp cái nhìn tổng quan sắc bén về thị trường và chính trị kinh tế, giúp độc giả hiểu rõ về các khía cạnh quan trọng của nền kinh tế hiện đại.";
-  else if (bookInfo[0].type == "manga")
+  else if (bookInfo[0].type == "Manga")
     description =
       "Manga là truyện tranh đặc sắc của Nhật Bản. Kết hợp nét vẽ tinh tế với những câu chuyện đa dạng, cảm xúc và tình tiết hấp dẫn, manga mở ra góc nhìn về thế giới văn hóa độc đáo của đất nước Nhật Bản.";
-  else if (bookInfo[0].type == "psychology")
+  else if (bookInfo[0].type == "Psychology")
     description =
       "Cuốn sách về tâm lý này là một hướng dẫn sâu sắc, khám phá những chiều sâu của tâm hồn con người. Tác giả nêu rõ về cảm xúc, quyết định và mối quan hệ, tạo nên một hành trình tìm hiểu bản thân và phát triển tinh thần, giúp độc giả đạt được cân bằng và sự tự chủ trong cuộc sống.";
   let html = `
