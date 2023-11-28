@@ -384,6 +384,7 @@ header {
 }
 .cart-item-price {
   width: 20%;
+  
 }
 
 .cart-item-img img {
@@ -411,6 +412,7 @@ header {
   border: 1px solid #999;
 }
 
+
 .removeAllCart {
   color: #ff0000;
   padding: 5px;
@@ -428,6 +430,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   border-top: 1px solid rgba(0, 0, 0, 0.2);
 }
 
@@ -454,7 +457,7 @@ header {
   color: red;
 }
 .cart--price {
-  font-size: 1.5rem;
+  font-size:clamp(0.8rem ,calc(1.1vw + 1vh),1.4rem );
   font-weight: bolder;
 }
 
@@ -1003,6 +1006,7 @@ main {
   border: 1px #ccc solid;
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
+  font-size:clamp(0.8rem ,calc(1.1vw + 1vh),1.4rem );
 }
 
 .customer-group {
@@ -1039,7 +1043,7 @@ main {
 }
 
 .content-cart {
-  width: 1500px;
+
   margin: 20px auto;
   margin-bottom: 100px;
 }
