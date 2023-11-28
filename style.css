@@ -680,9 +680,10 @@ main {
   position: relative;
   width: 90vw;
   background-color: red !important;
-  height: 70vh;
+  height: 60vh;
   overflow: hidden;
   margin: 0 auto;
+  border-radius: 12px;
 }
 .slider-track_container {
   background-color: #00d664;
@@ -872,7 +873,7 @@ main {
   font-size: 1rem;
   color: #00d664;
   border: 1px solid #00d664;
-  transition: background-color 0.01s linear, color 0.01s linear;
+  transition: background-color 0.05s linear, color 0.05s linear;
   border-radius: 50%;
 }
 .product-btn:hover {
