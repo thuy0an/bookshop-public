@@ -1138,7 +1138,8 @@ main {
 .book-outer {
   overflow: hidden;
   position: relative;
-  width: 250px;
+  width: 200px;
+  height: 300px;
   border-radius: 7px;
 }
 .book-inner {
@@ -1148,6 +1149,7 @@ main {
   align-items: center;
   background-color: #fff;
   width: 100%;
+  height: 100%;
   padding-bottom: var(--BOOK-INNER-CONTAINER-PADDING-BOTTOM);
 }
 
