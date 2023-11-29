@@ -681,7 +681,7 @@ main {
   position: relative;
   width: 90vw;
   background-color: red !important;
-  height: min(70vh,600px);
+  height: min(60vh,600px);
   overflow: hidden;
   margin: 0 auto;
   border-radius: 12px;
