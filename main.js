@@ -615,10 +615,10 @@ function createOrderTemp(){
     console.log(OrderArray);
     let OrderArrayList= [
       {
-        id: 3, 
+        id: 0, 
         name: 'orderTest1', 
         phone:'28112023', 
-        address:'abc',
+        address:'abc Q6 THPCM',
         dateOrder: "28/11/2023", 
         accCustomer: {username: "orderTest1", password: "orderTest1", id:3, email:"orderTest1@gmail.com", dateSignUp:"28/11/2023"},
         bookArr: [
@@ -630,10 +630,10 @@ function createOrderTemp(){
         status: 1,
       },
       {
-        id: 4, 
+        id: 1, 
         name: 'orderTest2', 
         phone:'28112023', 
-        address:'abc', 
+        address:'abc Ba Dinh HaNoi', 
         dateOrder: "20/11/2023", 
         accCustomer: {username: "orderTest2", password: "orderTest2", id:4, email:"orderTest2@gmail.com", dateSignUp:"28/11/2023"},
         bookArr: [
@@ -646,7 +646,7 @@ function createOrderTemp(){
         status: 0,
       },
       {
-        id: 5, 
+        id: 2, 
         name: 'orderTest3', 
         phone:'28112023',
         dateOrder: "31/11/2023",  
@@ -664,11 +664,11 @@ totalPrice: 1037980,
         status: 1,
       },
       {
-        id: 6, 
+        id: 3, 
         name: 'orderTest4', 
         phone:'28112023',
         dateOrder: "24/2/2023",  
-        address:'abc', 
+        address:'abc Ca Mau', 
         accCustomer: {username: "orderTest4", password: "orderTest4", id:6, email:"orderTest4@gmail.com", dateSignUp:"28/11/2023"},
         bookArr: [
           { name:"Chiến tranh tiền tệ",price:103200, url:"img/Finance/img0.jpg", quantity:"3", type:"Finance", id:9},
@@ -681,11 +681,11 @@ totalPrice: 1037980,
         status: 0,
       },
       {
-        id: 7, 
+        id: 4, 
         name: 'orderTest5', 
         phone:'28112023',
         dateOrder: "29/6/2023",  
-        address:'abc', 
+        address:'abc Q12 TpHCM', 
         accCustomer: {username: "orderTest5", password: "orderTest5", id:7, email:"orderTest5@gmail.com", dateSignUp:"28/11/2023"},
         bookArr: [
           { name:"IELTS ACADEMIC 18",price:195000, url:"img/English/img4.jpg", quantity:"5", type:"English", id:4},
@@ -2429,7 +2429,7 @@ const openOrderDetail = (orderData) => {
   <p class="order-label"><strong>Order date</p></strong>
   <p class="order-date">${order.dateOrder}</p>
   <p class="order-label"><strong>Address</p></strong>
-  <p order-address>${1}</p>
+  <p order-address>${order.address}</p>
   <p class="order-label"><strong>Total</p></strong>
   <p class="order-total">${order.totalPrice}&#x20AB;</p>
   <p class="order-label"><strong>Status</strong></p>
