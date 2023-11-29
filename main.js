@@ -706,7 +706,7 @@ totalPrice: 1037980,
 }
 // Reset Page
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("click", () => {
   let logoBtn = document.querySelector(".header-utility_logo");
   logoBtn.addEventListener("click", () => {
     window.location.reload();
@@ -973,9 +973,7 @@ function filter(typeBook, typeSort) {
   let bookListArray = JSON.parse(localStorage.getItem("product"));
   filterProducts = bookListArray;
   if (typeBook)
-    filterProducts = filterProducts.filter(
-      (product) => product.type === typeBook
-    );
+    filterProducts = filterProducts.filter((product) => product.type === typeBook);
   if (typeSort === "Asc") filterProducts.sort((a, b) => a.price - b.price);
   else filterProducts.sort((a, b) => b.price - a.price);
 
@@ -1215,9 +1213,7 @@ function displayBookLayout(id) {
   });
   document
     .querySelector(".add-to-cart")
-    .addEventListener("click", () =>
-      addToCart(bookInfo[0], valueQuantity.value)
-    );
+    .addEventListener("click", () =>addToCart(bookInfo[0], valueQuantity.value));
 }
 
 // LOGIN, REGISTER
