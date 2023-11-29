@@ -342,7 +342,7 @@ header {
 
 .header-cart-container {
   position: absolute;
-  width:30vw;
+  width:fit-content;
   background-color: #f8f8f8;
   border: 1px solid #f3f3f3;
   border-radius: 10px;
@@ -365,8 +365,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  height: 50px;
+  width: 400px;
   margin-bottom: 4px;
   font-size: 0.8rem;
 }
@@ -456,7 +455,7 @@ header {
   color: red;
 }
 .cart--price {
-  font-size: 1.5rem;
+  font-size: clamp(0.8rem, calc(1.1vw+1vh),1.4rem);
   font-weight: bolder;
 }
 
@@ -682,7 +681,7 @@ main {
   position: relative;
   width: 90vw;
   background-color: red !important;
-  height: 60vh;
+  height: min(70vh,600px);
   overflow: hidden;
   margin: 0 auto;
   border-radius: 12px;
@@ -697,7 +696,7 @@ main {
   list-style: none;
   width:100%;
   height:100%;
-  transition: transform 0.7s linear;
+  transition: transform 0.5s linear;
 }
 .slider-item {
   position: absolute;
@@ -717,8 +716,8 @@ main {
   transform: translateY(-50%);
   background-color: rgba(0,0,0,0.5);
   border: 1px solid transparent;  
-  width: 65px;
-  height:65px;
+  width: clamp(32px, calc(3.2vw + 2.2vh), 65px);;
+  height:clamp(32px, calc(3.2vw + 2.2vh), 65px);;
   cursor: pointer;
   border-radius: 50%;
   z-index:1;
@@ -748,17 +747,17 @@ main {
 }
 
 .slider-indicator{
-  width:12px;
-  height: 12px;
+  width:15px;
+  height: 15px;
   background-color: whitesmoke;
   border-radius: 50%;
-  transition: width 0.7s linear;
+  transition: width 0.3s linear;
   display: none;
 }
 
 .current-indicator{
   border-radius:30px;
-  width:25px;
+  width:40px;
   background-color: #00d664;
 }
 .slider:hover .slider-button, .slider:hover .slider-indicator{
@@ -875,7 +874,7 @@ main {
   font-size: 1rem;
   color: #00d664;
   border: 1px solid #00d664;
-  transition: background-color 0.05s linear, color 0.05s linear;
+  transition: background-color 0.01s linear, color 0.01s linear;
   border-radius: 50%;
 }
 .product-btn:hover {
@@ -903,7 +902,7 @@ main {
   right: 0px;
   padding: 10px;
   font-weight: 300;
-  font-size: 1.5rem;
+  font-size: 1rem;
   color: red;
   cursor: pointer;
   opacity: 0.5;
@@ -928,7 +927,7 @@ main {
 .product-img img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  /*object-fit: contain;*/
 }
 .product-description {
   text-align: justify;
@@ -990,6 +989,7 @@ main {
   display: flex;
   justify-content: space-between;
   margin: 20px auto;
+  width: 97vw;
 }
 
 .content-customer {
@@ -1011,6 +1011,7 @@ main {
   border: 1px #ccc solid;
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
+  font-size: clamp(0.7rem, calc(1vw + 0.8vh), 1.4rem);
 }
 
 .customer-group {
@@ -1047,7 +1048,7 @@ main {
 }
 
 .content-cart {
-  width: 1500px;
+  width: 97vw;
   margin: 20px auto;
   margin-bottom: 100px;
 }
@@ -1351,7 +1352,7 @@ main {
   left: 50%;
   transform: translate(-50%, -50%);
   width: 38vw;
-  height: 650px;
+  height: 95vh;
   display: grid;
   border-radius: 16px;
   grid-template-rows: 1fr 1fr;
@@ -1387,12 +1388,13 @@ main {
 .manipulate-image_container img,
 .manipulate-add_container img {
   border: 1px solid black;
+  height: 100%;
 }
 
 .manipulate-input_container,
 .add-input_container {
   display: grid;
-  padding: 2rem;
+  padding: 0.5rem 1rem 1rem 0.5rem;
   grid-template-columns: 1fr 3fr;
   place-content: center;
 }
@@ -1419,8 +1421,8 @@ select {
 .manipulate_confirm,
 .btn-add_confirm {
   position: fixed;
-  width: 100px;
-  height: 40px;
+  width: clamp(65px, calc(8vw + 8vh), 1000px);
+  height: clamp(25px, 35px, 40px);
 
   bottom: 0;
   left: 50%;
@@ -1738,7 +1740,8 @@ td {
     width: 45%;
   }
   .slider{
-    height: 40vh;
+    width: 100vw;
+    height: 60vh;
   }  
 
   .live-search {
@@ -1762,8 +1765,7 @@ td {
     width: 100%;
   }
   .product-content {
-    width: 100%;
-    height: 500px;
+    width: 70vw;
   }
   .product-info {
     padding: 20px;
@@ -1964,23 +1966,33 @@ td {
   .admin-navigation_container,
   .admin-sort_container {
     width: 50px;
-    right: 0.3rem;
+    right: 0.7rem;
   }
-
-  @media screen and (max-width: 360px) {
-    .book-section_inner {
-      grid-template-columns: repeat(auto-fit, 120px);
-    }
-    .book-outer {
-      width: 120px;
-    }
-    .book-inner h1,
-    p {
-      font-size: 0.7rem;
-    }
-    table td,
-    th {
-      font-size: 0.8rem;
-    }
+}
+@media screen and (max-width: 380px) {
+  .book-section_inner {
+    grid-template-columns: repeat(auto-fit, 120px);
+  }
+  .book-outer {
+    width: 120px;
+  }
+  .book-inner h1,
+  p {
+    font-size: 0.7rem;
+  }
+  table td,
+  th {
+    font-size: 0.8rem;
+  }
+  .user-header {
+    margin: 0 0;
+  }
+  .header-option_items {
+    text-align: center;
+  }
+}
+@media screen and (max-height: 680px) and (max-width: 400px) {
+  .slider {
+    height: 40vh;
   }
 }
