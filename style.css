@@ -327,6 +327,22 @@ header {
 .header-cart:hover .header-cart-container {
   display: block;
 }
+.cart--group-quantity{
+  display: flex;
+  justify-content: space-evenly;
+}
+.cart-quantity-des,.cart-quantity-ins{
+  font-size: larger;
+}
+.cart-quantity-des:hover {
+  color: red;
+  cursor: pointer;
+}
+.cart-quantity-ins:hover{
+  color: #00d664;
+  cursor: pointer;
+}
+
 .cart-quantity {
   position: absolute;
   background-color: red;
@@ -747,8 +763,8 @@ main {
 }
 
 .slider-indicator{
-  width:15px;
-  height: 15px;
+  width:20px;
+  height: 10px;
   background-color: whitesmoke;
   border-radius: 50%;
   transition: width 0.3s linear;
@@ -757,8 +773,8 @@ main {
 
 .current-indicator{
   border-radius:30px;
-  width:40px;
-  background-color: #00d664;
+  width:30px;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 .slider:hover .slider-button, .slider:hover .slider-indicator{
   display: block;
@@ -931,6 +947,10 @@ main {
 }
 .product-description {
   text-align: justify;
+}
+.product-description p{
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 #product-quantity {
@@ -1118,6 +1138,13 @@ main {
   width: 30%;
   text-align: center;
 }
+.order-cancel{
+  font-size: large;
+  cursor: pointer;
+}
+.order-cancel:hover{
+  color: red;
+}
 
 /* Code admin */
 .adminControl {
@@ -1145,6 +1172,7 @@ main {
   height: 300px;
   border-radius: 7px;
 }
+
 .book-inner {
   display: flex;
   flex-flow: column nowrap;
@@ -1233,6 +1261,7 @@ main {
   text-align: center;
   color: whitesmoke;
   right: 1rem;
+  
 }
 .admin-sort_container {
   left: 1rem;
@@ -1765,11 +1794,22 @@ td {
     width: 100%;
   }
   .product-content {
-    width: 70vw;
+    width: 100vw;
+    height: 60vh;
+  }
+  .product-control-quantity{
+    width: 70%;
   }
   .product-info {
-    padding: 20px;
+    width: 40%;
   }
+  .product-description p{
+    display: none;
+  }
+  .product-img{
+    width: 60%;
+  }
+
   .footer {
     padding: 0;
   }

@@ -606,7 +606,7 @@ function createProduct() {
     localStorage.setItem("product", JSON.stringify(productArray));
   }
 }
-
+/*
 createOrderTemp();
 function createOrderTemp(){
   if ( localStorage.getItem("orderCustomer")==null)
@@ -704,6 +704,7 @@ totalPrice: 1037980,
     localStorage.setItem("orderCustomer",JSON.stringify(OrderArrayList));
   }
 }
+*/
 // Reset Page
 
 document.addEventListener("click", () => {
@@ -1242,6 +1243,15 @@ btnOpenRegister.addEventListener("click", (event) => {
   modalLogin.style.display = "none";
   modalRegister.style.display = "block";
 });
+
+document.addEventListener("keydown",(event)=>{
+  if (event.key=="Enter" && modalLogin.style.display=="block")
+  login(event);
+});
+document.addEventListener("keydown",(event)=>{
+  if (event.key=="Enter" && modalRegister.style.display=="block")
+  createUser(event);
+});
 // Register form
 
 function validateEmail(email) {
@@ -1289,7 +1299,7 @@ function createUser(event) {
   let email = inputEmailSignUp.value.trim();
   let password = inputPasswordSignup.value.trim();
   if (!username || !email || !password) {
-    alert("Vui lòng nhập thông tin vào!");
+    alert("Vui lòng nhập đủ thông tin đăng ký!");
     return false;
   }
   let newUser = {
@@ -1327,7 +1337,7 @@ function login(event) {
   event.preventDefault();
   userList = JSON.parse(localStorage.getItem("user"));
   if (!userLogin.value || !passLogin.value) {
-    alert("Vui lòng nhập thông tin vào!");
+    alert("Vui lòng nhập thông tin đăng nhập!");
     return false;
   }
 
@@ -1377,6 +1387,10 @@ function checklogin() {
     }
   }
 }
+
+
+
+
 //cart
 // add to cart and show
 
@@ -1437,7 +1451,7 @@ function showCart() {
         <div class="cart-item-price">${formatTotal(
           cartArray[i].price
         )}&#x20AB;</div>
-        <button><i class="cart-item-remove fa-solid fa-x"></i></button>
+        <button><i class="cart-item-remove fa-solid fa-x" id="${i}"></i></button>
       </div>
       `;
       cartList.innerHTML += html;
@@ -1462,6 +1476,7 @@ function removeCartItem(item) {
   cartLayout();
 }
 
+
 btnRemoveAllCart.addEventListener("click", () => {
   localStorage.removeItem("cartCustomer");
   showCart();
@@ -1469,11 +1484,9 @@ btnRemoveAllCart.addEventListener("click", () => {
   showCustomerCart();
 });
 
-document
-  .querySelector(".header-cart-list")
-  .addEventListener("click", (event) => {
+document.querySelector(".header-cart-list").addEventListener("click", (event) => {
     if (event.target.classList.contains("cart-item-remove")) {
-      removeCartItem(event.target);
+      removeCartItem(event.target.id);
     }
   });
 
@@ -1497,19 +1510,17 @@ function showCustomerCart() {
     for (let i = 0; i < cartArray.length; i++) {
       let html = ` <div class="cart-item-group">
             <div class="cart--item cart--item-stt">${i + 1}</div>
-            <div class="cart--item cart--item-img"><img src="${
-              cartArray[i].url
-            }"></div>
-            <div class="cart--item cart--item-price">${formatTotal(
-              cartArray[i].price
-            )}&#x20AB;</div>
-            <div class="cart--item cart--item-quantity">${
-              cartArray[i].quantity
-            }</div>
+            <div class="cart--item cart--item-img"><img src="${cartArray[i].url}"></div>
+            <div class="cart--item cart--item-price">${formatTotal(cartArray[i].price)}&#x20AB;</div>
+            <div class="cart--item cart--group-quantity">
+                <button class="cart-quantity-des" onclick="quantityDes(${cartArray[i].id});">-</button>
+                <div class="cart--item-quantity">${cartArray[i].quantity}</div>
+                <button class="cart-quantity-ins" onclick="quantityIns(${cartArray[i].id});">+</button>
+            </div>
             <div class="cart--item cart--item-sumPrice">${formatTotal(
               cartArray[i].price * cartArray[i].quantity
             )}&#x20AB;</div>
-            <button class="cart--item"><i class="cart--item-remove fa-solid fa-x"></i></button>
+            <button class="cart--item"><i class="cart--item-remove fa-solid fa-x" id="${i}"></i></button>
           </div>
         `;
       totalPrice += cartArray[i].price * cartArray[i].quantity;
@@ -1522,6 +1533,34 @@ function showCustomerCart() {
             totalPrice
           )}&#x20AB;</div>
       `;
+}
+
+// tăng giảm số lần trong giỏ
+function quantityIns(idBook)
+{
+  let cartArray=JSON.parse(localStorage.getItem("cartCustomer"));
+  for( let i=0; i < cartArray.length;i++)
+  {
+    if ( cartArray[i].id==idBook)
+      cartArray[i].quantity++;
+  }
+  localStorage.setItem("cartCustomer",JSON.stringify(cartArray));
+  showCustomerCart();
+  headerCartQuantity();
+}
+
+function quantityDes(idBook)
+{
+  let cartArray=JSON.parse(localStorage.getItem("cartCustomer"));
+  for( let i=0; i < cartArray.length;i++)
+  {
+    if ( cartArray[i].id==idBook)
+      if( cartArray[i].quantity>1)
+        cartArray[i].quantity--;
+  }
+  localStorage.setItem("cartCustomer",JSON.stringify(cartArray));
+  showCustomerCart();
+  headerCartQuantity();
 }
 
 function cartLayout() {
@@ -1589,7 +1628,7 @@ function cartLayout() {
 
   document.querySelectorAll(".cart--item-remove").forEach((item) => {
     item.addEventListener("click", (event) => {
-      removeCartItem(event.target);
+      removeCartItem(event.target.id);
     });
   });
 
@@ -1721,8 +1760,9 @@ function cartLayout() {
 
     alert("Cảm ơn bạn đã tin tưởng đặt hàng của chúng tôi ^^");
     localStorage.removeItem("cartCustomer");
+    cartLayout();
     showCart();
-    showCustomerCart();
+    headerCartQuantity();
   }
 
   var submitOrder = document.querySelector(".submit-order");
@@ -1735,6 +1775,20 @@ cartContent.forEach((item) => {
 });
 
 // xử lý layout  order
+
+//hủy đơn
+function removeOrder(item) {
+  let orderArray = JSON.parse(localStorage.getItem("orderCustomer"));
+  if (confirm("Bạn muốn hủy đơn sao :((("))
+  {
+      let index=orderArray.findIndex(tmp => tmp.id == item);
+      orderArray.splice(index, 1);
+  }
+
+  localStorage.setItem("orderCustomer", JSON.stringify(orderArray));
+  orderLayout();
+}
+
 function showCustomerOrder() {
   let contentOrder = document.querySelector(".Customer-order .boxcontent");
   let orderArray = JSON.parse(localStorage.getItem("orderCustomer"));
@@ -1747,33 +1801,34 @@ function showCustomerOrder() {
       <div class="content-order-info">NGÀY ĐẶT</div>
       <div class="content-order-info">TỔNG TIỀN</div>
       <div class="content-order-info">TRẠNG THÁI</div>
+      <div class="content-order-info">HỦY ĐƠN</div>
     </div>
   `;
   for (let i = 0; i < orderArray.length; i++) {
-    console.log(userLogin.id);
-    console.log(orderArray[i].accCustomer.id);
     let html = ``;
     if (userLogin.id == orderArray[i].accCustomer.id) {
       html = `
       <div class="order-item-group">
         <div class="order-item">${orderArray[i].id}</div>
-        <div class="order-item order-item-info">${orderArray[i].orderBook
-          .split(";")
-          .join("<br>")}</div>
+        <div class="order-item order-item-info">${orderArray[i].orderBook.split(";").join("<br>")}</div>
         <div class="order-item">${orderArray[i].dateOrder}</div>
-        <div class="order-item">${formatTotal(
-          orderArray[i].totalPrice
-        )}&#x20AB;</div>
-        <div class="order-item" style="color: ${orderStatusStyle(
-          orderArray[i].status
-        )};font-weight: bolder;">${orderStatus(orderArray[i].status)}</div>
+        <div class="order-item">${formatTotal(orderArray[i].totalPrice)}&#x20AB;</div>
+        <div class="order-item" style="color: ${orderStatusStyle(orderArray[i].status)};font-weight: bolder;">${orderStatus(orderArray[i].status)}</div>
+        <button class="order-item order-cancel" id="${orderArray[i].id}">X</button>
     </div>
       `;
-    } else {
+    } else 
+    {
       contentOrder.innerHTML += html;
     }
     contentOrder.innerHTML += html;
   }
+
+  document.querySelectorAll(".order-cancel").forEach((item)=>{
+    item.addEventListener("click",(event)=>{
+      removeOrder(event.target.id);
+    });
+  })
 }
 
 function orderLayout() {
@@ -2046,6 +2101,11 @@ const manipulateBookInfo = (book) => {
       return;
     }
   });
+  manipulatePriceInput.addEventListener("change",()=>{
+    let regex=/^\d~$/;
+    console.log(regex.test(manipulatePriceInput.value));
+  })
+
   manipulateRatingSelect.addEventListener("change", () => {
     selectRating = manipulateRatingSelect.value;
   });
@@ -2474,8 +2534,8 @@ const validateOrderEvent = (order) => {
     toggleHidden(layout);
     toggleHidden(containerOrderDetail);
     containerOrderDetail.remove();
-    insertOrderSection();
     localStorage.setItem("orderCustomer", JSON.stringify(orderListArray));
+    insertOrderSection();
   });
   btnOrderDecline.addEventListener("click", () => {
     const index = orderListArray.findIndex((o) => o.id == order.id);
@@ -2483,8 +2543,8 @@ const validateOrderEvent = (order) => {
     toggleHidden(layout);
     toggleHidden(containerOrderDetail);
     containerOrderDetail.remove();
-    insertOrderSection();
     localStorage.setItem("orderCustomer", JSON.stringify(orderListArray));
+    insertOrderSection();
   });
 };
 
