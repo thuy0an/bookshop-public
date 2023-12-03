@@ -2401,7 +2401,7 @@ const toggleSortStatus = (element) => {
 const insertOrderSection = () => {
   adminMode = 2;
   const orderSectionHtml = ` <section class="admin-order_container">
-  <label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-sort_date">
+  <section><label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-sort_date"><section>
   <table class="manage-order_table">
     <thead>
       <tr>
