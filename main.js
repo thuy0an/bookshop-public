@@ -81,7 +81,6 @@ let containerOrderDetail; //=document.querySelector(".order-detail")
 let containerOrderSection; //=document.querySelector(".order-section");
 let containerUserSection; //=document.querySelectir(".user-section");
 let manipulateAddImage;
-let inputSortDate//=document.querySelector("input-sort_date");
 // Ultility
 
 const layout = document.querySelector(".layout");
@@ -1277,10 +1276,7 @@ function checkInputFromSignup(event) {
     errorElement.innerHTML = "Mật khẩu phải có ít nhất 6 kí tự.";
   else if (event.target.id === "email" && !validateEmail(inputElement))
     errorElement.innerHTML = "Địa chỉ email không hợp lệ.";
-  else if (
-    event.target.id === "fillpassword" &&
-    inputElement !== inputPasswordSignup.value
-  )
+  else if (event.target.id === "fillpassword" &&inputElement != inputPasswordSignup.value)
     errorElement.innerHTML = "Mật khẩu nhập lại không giống nhau";
   else errorElement.innerHTML = "";
 }
@@ -1299,8 +1295,13 @@ function createUser(event) {
   let username = inputUsernameSignUp.value.trim();
   let email = inputEmailSignUp.value.trim();
   let password = inputPasswordSignup.value.trim();
-  if (!username || !email || !password) {
+  let passwordAgain=fillPassSignup.value.trim();
+  if (!username || !email || !password || !passwordAgain) {
     alert("Vui lòng nhập đủ thông tin đăng ký!");
+    return false;
+  }
+  if ( password != passwordAgain)
+  {
     return false;
   }
   let newUser = {
@@ -2401,7 +2402,6 @@ const toggleSortStatus = (element) => {
 const insertOrderSection = () => {
   adminMode = 2;
   const orderSectionHtml = ` <section class="admin-order_container">
-  <section><label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-sort_date"><section>
   <table class="manage-order_table">
     <thead>
       <tr>
@@ -2434,7 +2434,6 @@ const insertOrderSection = () => {
   btnSortConfirm = document.querySelector(".btn-sort_confirm");
   btnSortDecline = document.querySelector(".btn-sort_decline");
   btnSortPending = document.querySelector(".btn-sort_pending");
-   inputSortDate=document.querySelector(".input-sort_date");
   insertOrderData();
   orderSortEvent();
   headerAdmin();
@@ -2581,15 +2580,6 @@ const orderSortEvent = () => {
     localStorage.setItem("orderCustomer", JSON.stringify(orderListSort));
     insertOrderData(orderListSort);
   });
-  inputSortDate.addEventListener("change",()=>{
-    const date=inputSortDate.value;
-    const orderListSort=orderListArray.slice().filter((ord)=>{
-      const [day,month,year]=ord.dateOrder.split('/');
-      return new Date(year,month-1,day)-new Date(date) >0;
-    });
-
-    insertOrderData(orderListSort);
-  })
   btnSortOrder.addEventListener("click", () => {
     const orderListSort = orderListArray.slice();
     if (btnSortOrder.classList.contains("down")) {
