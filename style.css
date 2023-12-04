@@ -1381,7 +1381,7 @@ main {
   left: 50%;
   transform: translate(-50%, -50%);
   width: 38vw;
-  height: 95vh;
+  height: 97vh;
   display: grid;
   border-radius: 16px;
   grid-template-rows: 1fr 1fr;
@@ -1450,7 +1450,7 @@ select {
 .manipulate_confirm,
 .btn-add_confirm {
   position: fixed;
-  width: clamp(65px, calc(8vw + 8vh), 1000px);
+  width: clamp(65px, calc(8vw + 8vh), 100px);
   height: clamp(25px, 35px, 40px);
 
   bottom: 0;

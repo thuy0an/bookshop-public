@@ -81,7 +81,7 @@ let containerOrderDetail; //=document.querySelector(".order-detail")
 let containerOrderSection; //=document.querySelector(".order-section");
 let containerUserSection; //=document.querySelectir(".user-section");
 let manipulateAddImage;
-let inputSortDate//=document.querySelector("input-sort_date");
+let inputSortDate; //=document.querySelector("input-sort_date");
 // Ultility
 
 const layout = document.querySelector(".layout");
@@ -708,17 +708,17 @@ totalPrice: 1037980,
 */
 // Reset Page
 
-document.addEventListener("click", () => {
-  let logoBtn = document.querySelector(".header-utility_logo");
-  logoBtn.addEventListener("click", () => {
-    window.location.reload();
-  });
+// document.addEventListener("click", () => {
+//   let logoBtn = document.querySelector(".header-utility_logo");
+//   logoBtn.addEventListener("click", () => {
+//     window.location.reload();
+//   });
 
-  let mainPage = document.querySelector(".main-page");
-  mainPage.addEventListener("click", () => {
-    window.location.reload();
-  });
-});
+//   let mainPage = document.querySelector(".main-page");
+//   mainPage.addEventListener("click", () => {
+//     window.location.reload();
+//   });
+// });
 
 // Menu Header responsive
 
@@ -735,13 +735,13 @@ const btnSliderNext = document.querySelector(".slider-button_next");
 const btnSliderPrevious = document.querySelector(".slider-button_previous");
 const indicatorNav = document.querySelector(".slider-nav");
 const indicatorList = Array.from(indicatorNav.children); //Lay ra cac indicator
-const slideSize = sliderItem[0].getBoundingClientRect().width;//Lay ra width cua container hay anh co width =100% container
-const currentSLiderIndicator=indicatorList[0];
-const setSliderPosition=()=>{
-sliderItem.forEach((item, index) => {
-  item.style.left = (index * slideSize) + "px";
-});
-}
+const slideSize = sliderItem[0].getBoundingClientRect().width; //Lay ra width cua container hay anh co width =100% container
+const currentSLiderIndicator = indicatorList[0];
+const setSliderPosition = () => {
+  sliderItem.forEach((item, index) => {
+    item.style.left = index * slideSize + "px";
+  });
+};
 setSliderPosition();
 
 const moveSlide = (currentSlide, targetSlide) => {
@@ -768,7 +768,7 @@ btnSliderPrevious.addEventListener("click", () => {
     moveIndicators(currentIndicator, prevIndicator);
   }
   clearInterval(intervalId);
-  intervalId=setInterval(moveRight,2500);
+  intervalId = setInterval(moveRight, 2500);
 });
 const moveRight = () => {
   const currentSlide = sliderTrack.querySelector(".current-slide");
@@ -785,21 +785,22 @@ const moveRight = () => {
     moveIndicators(currentIndicator, nextIndicator);
   }
   clearInterval(intervalId);
-  intervalId=setInterval(moveRight,2500);
+  intervalId = setInterval(moveRight, 2500);
 };
 btnSliderNext.addEventListener("click", moveRight);
-indicatorList.forEach((indicator)=>{
-  indicator.addEventListener("click",()=>{
-    const targetSlide=sliderItem[indicator.getAttribute("id").split('-')[1]-1];
+indicatorList.forEach((indicator) => {
+  indicator.addEventListener("click", () => {
+    const targetSlide =
+      sliderItem[indicator.getAttribute("id").split("-")[1] - 1];
     const currentSlide = sliderTrack.querySelector(".current-slide");
     const currentIndicator = indicatorNav.querySelector(".current-indicator");
-    moveSlide(currentSlide,targetSlide);
-    moveIndicators(currentIndicator,indicator);
+    moveSlide(currentSlide, targetSlide);
+    moveIndicators(currentIndicator, indicator);
     clearInterval(intervalId);
-    intervalId=setInterval(moveRight,2500);
-  })
-})
-let intervalId=setInterval(moveRight, 2500);
+    intervalId = setInterval(moveRight, 2500);
+  });
+});
+let intervalId = setInterval(moveRight, 2500);
 
 // //
 // let active = 0;
@@ -926,11 +927,10 @@ function showProducts(type) {
         </div>`;
       container.innerHTML += html;
     });
-    let bookBtn = document.querySelectorAll(".book-cart");
-    bookBtn.forEach((item) => {
-      item.addEventListener("click", () => displayBookLayout(item.id));
-    });
-
+  let bookBtn = document.querySelectorAll(".book-cart");
+  bookBtn.forEach((item) => {
+    item.addEventListener("click", () => displayBookLayout(item.id));
+  });
 }
 
 function showProductsByName(name) {
@@ -960,10 +960,10 @@ function showProductsByName(name) {
     </div>`;
       container.innerHTML += html;
     });
-    let bookBtn = document.querySelectorAll(".book-cart");
-    bookBtn.forEach((item) => {
-      item.addEventListener("click", () => displayBookLayout(item.id));
-    });
+  let bookBtn = document.querySelectorAll(".book-cart");
+  bookBtn.forEach((item) => {
+    item.addEventListener("click", () => displayBookLayout(item.id));
+  });
 }
 
 // Filter in dropdown
@@ -975,7 +975,9 @@ function filter(typeBook, typeSort) {
   let bookListArray = JSON.parse(localStorage.getItem("product"));
   filterProducts = bookListArray;
   if (typeBook)
-    filterProducts = filterProducts.filter((product) => product.type === typeBook);
+    filterProducts = filterProducts.filter(
+      (product) => product.type === typeBook
+    );
   if (typeSort === "Asc") filterProducts.sort((a, b) => a.price - b.price);
   else filterProducts.sort((a, b) => b.price - a.price);
 
@@ -1215,7 +1217,9 @@ function displayBookLayout(id) {
   });
   document
     .querySelector(".add-to-cart")
-    .addEventListener("click", () =>addToCart(bookInfo[0], valueQuantity.value));
+    .addEventListener("click", () =>
+      addToCart(bookInfo[0], valueQuantity.value)
+    );
 }
 
 // LOGIN, REGISTER
@@ -1245,14 +1249,13 @@ btnOpenRegister.addEventListener("click", (event) => {
   modalRegister.style.display = "block";
 });
 
-document.addEventListener("keydown",(event)=>{
-  if (event.key=="Enter" && modalLogin.style.display=="block")
-  login(event);
-});
-document.addEventListener("keydown",(event)=>{
-  if (event.key=="Enter" && modalRegister.style.display=="block")
-  createUser(event);
-});
+// document.addEventListener("keydown", (event) => {
+//   if (event.key == "Enter" && modalLogin.style.display == "block") login(event);
+// });
+// document.addEventListener("keydown", (event) => {
+//   if (event.key == "Enter" && modalRegister.style.display == "block")
+//     createUser(event);
+// });
 // Register form
 
 function validateEmail(email) {
@@ -1389,9 +1392,6 @@ function checklogin() {
   }
 }
 
-
-
-
 //cart
 // add to cart and show
 
@@ -1477,7 +1477,6 @@ function removeCartItem(item) {
   cartLayout();
 }
 
-
 btnRemoveAllCart.addEventListener("click", () => {
   localStorage.removeItem("cartCustomer");
   showCart();
@@ -1485,7 +1484,9 @@ btnRemoveAllCart.addEventListener("click", () => {
   showCustomerCart();
 });
 
-document.querySelector(".header-cart-list").addEventListener("click", (event) => {
+document
+  .querySelector(".header-cart-list")
+  .addEventListener("click", (event) => {
     if (event.target.classList.contains("cart-item-remove")) {
       removeCartItem(event.target.id);
     }
@@ -1511,12 +1512,20 @@ function showCustomerCart() {
     for (let i = 0; i < cartArray.length; i++) {
       let html = ` <div class="cart-item-group">
             <div class="cart--item cart--item-stt">${i + 1}</div>
-            <div class="cart--item cart--item-img"><img src="${cartArray[i].url}"></div>
-            <div class="cart--item cart--item-price">${formatTotal(cartArray[i].price)}&#x20AB;</div>
+            <div class="cart--item cart--item-img"><img src="${
+              cartArray[i].url
+            }"></div>
+            <div class="cart--item cart--item-price">${formatTotal(
+              cartArray[i].price
+            )}&#x20AB;</div>
             <div class="cart--item cart--group-quantity">
-                <button class="cart-quantity-des" onclick="quantityDes(${cartArray[i].id});">-</button>
+                <button class="cart-quantity-des" onclick="quantityDes(${
+                  cartArray[i].id
+                });">-</button>
                 <div class="cart--item-quantity">${cartArray[i].quantity}</div>
-                <button class="cart-quantity-ins" onclick="quantityIns(${cartArray[i].id});">+</button>
+                <button class="cart-quantity-ins" onclick="quantityIns(${
+                  cartArray[i].id
+                });">+</button>
             </div>
             <div class="cart--item cart--item-sumPrice">${formatTotal(
               cartArray[i].price * cartArray[i].quantity
@@ -1537,29 +1546,23 @@ function showCustomerCart() {
 }
 
 // tăng giảm số lần trong giỏ
-function quantityIns(idBook)
-{
-  let cartArray=JSON.parse(localStorage.getItem("cartCustomer"));
-  for( let i=0; i < cartArray.length;i++)
-  {
-    if ( cartArray[i].id==idBook)
-      cartArray[i].quantity++;
+function quantityIns(idBook) {
+  let cartArray = JSON.parse(localStorage.getItem("cartCustomer"));
+  for (let i = 0; i < cartArray.length; i++) {
+    if (cartArray[i].id == idBook) cartArray[i].quantity++;
   }
-  localStorage.setItem("cartCustomer",JSON.stringify(cartArray));
+  localStorage.setItem("cartCustomer", JSON.stringify(cartArray));
   showCustomerCart();
   headerCartQuantity();
 }
 
-function quantityDes(idBook)
-{
-  let cartArray=JSON.parse(localStorage.getItem("cartCustomer"));
-  for( let i=0; i < cartArray.length;i++)
-  {
-    if ( cartArray[i].id==idBook)
-      if( cartArray[i].quantity>1)
-        cartArray[i].quantity--;
+function quantityDes(idBook) {
+  let cartArray = JSON.parse(localStorage.getItem("cartCustomer"));
+  for (let i = 0; i < cartArray.length; i++) {
+    if (cartArray[i].id == idBook)
+      if (cartArray[i].quantity > 1) cartArray[i].quantity--;
   }
-  localStorage.setItem("cartCustomer",JSON.stringify(cartArray));
+  localStorage.setItem("cartCustomer", JSON.stringify(cartArray));
   showCustomerCart();
   headerCartQuantity();
 }
@@ -1780,10 +1783,9 @@ cartContent.forEach((item) => {
 //hủy đơn
 function removeOrder(item) {
   let orderArray = JSON.parse(localStorage.getItem("orderCustomer"));
-  if (confirm("Bạn muốn hủy đơn sao :((("))
-  {
-      let index=orderArray.findIndex(tmp => tmp.id == item);
-      orderArray.splice(index, 1);
+  if (confirm("Bạn muốn hủy đơn sao :(((")) {
+    let index = orderArray.findIndex((tmp) => tmp.id == item);
+    orderArray.splice(index, 1);
   }
 
   localStorage.setItem("orderCustomer", JSON.stringify(orderArray));
@@ -1811,25 +1813,32 @@ function showCustomerOrder() {
       html = `
       <div class="order-item-group">
         <div class="order-item">${orderArray[i].id}</div>
-        <div class="order-item order-item-info">${orderArray[i].orderBook.split(";").join("<br>")}</div>
+        <div class="order-item order-item-info">${orderArray[i].orderBook
+          .split(";")
+          .join("<br>")}</div>
         <div class="order-item">${orderArray[i].dateOrder}</div>
-        <div class="order-item">${formatTotal(orderArray[i].totalPrice)}&#x20AB;</div>
-        <div class="order-item" style="color: ${orderStatusStyle(orderArray[i].status)};font-weight: bolder;">${orderStatus(orderArray[i].status)}</div>
-        <button class="order-item order-cancel" id="${orderArray[i].id}">X</button>
+        <div class="order-item">${formatTotal(
+          orderArray[i].totalPrice
+        )}&#x20AB;</div>
+        <div class="order-item" style="color: ${orderStatusStyle(
+          orderArray[i].status
+        )};font-weight: bolder;">${orderStatus(orderArray[i].status)}</div>
+        <button class="order-item order-cancel" id="${
+          orderArray[i].id
+        }">X</button>
     </div>
       `;
-    } else 
-    {
+    } else {
       contentOrder.innerHTML += html;
     }
     contentOrder.innerHTML += html;
   }
 
-  document.querySelectorAll(".order-cancel").forEach((item)=>{
-    item.addEventListener("click",(event)=>{
+  document.querySelectorAll(".order-cancel").forEach((item) => {
+    item.addEventListener("click", (event) => {
       removeOrder(event.target.id);
     });
-  })
+  });
 }
 
 function orderLayout() {
@@ -1940,6 +1949,8 @@ const insertBookSection = (parent) => {
     addDeleteProductEvent();
     addManipulateEvent();
     manipulateAddBook();
+    addBlurEvent();
+
   }
   headerAdmin();
 };
@@ -2065,7 +2076,15 @@ const addDeleteProductEvent = () => {
   });
 };
 
-const manipulateBookInfo = (book) => {
+const manipulateBookInfo = (book) => {  
+
+  const handleEnterKey = (e) => {
+    console.log(123);
+    if (e.key == "Enter") {
+      confirmManipulate.click();
+    }
+  };
+  document.addEventListener("keydown", handleEnterKey);
   let bookListArray = JSON.parse(localStorage.getItem("product"));
   const confirmManipulate = document.querySelector(".manipulate_confirm");
   const manipulateImageInput = document.querySelector(
@@ -2102,10 +2121,6 @@ const manipulateBookInfo = (book) => {
       return;
     }
   });
-  manipulatePriceInput.addEventListener("change",()=>{
-    let regex=/^\d~$/;
-    console.log(regex.test(manipulatePriceInput.value));
-  })
 
   manipulateRatingSelect.addEventListener("change", () => {
     selectRating = manipulateRatingSelect.value;
@@ -2115,13 +2130,13 @@ const manipulateBookInfo = (book) => {
   });
 
   confirmManipulate.addEventListener("click", () => {
-    const bookImg = inputFile ?? book.url;
-    const bookName = manipulateNameInput.value ?? book.name;
-    const bookAuthor = manipulateAuthorInput.value ?? book.author.price;
-    const bookType = selectType ?? book.type;
-    const bookRating = selectRating ?? book.rating;
-    const bookPrice = manipulatePriceInput.value ?? book.price;
-
+    const bookImg = inputFile || book.url;  
+    const bookName = manipulateNameInput.value || book.name;
+    const bookAuthor = manipulateAuthorInput.value || book.author;
+    const bookType = selectType || book.type;
+    const bookRating = selectRating || book.rating;
+    const bookPrice = manipulatePriceInput.value || book.price;
+    console.log(bookImg,bookName,bookAuthor,bookType);
     let changeBookInfo = bookListArray.find((books) => books.id === book.id);
     changeBookInfo.url = bookImg;
     changeBookInfo.name = bookName;
@@ -2129,12 +2144,18 @@ const manipulateBookInfo = (book) => {
     changeBookInfo.type = bookType;
     changeBookInfo.price = bookPrice;
     changeBookInfo.rating = bookRating;
-
-    localStorage.setItem("product", JSON.stringify(bookListArray));
-    window.alert("Book info has been changed!");
-    toggleHidden(layout);
-    toggleHidden(containerManipulateDetail);
-    insertBookSection(main);
+    if (/^\d*$/.test(manipulatePriceInput)) {
+      window.alert("Price only contain number");
+      manipulatePriceInput.value = "";
+    } else {
+      document.removeEventListener("keydown", handleEnterKey);
+      localStorage.setItem("product", JSON.stringify(bookListArray));
+      window.alert("Book info has been changed!");
+      toggleHidden(layout);
+      toggleHidden(containerManipulateDetail);
+      containerManipulateDetail.remove();
+      insertBookSection(main);
+    }
     //sau khi da confirm thi dong div manipulate detail va cap nhat thong tin
   });
 };
@@ -2238,7 +2259,6 @@ const openManipulateAdd = () => {
   <button class="btn-add_close">
     <i class="fa-solid fa-x"></i>
   </button>
- 
     <img src="Img/blank_img.png" alt="" width="180px" height="280px" class="manipulate-add_image" />
   </section>
   <section class="add-input_container">
@@ -2273,6 +2293,7 @@ const openManipulateAdd = () => {
   `;
   main.insertAdjacentHTML("beforeend", addManipulateHtml);
   containerManipulateAdd = document.querySelector(".manipulate-add_container");
+
   manipulateAddImage = document.querySelector(".manipulate-add_image");
   btnAddClose = document.querySelector(".btn-add_close");
   addBookNameInput = document.querySelector(".add-name_input");
@@ -2282,12 +2303,14 @@ const openManipulateAdd = () => {
   addBookTypeSelect = document.querySelector(".add-type_select");
   addBookRatingSelect = document.querySelector(".add-rating_select");
   btnAddBookConfirm = document.querySelector(".btn-add_confirm");
+
   toggleHidden(layout);
 };
 
 const closeManipulateAdd = () => {
   if (containerManipulateAdd != null) {
     layout.onclick = (event) => {
+      console.log(24111);
       toggleHidden(containerManipulateAdd);
       containerManipulateAdd.remove();
     };
@@ -2300,6 +2323,13 @@ const closeManipulateAdd = () => {
 };
 
 const addBookToListEvent = () => {
+  const handleEnterKey = (e) => {
+
+    if (e.key == "Enter") {
+      btnAddBookConfirm.click();
+    }
+  };
+  document.addEventListener("keydown", handleEnterKey);
   let inputFile = null;
   let selectRating = addBookRatingSelect.value;
   let selectType = addBookTypeSelect.value;
@@ -2333,6 +2363,8 @@ const addBookToListEvent = () => {
     const bookImage = inputFile;
     const bookType = selectType;
     const bookRating = selectRating;
+    let containLetter = /^\d*$/.test(bookPrice);
+    let message = "";
     if (
       bookName &&
       bookAuthor &&
@@ -2354,21 +2386,31 @@ const addBookToListEvent = () => {
       book.id = bookListArray.length;
       bookListArray.unshift(book);
       containerManipulateAdd.remove();
+      document.removeEventListener("keydown", handleEnterKey);
       toggleHidden(containerManipulateAdd);
       toggleHidden(layout);
       localStorage.setItem("product", JSON.stringify(bookListArray));
-      insertBookSection(main);
-      window.alert("Added new book to File~");
-    } else {
-      window.alert("Must fill all book information!");
       containerManipulateAdd.remove();
-      toggleHidden(layout);
-      openManipulateAdd();
+      insertBookSection(main);
+      message = "Added new book to File~";
+    } else if (!containLetter) {
+      message = "Price only contain number";
+    } else if (
+      !bookName ||
+      !bookAuthor ||
+      !bookPrice ||
+      !bookImage ||
+      !bookType ||
+      !bookRating
+    ) {
+      message = "Must fill all book information";
     }
+    window.alert(message);
   });
 };
 
 const manipulateAddBook = () => {
+  console.log(1111);
   btnManipulateAdd.addEventListener("click", () => {
     openManipulateAdd();
     addBookToListEvent();
@@ -2401,7 +2443,7 @@ const toggleSortStatus = (element) => {
 const insertOrderSection = () => {
   adminMode = 2;
   const orderSectionHtml = ` <section class="admin-order_container">
-  <section><label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-sort_date"><section>
+  <section class="order-date_container"><label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-sort_date"></section>
   <table class="manage-order_table">
     <thead>
       <tr>
@@ -2434,7 +2476,9 @@ const insertOrderSection = () => {
   btnSortConfirm = document.querySelector(".btn-sort_confirm");
   btnSortDecline = document.querySelector(".btn-sort_decline");
   btnSortPending = document.querySelector(".btn-sort_pending");
-   inputSortDate=document.querySelector(".input-sort_date");
+  inputSortDate = document.querySelector(".input-sort_date");
+  addBlurEvent();
+
   insertOrderData();
   orderSortEvent();
   headerAdmin();
@@ -2581,15 +2625,15 @@ const orderSortEvent = () => {
     localStorage.setItem("orderCustomer", JSON.stringify(orderListSort));
     insertOrderData(orderListSort);
   });
-  inputSortDate.addEventListener("change",()=>{
-    const date=inputSortDate.value;
-    const orderListSort=orderListArray.slice().filter((ord)=>{
-      const [day,month,year]=ord.dateOrder.split('/');
-      return new Date(year,month-1,day)-new Date(date) >0;
+  inputSortDate.addEventListener("change", () => {
+    const date = inputSortDate.value;
+    const orderListSort = orderListArray.slice().filter((ord) => {
+      const [day, month, year] = ord.dateOrder.split("/");
+      return new Date(year, month - 1, day) - new Date(date) > 0;
     });
 
     insertOrderData(orderListSort);
-  })
+  });
   btnSortOrder.addEventListener("click", () => {
     const orderListSort = orderListArray.slice();
     if (btnSortOrder.classList.contains("down")) {
@@ -2747,6 +2791,8 @@ const insertStatisticSection = () => {
   statisticSoldLabel = document.querySelector(".statistic-sold");
   btnStatistic = document.querySelector(".btn-statistic");
   addBtnStatisticEvent();
+  addBlurEvent();
+
   insertStatisticData();
   headerAdmin();
 };
@@ -2754,8 +2800,8 @@ const insertStatisticSection = () => {
 const insertStatisticData = () => {
   let orderListArray = JSON.parse(localStorage.getItem("orderCustomer"));
   const bookCountMap = new Map();
-  totalRevenue=0;
-  totalSold=0;
+  totalRevenue = 0;
+  totalSold = 0;
   orderListArray.forEach((order) => {
     order.bookArr.forEach((book) => {
       const { id, quantity, name, type, price } = book;
@@ -2899,6 +2945,14 @@ const createChart = () => {
   });
 };
 
+const addBlurEvent=()=>{
+  let btnList=document.querySelectorAll('button');
+  btnList.forEach((btn)=>{
+    btn.addEventListener("click",()=>{
+      btn.blur();
+    })
+  })
+}
 const addBtnStatisticEvent = () => {
   btnStatistic.addEventListener("click", () => {
     if (btnStatistic.classList.contains("btn-statistic_chart")) {
@@ -2910,6 +2964,7 @@ const addBtnStatisticEvent = () => {
 };
 
 const addNavigationAdminEvent = () => {
+  addBlurEvent()
   btnNavigationStatistic.addEventListener("click", insertStatisticSection);
   btnNavigationOrder.addEventListener("click", insertOrderSection);
   btnNavigationProduct.addEventListener("click", () => {
