@@ -6,9 +6,6 @@ const body = document.querySelector("body");
 
 let btnAddToFavoriteList; //=document.querySelector(".book-favorite_btn");
 let deletedBook = 0;
-
-// Slider
-
 // Login , Signup
 
 const inputUsernameSignUp = document.querySelector(".input-username_signup");
@@ -707,18 +704,17 @@ totalPrice: 1037980,
 }
 */
 // Reset Page
+ document.addEventListener("click", () => {
+   let logoBtn = document.querySelector(".header-utility_logo");
+   logoBtn.addEventListener("click", () => {
+     window.location.reload();
+   });
 
-// document.addEventListener("click", () => {
-//   let logoBtn = document.querySelector(".header-utility_logo");
-//   logoBtn.addEventListener("click", () => {
-//     window.location.reload();
-//   });
-
-//   let mainPage = document.querySelector(".main-page");
-//   mainPage.addEventListener("click", () => {
-//     window.location.reload();
-//   });
-// });
+   let mainPage = document.querySelector(".main-page");
+   mainPage.addEventListener("click", () => {
+     window.location.reload();
+   });
+ });
 
 // Menu Header responsive
 
@@ -1249,13 +1245,13 @@ btnOpenRegister.addEventListener("click", (event) => {
   modalRegister.style.display = "block";
 });
 
-// document.addEventListener("keydown", (event) => {
-//   if (event.key == "Enter" && modalLogin.style.display == "block") login(event);
-// });
-// document.addEventListener("keydown", (event) => {
-//   if (event.key == "Enter" && modalRegister.style.display == "block")
-//     createUser(event);
-// });
+ document.addEventListener("keydown", (event) => {
+   if (event.key == "Enter" && modalLogin.style.display == "block") login(event);
+ });
+ document.addEventListener("keydown", (event) => {
+   if (event.key == "Enter" && modalRegister.style.display == "block")
+     createUser(event);
+ });
 // Register form
 
 function validateEmail(email) {
@@ -2081,7 +2077,6 @@ const addDeleteProductEvent = () => {
 const manipulateBookInfo = (book) => {  
 
   const handleEnterKey = (e) => {
-    console.log(123);
     if (e.key == "Enter") {
       confirmManipulate.click();
     }
@@ -2138,7 +2133,6 @@ const manipulateBookInfo = (book) => {
     const bookType = selectType || book.type;
     const bookRating = selectRating || book.rating;
     const bookPrice = manipulatePriceInput.value || book.price;
-    console.log(bookImg,bookName,bookAuthor,bookType);
     let changeBookInfo = bookListArray.find((books) => books.id === book.id);
     changeBookInfo.url = bookImg;
     changeBookInfo.name = bookName;
@@ -2412,7 +2406,6 @@ const addBookToListEvent = () => {
 };
 
 const manipulateAddBook = () => {
-  console.log(1111);
   btnManipulateAdd.addEventListener("click", () => {
     openManipulateAdd();
     addBookToListEvent();
