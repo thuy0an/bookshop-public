@@ -1280,10 +1280,7 @@ function checkInputFromSignup(event) {
     errorElement.innerHTML = "Mật khẩu phải có ít nhất 6 kí tự.";
   else if (event.target.id === "email" && !validateEmail(inputElement))
     errorElement.innerHTML = "Địa chỉ email không hợp lệ.";
-  else if (
-    event.target.id === "fillpassword" &&
-    inputElement !== inputPasswordSignup.value
-  )
+  else if (event.target.id === "fillpassword" &&inputElement != inputPasswordSignup.value)
     errorElement.innerHTML = "Mật khẩu nhập lại không giống nhau";
   else errorElement.innerHTML = "";
 }
@@ -1302,8 +1299,13 @@ function createUser(event) {
   let username = inputUsernameSignUp.value.trim();
   let email = inputEmailSignUp.value.trim();
   let password = inputPasswordSignup.value.trim();
-  if (!username || !email || !password) {
+  let passwordAgain=fillPassSignup.value.trim();
+  if (!username || !email || !password || !passwordAgain) {
     alert("Vui lòng nhập đủ thông tin đăng ký!");
+    return false;
+  }
+  if ( password != passwordAgain)
+  {
     return false;
   }
   let newUser = {
