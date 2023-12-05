@@ -604,7 +604,7 @@ function createProduct() {
     localStorage.setItem("product", JSON.stringify(productArray));
   }
 }
-/*
+
 createOrderTemp();
 function createOrderTemp(){
   if ( localStorage.getItem("orderCustomer")==null)
@@ -702,7 +702,7 @@ totalPrice: 1037980,
     localStorage.setItem("orderCustomer",JSON.stringify(OrderArrayList));
   }
 }
-*/
+
 // Reset Page
  document.addEventListener("click", () => {
    let logoBtn = document.querySelector(".header-utility_logo");
@@ -1219,6 +1219,13 @@ function displayBookLayout(id) {
 }
 
 // LOGIN, REGISTER
+document.querySelectorAll(".modal__overlay").forEach((form)=>{
+  form.addEventListener("click", () =>{
+    modalRegister.style.display = "none";
+    modalLogin.style.display = "none";
+  });
+})
+
 
 accountBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -1388,6 +1395,141 @@ function checklogin() {
         document.querySelector(".adminControl").style.display = "block";
     }
   }
+}
+// another
+function innerIntroduce()
+{
+  let mainContent=document.querySelector(".main-content");
+  mainContent.innerHTML=`
+  <div class="introduce-content">      
+  <section class="introduce-section">
+  <div class="introduce-container">
+    <h3 class="introduce-tittle">Về chúng tôi</h3>
+    <p>
+      Chúng tôi là một trang web bán sách trực tuyến, chuyên cung cấp các loại sách đa dạng, từ sách Tiếng Nhật, sách Kinh tế, sách Tiếng Trung, sách Tiếng Nhật, Truyện tranh,... 
+    </p>
+    <p>
+      Với đội ngũ nhân viên chuyên nghiệp và tận tâm, chúng tôi cam kết mang đến cho khách hàng những trải nghiệm mua sắm sách online tuyệt vời nhất.
+    </p>
+  </div>
+</section>
+<section class="introduce-section">
+  <div class="introduce-container">
+    <h3 class="introduce-tittle">Sứ mệnh</h3>
+    <p>
+      Chúng tôi mong muốn mang đến cho mọi người cơ hội tiếp cận với tri thức và văn hóa thông qua những cuốn sách chất lượng.
+    </p>
+    <p>
+      Chúng tôi cũng mong muốn góp phần xây dựng một cộng đồng yêu sách và phát triển văn hóa đọc tại Việt Nam.
+    </p>
+  </div>
+</section>
+<section class="introduce-section">
+  <div class="introduce-container">
+    <h3 class="introduce-tittle">Tầm nhìn</h3>
+    <p>
+      Trở thành trang web bán sách trực tuyến hàng đầu tại Việt Nam, cung cấp cho khách hàng những sản phẩm và dịch vụ tốt nhất.
+    </p>
+  </div>
+</section>
+<section class="introduce-section">
+  <div class="introduce-container">
+    <h3 class="introduce-tittle">Các sản phẩm và dịch vụ</h3>
+    <ul>
+      <li>Sách Tiếng Anh</li>
+      <li>Sách Kinh Tế</li>
+      <li>Sách Tiếng Nhật</li>
+      <li>Sách Tiếng Trung</li>
+      <li>Truyện tranh</li>
+      <li>Sách Tâm lý</li>
+    </ul>
+  </div>
+</section>
+<section class="introduce-section">
+  <div class="introduce-container">
+    <h3 class="introduce-tittle">Ưu điểm của trang web</h3>
+    <ul>
+      <li>Đa dạng về sản phẩm và dịch vụ</li>
+      <li>Giá cả cạnh tranh</li>
+      <li>Giao hàng nhanh chóng</li>
+      <li>Hỗ trợ khách hàng tận tình</li>
+    </ul>
+  </div>
+</section>
+</div>
+`;
+}
+function innerService(){
+  let mainContent=document.querySelector(".main-content");
+  mainContent.innerHTML=`               
+  <div class="service-content">
+  <h2 class="service-tittle">Chính sách Đổi Trả</h2>
+  <section class="service-section">
+      <ul class="service-container">
+          <li><h3 class="service-container-tittle">Điều kiện để đổi trả sản phẩm</h3></li>
+          <li>Sản phẩm phải còn nguyên vẹn, chưa qua sử dụng.</li>
+          <li>Sản phẩm phải có đầy đủ tem mác, nhãn, bao bì.</li>
+          <li>Sản phẩm phải có đầy đủ phụ kiện đi kèm (nếu có).</li>
+          <li>Sản phẩm phải được gửi kèm hóa đơn mua hàng.</li>
+          <li>Thời gian đổi trả: Khách hàng có quyền đổi trả sản phẩm trong vòng 7 ngày.</li>
+          <li><h3 class="service-container-tittle">Hình thức đổi trả</h3></li>
+          <li>Liên hệ với bộ phận chăm sóc khách hàng để được hướng dẫn.</li>
+          <li>Gửi gmail qua cho shop để được xử lý.</li>
+          <li><h3 class="service-container-tittle">Chính sách hoàn tiền</h3></li>
+          <li>Khách hàng chắc chắn sẽ được hoàn trả đầy đủ.</li>
+          <li>Nếu quá thời gian kể từ 1 tuần đến 2 tuần: Khách hàng sẽ được hoàn lại 50%.</li>
+          <li>Trường hợp không được đổi trả: Sản phẩm không còn nguyên vẹn, không có hóa đơn, v.v...</li>
+      </ul>
+  </section>
+  <h2 class="service-tittle">Chính sách Bảo Mật</h2>
+  <section class="service-section">
+      <ul class="service-container">
+          <li><h3 class="service-container-tittle">Về bảo mật của tài khoản cá nhân</h3></li>
+          <li>Mọi thông tin về số điện thoại, địa chỉ, các đơn hàng sẽ được bảo mật chặt chẽ.</li>
+          <li>Thông tin cá nhân thu thập được sẽ chỉ được sử dụng trong dịch vụ mua hàng</li>
+          <li>Phạm vi thu thập thông tin: Họ tên, địa chỉ, số điện thoại, email, thông tin đơn hàng.</li>
+          <li>Thời gian lưu trữ thông tin: Tối đa 5 năm từ ngày tạo tài khoản.</li>
+          <li>Phương thức thu thập thông tin: Tự cung cấp khi tạo tài khoản, thông qua cookies.</li>
+          <li>Phương thức bảo mật thông tin: Mã hóa thông tin, sử dụng firewall, và các biện pháp bảo mật khác.</li>
+          <li>Quyền lợi của khách hàng: Truy cập, chỉnh sửa, yêu cầu xóa bỏ thông tin cá nhân, khiếu nại.</li>
+      </ul>
+  </section>
+  <h2 class="service-tittle">Chính sách Vận Chuyển</h2>
+  <section class="service-section">
+      <ul class="service-container">
+          <li><h3 class="service-container-tittle">Khu vực giao hàng</h3></li>
+          <li>Chúng tôi cung cấp dịch vụ giao sách với trụ sở chính ở TPHCM và Hà Nội.</li>
+          <li>Chúng tôi cung cấp dịch vụ chuyển phát nhanh và giao hàng tận nơi đến các vùng, thành phố trên khắp cả nước.</li>
+          <li><h3 class="service-container-tittle">Thời gian giao và Phương thức vận chuyển</h3></li>
+          <li>Phương thức vận chuyển: Giao hàng tận nơi, nhận hàng tại cửa hàng.</li>
+          <li>Thời gian vận chuyển: Phụ thuộc vào phương thức vận chuyển được lựa chọn.</li>
+          <li>Phí vận chuyển: Tính dựa trên trọng lượng và khoảng cách.</li>
+          <li><h3 class="service-container-tittle">Đổi trả hư hỏng do vận chuyển</h3></li>
+          <li>Đổi trả do lỗi vận chuyển: Chúng tôi hoàn toàn chịu trách nhiệm bồi thường và đổi mới nếu có lỗi do bên vận chuyển.</li>
+      </ul>
+  </section>
+</div>`
+}
+
+document.querySelector(".introduce-page").addEventListener("click",innerIntroduce);
+document.querySelector(".service-page").addEventListener("click",innerService);
+document.querySelector(".contact-page").addEventListener("click", ()=>{
+  document.querySelector(".footer").scrollIntoView({behavior:"smooth"});
+});
+document.querySelectorAll(".policy-info").forEach((e)=>{
+  e.addEventListener("click",innerService)
+});
+// go to Top web
+document.querySelector(".goToTop").addEventListener("click",()=>{
+  document.querySelector(".header-container").scrollIntoView({behavior:"smooth"});
+});
+window.onscroll = function()
+{
+  let gotoTop=document.querySelector(".goToTop");
+  if (document.documentElement.scrollTop > 900)
+      gotoTop.style.display = "block";
+  else 
+       gotoTop.style.display = "none";
 }
 
 //cart
