@@ -604,7 +604,7 @@ function createProduct() {
     localStorage.setItem("product", JSON.stringify(productArray));
   }
 }
-/*
+
 createOrderTemp();
 function createOrderTemp(){
   if ( localStorage.getItem("orderCustomer")==null)
@@ -658,7 +658,7 @@ function createOrderTemp(){
           {name:"Tinh hoa kinh tế học",price:412000, url:"img/Finance/img7.jpg", quantity:"2", type:"Finance", id:16},
         ],
         orderBook: "4 x Sức mạnh tiềm thức; 3 x Tiền không mua được gì; 1 x SoLo Leveling; 2 x Bộ đề luyện thi năng lực Nhật ngữ N5; 2 x Tinh hoa kinh tế học",
-totalPrice: 1037980,
+totalPrice: 1779580,
         status: 1,
       },
       {
@@ -702,7 +702,7 @@ totalPrice: 1037980,
     localStorage.setItem("orderCustomer",JSON.stringify(OrderArrayList));
   }
 }
-*/
+
 // Reset Page
  document.addEventListener("click", () => {
    let logoBtn = document.querySelector(".header-utility_logo");
