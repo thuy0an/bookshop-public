@@ -2787,53 +2787,57 @@ const insertStatisticSection = () => {
   btnStatistic = document.querySelector(".btn-statistic");
   addBtnStatisticEvent();
   addBlurEvent();
-
   insertStatisticData();
   headerAdmin();
 };
 
 const insertStatisticData = () => {
-  let orderListArray = JSON.parse(localStorage.getItem("orderCustomer"));
-  const bookCountMap = new Map();
-  totalRevenue = 0;
-  totalSold = 0;
-  orderListArray.forEach((order) => {
-    order.bookArr.forEach((book) => {
-      const { id, quantity, name, type, price } = book;
-      if (bookCountMap.has(id)) {
-        bookCountMap.set(id, {
-          count: bookCountMap.get(id).count + quantity,
-          name,
-          type,
+    let orderListArray = JSON.parse(localStorage.getItem("orderCustomer"));
+    const bookCountMap = new Map();
+    totalRevenue = 0;
+    totalSold = 0;
+    orderListArray.forEach((order) => {
+      if ( order.status==1)
+      {
+        order.bookArr.forEach((book) => {
+          const { id, quantity, name, type, price } = book;
+
+          if (bookCountMap.has(id)) {
+            bookCountMap.set(id, {
+              count:parseInt(bookCountMap.get(id).count)+parseInt(quantity),name,type,price
+            });
+            console.log(bookCountMap.get(id));
+          } 
+          else {
+            bookCountMap.set(id, { count: quantity, name, type, price });
+          }
         });
-      } else {
-        bookCountMap.set(id, { count: quantity, name, type, price });
       }
+      //chuyen doi thanh map de de su dung
     });
-    //chuyen doi thanh map de de su dung
-  });
-  bookCountArray = [...bookCountMap].map(([id, details]) => ({
-    id,
-    count: details.count,
-    name: details.name,
-    type: details.type,
-    price: details.price,
-  }));
-  let bookTdHtml = "";
-  const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
-  bookTempArr.forEach((book) => {
-    bookTdHtml += ` <tr class="statistic-data">
-<td class="statistic-data_id">${book.id}</td>
-<td class="statistic-data_name">${book.name}</td>
-<td class="statistic-data_type">${book.type}</td>
-<td class="statistic-data_count">${book.count}</td>
-</tr>`;
-    totalSold += parseInt(book.count);
-    totalRevenue += parseInt(book.count) * parseInt(book.price);
-  });
-  statisticSoldLabel.textContent = totalSold;
-  statisticRevenueLabel.textContent = formatTotal(totalRevenue);
-  containerStatisticSection.innerHTML = bookTdHtml;
+
+    bookCountArray = [...bookCountMap].map(([id, details]) => ({
+      id,
+      count: details.count,
+      name: details.name,
+      type: details.type,
+      price: details.price,
+    }));
+    let bookTdHtml = "";
+    const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
+    bookTempArr.forEach((book) => {
+      bookTdHtml += ` <tr class="statistic-data">
+  <td class="statistic-data_id">${book.id}</td>
+  <td class="statistic-data_name">${book.name}</td>
+  <td class="statistic-data_type">${book.type}</td>
+  <td class="statistic-data_count">${book.count}</td>
+  </tr>`;
+      totalSold += parseInt(book.count);
+      totalRevenue+= parseInt(book.count)*parseInt(book.price);
+    });
+    statisticSoldLabel.textContent = totalSold;
+    statisticRevenueLabel.textContent = formatTotal(totalRevenue);
+    containerStatisticSection.innerHTML = bookTdHtml;
 };
 
 const loadChartJsAndRender = () => {
