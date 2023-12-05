@@ -1656,7 +1656,20 @@ function cartLayout() {
   let customerPayMethod = document.querySelector(".payment_menthod");
   let payMethod;
 
+  function checkOrder(event)
+  {
+    let inputCustomer = event.value.trim();
+    if (event.id === "customerName" && !validateName(inputCustomer))
+        return false;
+    else if ( event.id === "customerPhone" &&!validatePhone(inputCustomer))
+        return false;
+    else if (event.id === "customerEmail" &&!validateEmail(inputCustomer))
+        return false;
+    return true;
+  }
+
   function checkInfo(event) {
+    console.log(event);
     let inputCustomer = event.target.value.trim();
     let errorMessage =
       event.target.parentElement.querySelector(".errorCustomer");
@@ -1665,15 +1678,9 @@ function cartLayout() {
     else if (event.target.id === "customerName" && !validateName(inputCustomer))
       errorMessage.innerHTML =
         "Họ và tên nhập vào không hợp lệ, chỉ nhận kí tự";
-    else if (
-      event.target.id === "customerPhone" &&
-      !validatePhone(inputCustomer)
-    )
+    else if ( event.target.id === "customerPhone" &&!validatePhone(inputCustomer))
       errorMessage.innerHTML = "Số điện thoại nhập không hợp lệ";
-    else if (
-      event.target.id === "customerEmail" &&
-      !validateEmail(inputCustomer)
-    )
+    else if (event.target.id === "customerEmail" &&!validateEmail(inputCustomer))
       errorMessage.innerHTML = "Email không đúng định dạng";
     else errorMessage.innerHTML = "";
   }
@@ -1690,8 +1697,6 @@ function cartLayout() {
   function addToOrder() {
     let customerCart = JSON.parse(localStorage.getItem("cartCustomer"));
     let customerInfo = JSON.parse(localStorage.getItem("userLogin"));
-
-    const cartLength = customerCart.length;
     let orderBook = "";
     let totalPrice = 0;
     if (!customerInfo) {
@@ -1702,19 +1707,17 @@ function cartLayout() {
       alert("Giỏ hàng trống không có gì để đặt cả :< ");
       return false;
     }
-    if (
-      !customerName.value.trim() ||
-      !customerPhone.value.trim() ||
-      !customerEmail.value.trim() ||
-      !customerLocation.value.trim()
-    ) {
-      alert("Vui lòng nhập đủ thông tin nhận hàng !");
+    if (!checkOrder(customerName) || !checkOrder(customerPhone) || !checkOrder(customerEmail) || !checkOrder(customerLocation)) {
+      alert("Vui lòng nhập đúng thông tin để đặt hàng !");
       return false;
     }
     if (!payMethod) {
       alert("Vui lòng chọn phương thức thanh toán !");
       return false;
     }
+
+    const cartLength = customerCart.length;
+
     let orderInfo = {
       id: "",
       name: "",
