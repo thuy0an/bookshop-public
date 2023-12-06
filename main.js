@@ -1396,12 +1396,10 @@ function displayBookLayout(id) {
   document.querySelector(".btn-ins").addEventListener("click", () => {
     valueQuantity.value++;
   });
-  document
-    .querySelector(".add-to-cart")
-    .addEventListener("click", () =>
+  document.querySelector(".add-to-cart").addEventListener("click", () =>
       addToCart(bookInfo[0], valueQuantity.value)
     );
-      valueQuantity.addEventListener("change",()=>{
+      valueQuantity.addEventListener("blur",()=>{
       let addToCart=document.querySelector(".add-to-cart");
       if ( valueQuantity.value < 0)
       {
