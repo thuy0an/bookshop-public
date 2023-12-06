@@ -1401,6 +1401,19 @@ function displayBookLayout(id) {
     .addEventListener("click", () =>
       addToCart(bookInfo[0], valueQuantity.value)
     );
+      valueQuantity.addEventListener("change",()=>{
+      let addToCart=document.querySelector(".add-to-cart");
+      if ( valueQuantity.value < 0)
+      {
+        addToCart.style.opacity="0.4";
+        addToCart.disabled=true;
+      }
+      else 
+      {
+        addToCart.style.opacity="1";
+        addToCart.disabled=false;
+      }
+    });
 }
 
 // LOGIN, REGISTER
