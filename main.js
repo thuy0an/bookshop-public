@@ -889,17 +889,17 @@ function createOrderTemp() {
   }
  );
 // Reset Page
-// document.addEventListener("click", () => {
-//   let logoBtn = document.querySelector(".header-utility_logo");
-//   logoBtn.addEventListener("click", () => {
-//     window.location.reload();
-//   });
+ document.addEventListener("click", () => {
+   let logoBtn = document.querySelector(".header-utility_logo");
+   logoBtn.addEventListener("click", () => {
+     window.location.reload();
+   });
 
-//   let mainPage = document.querySelector(".main-page");
-//   mainPage.addEventListener("click", () => {
-//     window.location.reload();
-//   });
-// });
+   let mainPage = document.querySelector(".main-page");
+   mainPage.addEventListener("click", () => {
+     window.location.reload();
+   });
+ });
 
 // Menu Header responsive
 
