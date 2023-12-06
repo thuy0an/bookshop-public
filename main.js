@@ -57,6 +57,7 @@ let btnStatistic; //=document.querySelector("btn-statistic");
 let btnNavigationStatistic = document.querySelector(
   ".btn-navigation_statistic"
 );
+let btnDateSearch; //=document.querySelector("btn-date_search");
 let btnNavigationUser = document.querySelector(".btn-navigation_user");
 let btnOrderClose; //=document.querySelector(".btn-order_close");
 let btnOrderConfirm; //=document.querySelector(".btn-order_confirm");
@@ -78,7 +79,8 @@ let containerOrderDetail; //=document.querySelector(".order-detail")
 let containerOrderSection; //=document.querySelector(".order-section");
 let containerUserSection; //=document.querySelectir(".user-section");
 let manipulateAddImage;
-let inputSortDate; //=document.querySelector("input-sort_date");
+let inputDateStart; //=document.querySelector("input-date_start");
+let inputDateEnd; //=document.querySelector("input-date_end");
 // Ultility
 
 const layout = document.querySelector(".layout");
@@ -606,115 +608,287 @@ function createProduct() {
 }
 
 createOrderTemp();
-function createOrderTemp(){
-  if ( localStorage.getItem("orderCustomer")==null)
-  {
-    let OrderArray=JSON.parse(localStorage.getItem("orderCustomer"));
+function createOrderTemp() {
+  if (localStorage.getItem("orderCustomer") == null) {
+    let OrderArray = JSON.parse(localStorage.getItem("orderCustomer"));
     console.log(OrderArray);
-    let OrderArrayList= [
+    let OrderArrayList = [
       {
-        id: 0, 
-        name: 'orderTest1', 
-        phone:'28112023', 
-        address:'abc Q6 THPCM',
-        dateOrder: "28/11/2023", 
-        accCustomer: {username: "orderTest1", password: "orderTest1", id:3, email:"orderTest1@gmail.com", dateSignUp:"28/11/2023"},
+        id: 0,
+        name: "orderTest1",
+        phone: "28112023",
+        address: "abc Q6 THPCM",
+        dateOrder: "28/11/2023",
+        accCustomer: {
+          username: "orderTest1",
+          password: "orderTest1",
+          id: 3,
+          email: "orderTest1@gmail.com",
+          dateSignUp: "28/11/2023",
+        },
         bookArr: [
-          {name:"Mind map English",price:109200, url:"img/English/img1.jpg", quantity:"5", type:"English", id:1},
-          {name:"Tự học 2000 từ vựng tiếng Anh",price:42250, url:"img/English/img3.jpg", quantity:"5", type:"English", id:3}
+          {
+            name: "Mind map English",
+            price: 109200,
+            url: "img/English/img1.jpg",
+            quantity: "5",
+            type: "English",
+            id: 1,
+          },
+          {
+            name: "Tự học 2000 từ vựng tiếng Anh",
+            price: 42250,
+            url: "img/English/img3.jpg",
+            quantity: "5",
+            type: "English",
+            id: 3,
+          },
         ],
         orderBook: "4 x Tự học 2000 từ vựng tiếng Anh; 5 x Mind map English; ",
         totalPrice: 715000,
         status: 1,
       },
       {
-        id: 1, 
-        name: 'orderTest2', 
-        phone:'28112023', 
-        address:'abc Ba Dinh HaNoi', 
-        dateOrder: "20/11/2023", 
-        accCustomer: {username: "orderTest2", password: "orderTest2", id:4, email:"orderTest2@gmail.com", dateSignUp:"28/11/2023"},
+        id: 1,
+        name: "orderTest2",
+        phone: "28112023",
+        address: "abc Ba Dinh HaNoi",
+        dateOrder: "20/11/2023",
+        accCustomer: {
+          username: "orderTest2",
+          password: "orderTest2",
+          id: 4,
+          email: "orderTest2@gmail.com",
+          dateSignUp: "28/11/2023",
+        },
         bookArr: [
-          {name:"Luyện thi Nhật ngữ N2",price:64000, url:"img/Japanese/img3.jpg", quantity:"6", type:"Japanese", id:22},
-          {name:"MindMap từ vựng tiếng Trung theo giáo trình Hán Ngữ",price:165350, url:"img/Chinese/img8.jpg", quantity:"3", type:"Chinese", id:36},
-          { name:"Kaguya-sama Love is war",price:58000, url:"img/Manga/img3.jpg", quantity:"2", type:"Manga", id:40},
+          {
+            name: "Luyện thi Nhật ngữ N2",
+            price: 64000,
+            url: "img/Japanese/img3.jpg",
+            quantity: "6",
+            type: "Japanese",
+            id: 22,
+          },
+          {
+            name: "MindMap từ vựng tiếng Trung theo giáo trình Hán Ngữ",
+            price: 165350,
+            url: "img/Chinese/img8.jpg",
+            quantity: "3",
+            type: "Chinese",
+            id: 36,
+          },
+          {
+            name: "Kaguya-sama Love is war",
+            price: 58000,
+            url: "img/Manga/img3.jpg",
+            quantity: "2",
+            type: "Manga",
+            id: 40,
+          },
         ],
-        orderBook: "6 x Luyện thi Nhật ngữ N2; 3 x MindMap từ vựng tiếng Trung theo giáo trình Hán Ngữ; 2 x Kaguya-sama Love is war;",
+        orderBook:
+          "6 x Luyện thi Nhật ngữ N2; 3 x MindMap từ vựng tiếng Trung theo giáo trình Hán Ngữ; 2 x Kaguya-sama Love is war;",
         totalPrice: 996050,
         status: 0,
       },
       {
-        id: 2, 
-        name: 'orderTest3', 
-        phone:'28112023',
-        dateOrder: "31/11/2023",  
-        address:'abc', 
-        accCustomer: {username: "orderTest3", password: "orderTest3", id:5, email:"orderTest3@gmail.com", dateSignUp:"28/11/2023"},
+        id: 2,
+        name: "orderTest3",
+        phone: "28112023",
+        dateOrder: "31/11/2023",
+        address: "abc",
+        accCustomer: {
+          username: "orderTest3",
+          password: "orderTest3",
+          id: 5,
+          email: "orderTest3@gmail.com",
+          dateSignUp: "28/11/2023",
+        },
         bookArr: [
-          {name:"Sức mạnh tiềm thức",price:88100, url:"img/Psychology/img6.jpg", quantity:"4", type:"Psychology", id:50},
-          {name:"Tiền không mua được gì ",price:98100, url:"img/Psychology/img5.jpg", quantity:"3", type:"Psychology", id:49},
-          {name:"Solo Leveling",price:78880, url:"img/Manga/img5.jpg", quantity:"1", type:"Manga", id:42},
-          {name:"Bộ đề luyện thi năng lực Nhật ngữ N5",price:115000, url:"img/Japanese/img8.jpg", quantity:"2", type:"Japanese", id:27},
-          {name:"Tinh hoa kinh tế học",price:412000, url:"img/Finance/img7.jpg", quantity:"2", type:"Finance", id:16},
+          {
+            name: "Sức mạnh tiềm thức",
+            price: 88100,
+            url: "img/Psychology/img6.jpg",
+            quantity: "4",
+            type: "Psychology",
+            id: 50,
+          },
+          {
+            name: "Tiền không mua được gì ",
+            price: 98100,
+            url: "img/Psychology/img5.jpg",
+            quantity: "3",
+            type: "Psychology",
+            id: 49,
+          },
+          {
+            name: "Solo Leveling",
+            price: 78880,
+            url: "img/Manga/img5.jpg",
+            quantity: "1",
+            type: "Manga",
+            id: 42,
+          },
+          {
+            name: "Bộ đề luyện thi năng lực Nhật ngữ N5",
+            price: 115000,
+            url: "img/Japanese/img8.jpg",
+            quantity: "2",
+            type: "Japanese",
+            id: 27,
+          },
+          {
+            name: "Tinh hoa kinh tế học",
+            price: 412000,
+            url: "img/Finance/img7.jpg",
+            quantity: "2",
+            type: "Finance",
+            id: 16,
+          },
         ],
-        orderBook: "4 x Sức mạnh tiềm thức; 3 x Tiền không mua được gì; 1 x SoLo Leveling; 2 x Bộ đề luyện thi năng lực Nhật ngữ N5; 2 x Tinh hoa kinh tế học",
-totalPrice: 1779580,
+        orderBook:
+          "4 x Sức mạnh tiềm thức; 3 x Tiền không mua được gì; 1 x SoLo Leveling; 2 x Bộ đề luyện thi năng lực Nhật ngữ N5; 2 x Tinh hoa kinh tế học",
+        totalPrice: 1779580,
         status: 1,
       },
       {
-        id: 3, 
-        name: 'orderTest4', 
-        phone:'28112023',
-        dateOrder: "24/2/2023",  
-        address:'abc Ca Mau', 
-        accCustomer: {username: "orderTest4", password: "orderTest4", id:6, email:"orderTest4@gmail.com", dateSignUp:"28/11/2023"},
+        id: 3,
+        name: "orderTest4",
+        phone: "28112023",
+        dateOrder: "24/2/2023",
+        address: "abc Ca Mau",
+        accCustomer: {
+          username: "orderTest4",
+          password: "orderTest4",
+          id: 6,
+          email: "orderTest4@gmail.com",
+          dateSignUp: "28/11/2023",
+        },
         bookArr: [
-          { name:"Chiến tranh tiền tệ",price:103200, url:"img/Finance/img0.jpg", quantity:"3", type:"Finance", id:9},
-          { name:"Làm chủ Business Analytics",price:228650, url:"img/Finance/img1.jpg", quantity:"2", type:"Finance", id:10},
-          { name:"Tập viết chữ Hán",price:58500, url:"img/Chinese/img5.jpg", quantity:"2", type:"Chinese", id:33},
-          { name:"Thì và sự phối hợp thì tron tiếng Anh",price:51100, url:"img/English/img5.jpg", quantity:"1", type:"English", id:5},
+          {
+            name: "Chiến tranh tiền tệ",
+            price: 103200,
+            url: "img/Finance/img0.jpg",
+            quantity: "3",
+            type: "Finance",
+            id: 9,
+          },
+          {
+            name: "Làm chủ Business Analytics",
+            price: 228650,
+            url: "img/Finance/img1.jpg",
+            quantity: "2",
+            type: "Finance",
+            id: 10,
+          },
+          {
+            name: "Tập viết chữ Hán",
+            price: 58500,
+            url: "img/Chinese/img5.jpg",
+            quantity: "2",
+            type: "Chinese",
+            id: 33,
+          },
+          {
+            name: "Thì và sự phối hợp thì tron tiếng Anh",
+            price: 51100,
+            url: "img/English/img5.jpg",
+            quantity: "1",
+            type: "English",
+            id: 5,
+          },
         ],
-        orderBook: "3 x Chiến tranh tiền tệ ; 2 x Làm chủ Business Analytics; 2 x Tập viết chữ Hán; 1 x Thì và sự phối hợp thì tron tiếng Anh;",
+        orderBook:
+          "3 x Chiến tranh tiền tệ ; 2 x Làm chủ Business Analytics; 2 x Tập viết chữ Hán; 1 x Thì và sự phối hợp thì tron tiếng Anh;",
         totalPrice: 935000,
         status: 0,
       },
       {
-        id: 4, 
-        name: 'orderTest5', 
-        phone:'28112023',
-        dateOrder: "29/6/2023",  
-        address:'abc Q12 TpHCM', 
-        accCustomer: {username: "orderTest5", password: "orderTest5", id:7, email:"orderTest5@gmail.com", dateSignUp:"28/11/2023"},
+        id: 4,
+        name: "orderTest5",
+        phone: "28112023",
+        dateOrder: "29/6/2023",
+        address: "abc Q12 TpHCM",
+        accCustomer: {
+          username: "orderTest5",
+          password: "orderTest5",
+          id: 7,
+          email: "orderTest5@gmail.com",
+          dateSignUp: "28/11/2023",
+        },
         bookArr: [
-          { name:"IELTS ACADEMIC 18",price:195000, url:"img/English/img4.jpg", quantity:"5", type:"English", id:4},
-          { name:"Những đối thủ Châu Á",price:184500, url:"img/Finance/img6.jpg", quantity:"5", type:"Finance", id:15},
-          { name:"Giáo trình Hán Ngữ",price:170800, url:"img/Chinese/img1.jpg", quantity:"5", type:"Chinese", id:29},
-          { name:"3000 câu giao tiếp Hoa Việt",price:69400, url:"img/Chinese/img7.jpg", quantity:"5", type:"Chinese", id:35},
-          { name:"Oshi No Ko",price:54000, url:"img/Manga/img2.jpg", quantity:"5", type:"Manga", id:39},
-          { name:"Nóng giận là bản năng tĩnh lặng là bản lĩnh",price:55340, url:"img/Psychology/img3.png", quantity:"5", type:"Psychology", id:47},
+          {
+            name: "IELTS ACADEMIC 18",
+            price: 195000,
+            url: "img/English/img4.jpg",
+            quantity: "5",
+            type: "English",
+            id: 4,
+          },
+          {
+            name: "Những đối thủ Châu Á",
+            price: 184500,
+            url: "img/Finance/img6.jpg",
+            quantity: "5",
+            type: "Finance",
+            id: 15,
+          },
+          {
+            name: "Giáo trình Hán Ngữ",
+            price: 170800,
+            url: "img/Chinese/img1.jpg",
+            quantity: "5",
+            type: "Chinese",
+            id: 29,
+          },
+          {
+            name: "3000 câu giao tiếp Hoa Việt",
+            price: 69400,
+            url: "img/Chinese/img7.jpg",
+            quantity: "5",
+            type: "Chinese",
+            id: 35,
+          },
+          {
+            name: "Oshi No Ko",
+            price: 54000,
+            url: "img/Manga/img2.jpg",
+            quantity: "5",
+            type: "Manga",
+            id: 39,
+          },
+          {
+            name: "Nóng giận là bản năng tĩnh lặng là bản lĩnh",
+            price: 55340,
+            url: "img/Psychology/img3.png",
+            quantity: "5",
+            type: "Psychology",
+            id: 47,
+          },
         ],
-        orderBook: "5 x IELTS ACADEMIC 18; 5 x Những đối thủ Châu Á; 5 x Giáo trình Hán Ngữ; 5 x 3000 câu giao tiếp Hoa Việt; 5 x Oshi No Ko; 5 x Nóng giận là bản năng tĩnh lặng là bản lĩnh",
+        orderBook:
+          "5 x IELTS ACADEMIC 18; 5 x Những đối thủ Châu Á; 5 x Giáo trình Hán Ngữ; 5 x 3000 câu giao tiếp Hoa Việt; 5 x Oshi No Ko; 5 x Nóng giận là bản năng tĩnh lặng là bản lĩnh",
         totalPrice: 3645200,
         status: 0,
       },
-
     ];
-    localStorage.setItem("orderCustomer",JSON.stringify(OrderArrayList));
+    localStorage.setItem("orderCustomer", JSON.stringify(OrderArrayList));
   }
 }
 
 // Reset Page
- document.addEventListener("click", () => {
-   let logoBtn = document.querySelector(".header-utility_logo");
-   logoBtn.addEventListener("click", () => {
-     window.location.reload();
-   });
+// document.addEventListener("click", () => {
+//   let logoBtn = document.querySelector(".header-utility_logo");
+//   logoBtn.addEventListener("click", () => {
+//     window.location.reload();
+//   });
 
-   let mainPage = document.querySelector(".main-page");
-   mainPage.addEventListener("click", () => {
-     window.location.reload();
-   });
- });
+//   let mainPage = document.querySelector(".main-page");
+//   mainPage.addEventListener("click", () => {
+//     window.location.reload();
+//   });
+// });
 
 // Menu Header responsive
 
@@ -1245,13 +1419,13 @@ btnOpenRegister.addEventListener("click", (event) => {
   modalRegister.style.display = "block";
 });
 
- document.addEventListener("keydown", (event) => {
-   if (event.key == "Enter" && modalLogin.style.display == "block") login(event);
- });
- document.addEventListener("keydown", (event) => {
-   if (event.key == "Enter" && modalRegister.style.display == "block")
-     createUser(event);
- });
+document.addEventListener("keydown", (event) => {
+  if (event.key == "Enter" && modalLogin.style.display == "block") login(event);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key == "Enter" && modalRegister.style.display == "block")
+    createUser(event);
+});
 // Register form
 
 function validateEmail(email) {
@@ -1276,7 +1450,10 @@ function checkInputFromSignup(event) {
     errorElement.innerHTML = "Mật khẩu phải có ít nhất 6 kí tự.";
   else if (event.target.id === "email" && !validateEmail(inputElement))
     errorElement.innerHTML = "Địa chỉ email không hợp lệ.";
-  else if (event.target.id === "fillpassword" &&inputElement != inputPasswordSignup.value)
+  else if (
+    event.target.id === "fillpassword" &&
+    inputElement != inputPasswordSignup.value
+  )
     errorElement.innerHTML = "Mật khẩu nhập lại không giống nhau";
   else errorElement.innerHTML = "";
 }
@@ -1295,13 +1472,12 @@ function createUser(event) {
   let username = inputUsernameSignUp.value.trim();
   let email = inputEmailSignUp.value.trim();
   let password = inputPasswordSignup.value.trim();
-  let passwordAgain=fillPassSignup.value.trim();
+  let passwordAgain = fillPassSignup.value.trim();
   if (!username || !email || !password || !passwordAgain) {
     alert("Vui lòng nhập đủ thông tin đăng ký!");
     return false;
   }
-  if ( password != passwordAgain)
-  {
+  if (password != passwordAgain) {
     return false;
   }
   let newUser = {
@@ -1656,15 +1832,14 @@ function cartLayout() {
   let customerPayMethod = document.querySelector(".payment_menthod");
   let payMethod;
 
-  function checkOrder(event)
-  {
+  function checkOrder(event) {
     let inputCustomer = event.value.trim();
     if (event.id === "customerName" && !validateName(inputCustomer))
-        return false;
-    else if ( event.id === "customerPhone" &&!validatePhone(inputCustomer))
-        return false;
-    else if (event.id === "customerEmail" &&!validateEmail(inputCustomer))
-        return false;
+      return false;
+    else if (event.id === "customerPhone" && !validatePhone(inputCustomer))
+      return false;
+    else if (event.id === "customerEmail" && !validateEmail(inputCustomer))
+      return false;
     return true;
   }
 
@@ -1678,9 +1853,15 @@ function cartLayout() {
     else if (event.target.id === "customerName" && !validateName(inputCustomer))
       errorMessage.innerHTML =
         "Họ và tên nhập vào không hợp lệ, chỉ nhận kí tự";
-    else if ( event.target.id === "customerPhone" &&!validatePhone(inputCustomer))
+    else if (
+      event.target.id === "customerPhone" &&
+      !validatePhone(inputCustomer)
+    )
       errorMessage.innerHTML = "Số điện thoại nhập không hợp lệ";
-    else if (event.target.id === "customerEmail" &&!validateEmail(inputCustomer))
+    else if (
+      event.target.id === "customerEmail" &&
+      !validateEmail(inputCustomer)
+    )
       errorMessage.innerHTML = "Email không đúng định dạng";
     else errorMessage.innerHTML = "";
   }
@@ -1707,7 +1888,12 @@ function cartLayout() {
       alert("Giỏ hàng trống không có gì để đặt cả :< ");
       return false;
     }
-    if (!checkOrder(customerName) || !checkOrder(customerPhone) || !checkOrder(customerEmail) || !checkOrder(customerLocation)) {
+    if (
+      !checkOrder(customerName) ||
+      !checkOrder(customerPhone) ||
+      !checkOrder(customerEmail) ||
+      !checkOrder(customerLocation)
+    ) {
       alert("Vui lòng nhập đúng thông tin để đặt hàng !");
       return false;
     }
@@ -1951,7 +2137,6 @@ const insertBookSection = (parent) => {
     addManipulateEvent();
     manipulateAddBook();
     addBlurEvent();
-
   }
   headerAdmin();
 };
@@ -2077,8 +2262,7 @@ const addDeleteProductEvent = () => {
   });
 };
 
-const manipulateBookInfo = (book) => {  
-
+const manipulateBookInfo = (book) => {
   const handleEnterKey = (e) => {
     if (e.key == "Enter") {
       confirmManipulate.click();
@@ -2130,7 +2314,7 @@ const manipulateBookInfo = (book) => {
   });
 
   confirmManipulate.addEventListener("click", () => {
-    const bookImg = inputFile || book.url;  
+    const bookImg = inputFile || book.url;
     const bookName = manipulateNameInput.value || book.name;
     const bookAuthor = manipulateAuthorInput.value || book.author;
     const bookType = selectType || book.type;
@@ -2323,7 +2507,6 @@ const closeManipulateAdd = () => {
 
 const addBookToListEvent = () => {
   const handleEnterKey = (e) => {
-
     if (e.key == "Enter") {
       btnAddBookConfirm.click();
     }
@@ -2441,7 +2624,7 @@ const toggleSortStatus = (element) => {
 const insertOrderSection = () => {
   adminMode = 2;
   const orderSectionHtml = ` <section class="admin-order_container">
-  <section class="order-date_container"><label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-sort_date"></section>
+  <section class="order-date_container"><label style="display:inline-block;"> Lọc đơn theo ngày: &nbsp; &nbsp;</label><input type="date" class="input-date_start"> <input type="date" class="input-date_end"> <button class="btn-date_search"><i class="fa-solid fa-magnifying-glass"></i></button></section>
   <table class="manage-order_table">
     <thead>
       <tr>
@@ -2474,7 +2657,9 @@ const insertOrderSection = () => {
   btnSortConfirm = document.querySelector(".btn-sort_confirm");
   btnSortDecline = document.querySelector(".btn-sort_decline");
   btnSortPending = document.querySelector(".btn-sort_pending");
-  inputSortDate = document.querySelector(".input-sort_date");
+  btnDateSearch = document.querySelector(".btn-date_search");
+  inputDateStart = document.querySelector(".input-date_start");
+  inputDateEnd = document.querySelector(".input-date_end");
   addBlurEvent();
 
   insertOrderData();
@@ -2623,14 +2808,58 @@ const orderSortEvent = () => {
     localStorage.setItem("orderCustomer", JSON.stringify(orderListSort));
     insertOrderData(orderListSort);
   });
-  inputSortDate.addEventListener("change", () => {
-    const date = inputSortDate.value;
-    const orderListSort = orderListArray.slice().filter((ord) => {
-      const [day, month, year] = ord.dateOrder.split("/");
-      return new Date(year, month - 1, day) - new Date(date) > 0;
-    });
+  // inputDateStart.addEventListener("change", () => {
+  //   const date = inputDateStart.value;
+  //   const orderListSort = orderListArray.slice().filter((ord) => {
+  //     const [day, month, year] = ord.dateOrder.split("/");
+  //     return new Date(year, month - 1, day) - new Date(date) > 0;
+  //   });
 
-    insertOrderData(orderListSort);
+  //   insertOrderData(orderListSort);
+  // });
+  btnDateSearch.addEventListener("click", () => {
+    const startDate = inputDateStart.value;
+    const endDate = inputDateEnd.value;
+    new Intl.DateTimeFormat("vi-VN", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(new Date());
+
+    if (startDate == "" && endDate != "") {
+      orderListSort = orderListArray.slice().filter((ord) => {
+        const endValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(endDate)).split("/");
+        const [inputDay,inputMonth,inputYear]=endValue;
+        const [day, month, year] = ord.dateOrder.split("/");
+        console.log(day,month,year)
+        return new Date(year,month-1,day) - new Date(inputYear,inputMonth-1,inputDay) <= 0;
+      });
+      insertOrderData(orderListSort);
+    } else if (startDate != "" && endDate == "") {
+      orderListSort = orderListArray.slice().filter((ord) => {
+        const startValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(startDate)).split("/");
+        const [inputDay,inputMonth,inputYear]=startValue;
+        const [day, month, year] = ord.dateOrder.split("/");
+        // console.log(new Date(day,month-1,year) -new Date(startDate) );
+        console.log(new Date(year,month-1,day) -  new Date(inputYear,inputMonth-1,inputDay));
+        // console.log( new Date(year, month - 1, day) - new Date(startDate) ,ord.id);
+        return new Date(year,month-1,day)- new Date(inputYear,inputMonth-1,inputDay) >= 0;
+      });
+      insertOrderData(orderListSort);
+    } else if (startDate != "" && endDate != "") {
+      orderListSort = orderListArray.slice().filter((ord) => {
+        const [day, month, year] = ord.dateOrder.split("/");
+        const startValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(startDate)).split("/");
+        const [inputDayStart,inputMonthStart,inputYearStart]=startValue;
+        const endValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(endDate)).split("/");
+        const [inputDayEnd,inputMonthEnd,inputYearEnd]=endValue;
+        return (
+          new Date(year,month-1,day)- new Date(inputYearEnd,inputMonthEnd-1,inputDayEnd) <= 0 &&
+          new Date(year,month-1,day) - new Date(inputYearStart,inputMonthStart-1,inputDayStart) >= 0
+        );
+      });
+      insertOrderData(orderListSort);
+    }
   });
   btnSortOrder.addEventListener("click", () => {
     const orderListSort = orderListArray.slice();
@@ -2795,52 +3024,53 @@ const insertStatisticSection = () => {
 };
 
 const insertStatisticData = () => {
-    let orderListArray = JSON.parse(localStorage.getItem("orderCustomer"));
-    const bookCountMap = new Map();
-    totalRevenue = 0;
-    totalSold = 0;
-    orderListArray.forEach((order) => {
-      if ( order.status==1)
-      {
-        order.bookArr.forEach((book) => {
-          const { id, quantity, name, type, price } = book;
+  let orderListArray = JSON.parse(localStorage.getItem("orderCustomer"));
+  const bookCountMap = new Map();
+  totalRevenue = 0;
+  totalSold = 0;
+  orderListArray.forEach((order) => {
+    if (order.status == 1) {
+      order.bookArr.forEach((book) => {
+        const { id, quantity, name, type, price } = book;
 
-          if (bookCountMap.has(id)) {
-            bookCountMap.set(id, {
-              count:parseInt(bookCountMap.get(id).count)+parseInt(quantity),name,type,price
-            });
-            console.log(bookCountMap.get(id));
-          } 
-          else {
-            bookCountMap.set(id, { count: quantity, name, type, price });
-          }
-        });
-      }
-      //chuyen doi thanh map de de su dung
-    });
+        if (bookCountMap.has(id)) {
+          bookCountMap.set(id, {
+            count: parseInt(bookCountMap.get(id).count) + parseInt(quantity),
+            name,
+            type,
+            price,
+          });
+          console.log(bookCountMap.get(id));
+        } else {
+          bookCountMap.set(id, { count: quantity, name, type, price });
+        }
+      });
+    }
+    //chuyen doi thanh map de de su dung
+  });
 
-    bookCountArray = [...bookCountMap].map(([id, details]) => ({
-      id,
-      count: details.count,
-      name: details.name,
-      type: details.type,
-      price: details.price,
-    }));
-    let bookTdHtml = "";
-    const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
-    bookTempArr.forEach((book) => {
-      bookTdHtml += ` <tr class="statistic-data">
+  bookCountArray = [...bookCountMap].map(([id, details]) => ({
+    id,
+    count: details.count,
+    name: details.name,
+    type: details.type,
+    price: details.price,
+  }));
+  let bookTdHtml = "";
+  const bookTempArr = [...bookCountArray].sort((a, b) => b.count - a.count);
+  bookTempArr.forEach((book) => {
+    bookTdHtml += ` <tr class="statistic-data">
   <td class="statistic-data_id">${book.id}</td>
   <td class="statistic-data_name">${book.name}</td>
   <td class="statistic-data_type">${book.type}</td>
   <td class="statistic-data_count">${book.count}</td>
   </tr>`;
-      totalSold += parseInt(book.count);
-      totalRevenue+= parseInt(book.count)*parseInt(book.price);
-    });
-    statisticSoldLabel.textContent = totalSold;
-    statisticRevenueLabel.textContent = formatTotal(totalRevenue);
-    containerStatisticSection.innerHTML = bookTdHtml;
+    totalSold += parseInt(book.count);
+    totalRevenue += parseInt(book.count) * parseInt(book.price);
+  });
+  statisticSoldLabel.textContent = totalSold;
+  statisticRevenueLabel.textContent = formatTotal(totalRevenue);
+  containerStatisticSection.innerHTML = bookTdHtml;
 };
 
 const loadChartJsAndRender = () => {
@@ -2947,14 +3177,14 @@ const createChart = () => {
   });
 };
 
-const addBlurEvent=()=>{
-  let btnList=document.querySelectorAll('button');
-  btnList.forEach((btn)=>{
-    btn.addEventListener("click",()=>{
+const addBlurEvent = () => {
+  let btnList = document.querySelectorAll("button");
+  btnList.forEach((btn) => {
+    btn.addEventListener("click", () => {
       btn.blur();
-    })
-  })
-}
+    });
+  });
+};
 const addBtnStatisticEvent = () => {
   btnStatistic.addEventListener("click", () => {
     if (btnStatistic.classList.contains("btn-statistic_chart")) {
@@ -2966,7 +3196,7 @@ const addBtnStatisticEvent = () => {
 };
 
 const addNavigationAdminEvent = () => {
-  addBlurEvent()
+  addBlurEvent();
   btnNavigationStatistic.addEventListener("click", insertStatisticSection);
   btnNavigationOrder.addEventListener("click", insertOrderSection);
   btnNavigationProduct.addEventListener("click", () => {

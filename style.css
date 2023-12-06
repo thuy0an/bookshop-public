@@ -1545,7 +1545,30 @@ td {
   background-color: #fff;
   border-radius: 16px;
 }
+.btn-date_search{
+  cursor: pointer;
+  width:30px;
+  height:25px;
+  color:white;
+  background-color: #00d664;
+  border-radius: 5px;
 
+}
+button{
+  cursor: pointer;
+}
+input{
+  cursor: pointer;
+}
+.btn-date_search:hover{
+  cursor: pointer;
+  width:30px;
+  height:25px;
+  color:#00d664 ;
+  background-color:  white;
+  border:1px solid #00d664;
+
+}
 .btn-order_container {
   padding-top: 3rem;
   transform: translate();
