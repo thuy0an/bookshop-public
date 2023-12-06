@@ -2110,14 +2110,3 @@ input{
     height: 40vh;
   }
 }
-
-.btn-image_delete{
-  position:relative;
-
-  color:#00d664;
-}
-.btn-image_delete:hover{
-  position:relative;
-
-  color:#f53b57;
-}
