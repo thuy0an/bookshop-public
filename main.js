@@ -42,6 +42,8 @@ let addBookPriceInput; //=document.querySelector(".add-price_input");
 let addBookRatingSelect; //=document.querySelector(".add-rating_select");
 let addBookTypeSelect; // = document.querySelector(".add-type_select");
 let adminMode = 0;
+let btnManipulateImageDeleteOld//=document.querySelector(".btn-image_old");
+let btnManipulateImageDeleteNew//=document.querySelector(".btn-image_new");
 let btnAddBookConfirm; //= document.querySelector(".btn-add_confirm");
 let btnAddClose; //=document.querySelector(".btn-add_close")
 let btnAddProduct; //=document.querySelector("btn-manipulate_add")
@@ -2442,6 +2444,11 @@ const manipulateBookInfo = (book) => {
   let selectRating = null;
   let inputFile = null;
   manipulateImageInput.addEventListener("change", (event) => {
+    
+    btnManipulateImageDeleteOld.style.opacity="0.2";
+    btnManipulateImageDeleteOld.disabled=true;
+    btnManipulateImageDeleteNew.style.opacity="1";
+    btnManipulateImageDeleteNew.disabled=false;
     const selectedFile = event.target.files[0];
     if (selectedFile) {
       const reader = new FileReader();
@@ -2463,7 +2470,14 @@ const manipulateBookInfo = (book) => {
   manipulateTypeSelect.addEventListener("change", () => {
     selectType = manipulateTypeSelect.value;
   });
-
+  btnManipulateImageDeleteOld.addEventListener("click",()=>{
+      inputFile="Img/blank_img.png";
+      document.querySelector(".manipulate-image_old").src = "Img/blank_img.png";
+    })
+  btnManipulateImageDeleteNew.addEventListener("click",()=>{
+    inputFile= "Img/blank_img.png"
+    document.querySelector(".manipulate-image_new").src = "Img/blank_img.png";
+  })
   confirmManipulate.addEventListener("click", () => {
     const bookImg = inputFile || book.url;
     const bookName = manipulateNameInput.value || book.name;
@@ -2522,11 +2536,18 @@ const openProductManipulateDetail = (btn) => {
         <i class="fa-solid fa-x"></i>
       </button>
       <section class="manipulate-image_container">
+      <button class="btn-image_old btn-image_delete" >
+      <i class="fa-solid fa-trash"></i>
+    </button>
         <img src="${
           book.url
         }" alt="" width="180px" height="300px" class="manipulate-image_old"/>
+      
         <img src="Img/blank_img.png" alt="" width="180px" height="300px" class="manipulate-image_new" />
-      </section>
+        <button class="btn-image_new btn-image_delete" >
+        <i class="fa-solid fa-trash"></i>
+      </button>
+          </section>
       <section class="manipulate-input_container">
         <label>Image:</label>
         <input type="file" name="" class="manipulate-image_input" />
@@ -2568,6 +2589,10 @@ const openProductManipulateDetail = (btn) => {
   `;
 
   main.insertAdjacentHTML("afterbegin", html);
+  btnManipulateImageDeleteOld=document.querySelector(".btn-image_old ");
+  btnManipulateImageDeleteNew=document.querySelector(".btn-image_new");
+  btnManipulateImageDeleteNew.style.opacity="0.2";
+  btnManipulateImageDeleteNew.disabled=true;
   containerManipulateDetail = document.querySelector(".manipulate-detail");
   toggleHidden(layout);
   return book; //Khi bat div chinh sua sach len thi return ve cuon sach de cho viec thay doi thong tin sach trong bookFile
@@ -3085,7 +3110,7 @@ const insertUserSection = () => {
         <th class="user-section_heading">Username</th>
         <th class="user-section_heading">Total Spent</th>
         <th class="user-section_heading">Join Date</th>
-        <th class="user-section_heading">Delete User</th>
+       
       </tr>
     </thead>
     <tbody class="user-section">
@@ -3095,7 +3120,7 @@ const insertUserSection = () => {
   main.innerHTML = userSectionHtml;
   containerUserSection = document.querySelector(".user-section");
   insertUserData();
-  deleteUserEvent();
+  // deleteUserEvent();
   headerAdmin();
 };
 
@@ -3111,38 +3136,13 @@ const insertUserData = () => {
             calcTotalSpent(user.id)
           )}</td>
           <td class="user-data_date">${user.dateSignUp}</td>
-          <td class="user-data_button" id="user-${user.id}">
-            <button class="user-data_delete" ><i class="fa-solid fa-user-slash"></i></button>
-          </td>
+      
     </tr>
     `;
     containerUserSection.insertAdjacentHTML("beforeend", userDataHtml);
   });
   btnDeleteUserList = document.querySelectorAll(".user-data_button");
 };
-
-const deleteUserEvent = () => {
-  let userListArray = JSON.parse(localStorage.getItem("user"));
-  btnDeleteUserList.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      let result = window.confirm("Confirm delete user?");
-      if (!result) return;
-      const userId = parseInt(btn.getAttribute("id").split("-")[1]);
-      console.log(userId);
-      if (userId != 1) {
-        const userDelete = userListArray.find((user) => user.id == userId);
-        if (userDelete) {
-          userDelete.isDeleted = true;
-          localStorage.setItem("user", JSON.stringify(userListArray));
-          insertUserSection();
-        }
-      } else {
-        alert("Admin không thể tự xóa chính mình !!!!");
-      }
-    });
-  });
-};
-
 const insertStatisticSection = () => {
   const statisticSectionHtml = `
   <section class="admin-statistic_container">
