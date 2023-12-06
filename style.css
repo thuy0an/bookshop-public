@@ -331,6 +331,9 @@ header {
   display: flex;
   justify-content: space-evenly;
 }
+.cart-quantity{
+  z-index:1;
+}
 .cart-quantity-des,.cart-quantity-ins{
   font-size: larger;
 }
