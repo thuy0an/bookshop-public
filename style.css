@@ -359,6 +359,15 @@ header {
   opacity: 0.9;
 }
 
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
 .header-cart-container {
   position: absolute;
   width: 400px;
