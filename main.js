@@ -56,9 +56,7 @@ let containerStatisticSection; //= document.querySelector(".statistic-section");
 let btnNavigationOrder = document.querySelector(".btn-navigation_order");
 let btnNavigationProduct = document.querySelector(".btn-navigation_product");
 let btnStatistic; //=document.querySelector("btn-statistic");
-let btnNavigationStatistic = document.querySelector(
-  ".btn-navigation_statistic"
-);
+let btnNavigationStatistic = document.querySelector(".btn-navigation_statistic");
 let btnDateSearch; //=document.querySelector("btn-date_search");
 let btnNavigationUser = document.querySelector(".btn-navigation_user");
 let btnOrderClose; //=document.querySelector(".btn-order_close");
@@ -110,6 +108,7 @@ function createAdmin() {
       email: "admin@gmail.com",
       password: "admin",
       id: 1,
+      cart:[],
       dateSignUp: "11/11/2023",
     };
     userList.push(user);
@@ -147,7 +146,7 @@ function createProduct() {
     var productArray = [
       {
         name: "Giải thích ngữ pháp tiếng Anh",
-        author: "M.L Hương; Abc; Xyz; Gef; Pali; ",
+        author: "M.L Hương",
         price: 130000,
         url: "Img/English/img0.jpg",
         rating: 5,
@@ -890,16 +889,16 @@ function createOrderTemp() {
  );
 // Reset Page
  document.addEventListener("click", () => {
-   let logoBtn = document.querySelector(".header-utility_logo");
-   logoBtn.addEventListener("click", () => {
-     window.location.reload();
-   });
+  let logoBtn = document.querySelector(".header-utility_logo");
+  logoBtn.addEventListener("click", () => {
+    window.location.reload();
+  });
 
-   let mainPage = document.querySelector(".main-page");
-   mainPage.addEventListener("click", () => {
-     window.location.reload();
-   });
- });
+  let mainPage = document.querySelector(".main-page");
+  mainPage.addEventListener("click", () => {
+    window.location.reload();
+  });
+});
 
 // Menu Header responsive
 
@@ -1024,7 +1023,7 @@ let intervalId = setInterval(moveRight, 2500);
 
 // JS for searchbar
 // Populate the list with products
-
+var filterProducts = JSON.parse(localStorage.getItem("product"));
 document.querySelector(".header-search_input").addEventListener("keyup", () => {
   let input = document.querySelector(".header-search_input");
   let filter = input.value.toUpperCase();
@@ -1085,9 +1084,7 @@ function showProducts(type) {
   let container = document.querySelector(".book-section_container");
   container.innerHTML = ""; // Clear the container
   let bookListArray = JSON.parse(localStorage.getItem("product"));
-  bookListArray
-    .filter((book) => book.type === type)
-    .forEach((book) => {
+  bookListArray.filter((book) => book.type === type).forEach((book) => {
       var html = `
         <div class="book-outer_container">
           <div class="book-inner_container">
@@ -1112,6 +1109,8 @@ function showProducts(type) {
   bookBtn.forEach((item) => {
     item.addEventListener("click", () => displayBookLayout(item.id));
   });
+  filterProducts=bookListArray.filter((book) => book.type === type);
+  displayPageBook();
 }
 
 function showProductsByName(name) {
@@ -1145,12 +1144,14 @@ function showProductsByName(name) {
   bookBtn.forEach((item) => {
     item.addEventListener("click", () => displayBookLayout(item.id));
   });
+  filterProducts=0;
+  displayPageBook();
 }
 
 // Filter in dropdown
 
 var flag = 0; // cờ kiểm tra nếu là lọc theo loại
-var filterProducts = JSON.parse(localStorage.getItem("product"));
+
 
 function filter(typeBook, typeSort) {
   let bookListArray = JSON.parse(localStorage.getItem("product"));
@@ -1293,46 +1294,49 @@ function displayPageBook() {
   const productContainer = document.querySelector(".product-btn_container");
   productContainer.innerHTML = "";
   totalPages = Math.ceil(filterProducts.length / bookPerPages);
-  productContainer.innerHTML += `<button class="product-btn product-btn_prev">&lt;</button>`;
+  
+  if ( totalPages > 1 )
+  {
+    productContainer.innerHTML += `<button class="product-btn product-btn_prev">&lt;</button>`;
+    for (let i = 0; i < totalPages; i++) {
+      let html = `
+          <button class="product-btn product-btn_page" id="page-${i + 1}">${
+        i + 1
+      }</button>
+        `;
+      productContainer.innerHTML += html;
 
-  for (let i = 0; i < totalPages; i++) {
-    let html = `
-        <button class="product-btn product-btn_page" id="page-${i + 1}">${
-      i + 1
-    }</button>
-      `;
-    productContainer.innerHTML += html;
-  }
+    
+    }
+    productContainer.innerHTML += `<button class="product-btn product-btn_next">&gt;</button>`;
+      // xử lý ấn chuyển trang
+    let pageBtn = document.querySelectorAll(".product-btn_page");
+    let prevBtn = document.querySelector(".product-btn_prev");
+    let nextBtn = document.querySelector(".product-btn_next");
 
-  productContainer.innerHTML += `<button class="product-btn product-btn_next">&gt;</button>`;
+    pageBtn.forEach((button) => {
+      button.addEventListener("click", () => {
+        currentPages = button.textContent;
+        if (button.textContent == currentPages) {
+          button.style.color = "#fff";
+          button.style.backgroundColor = "#00d664";
+        } else {
+          button.classList.toggle("hidden");
+        }
+        displayContentBook();
+      });
+    });
 
-  // xử lý ấn chuyển trang
-  let pageBtn = document.querySelectorAll(".product-btn_page");
-  let prevBtn = document.querySelector(".product-btn_prev");
-  let nextBtn = document.querySelector(".product-btn_next");
-
-  pageBtn.forEach((button) => {
-    button.addEventListener("click", () => {
-      currentPages = button.textContent;
-      if (button.textContent == currentPages) {
-        button.style.color = "#fff";
-        button.style.backgroundColor = "#00d664";
-      } else {
-        button.classList.toggle("hidden");
-      }
+    prevBtn.addEventListener("click", () => {
+      if (currentPages > 1) currentPages--;
       displayContentBook();
     });
-  });
 
-  prevBtn.addEventListener("click", () => {
-    if (currentPages > 1) currentPages--;
-    displayContentBook();
-  });
-
-  nextBtn.addEventListener("click", () => {
-    if (currentPages < totalPages) currentPages++;
-    displayContentBook();
-  });
+    nextBtn.addEventListener("click", () => {
+      if (currentPages < totalPages) currentPages++;
+      displayContentBook();
+    });
+  }
 }
 
 // book layout to cart
@@ -1375,7 +1379,7 @@ function displayBookLayout(id) {
       <div class="product-description"><p>${description}</p></div>
       <div class="product-control-quantity">
           <button class="btn-des">-</button>
-          <input type="text" value="1" id="product-quantity">
+          <input type="number" value="1" id="product-quantity">
           <button class="btn-ins">+</button>
       </div> 
       <div><button class="add-to-cart">Thêm Vào Giỏ</button></div>
@@ -1399,7 +1403,7 @@ function displayBookLayout(id) {
   document.querySelector(".add-to-cart").addEventListener("click", () =>
       addToCart(bookInfo[0], valueQuantity.value)
     );
-      valueQuantity.addEventListener("blur",()=>{
+    valueQuantity.addEventListener("blur",()=>{
       let addToCart=document.querySelector(".add-to-cart");
       if ( valueQuantity.value < 0)
       {
@@ -1412,6 +1416,13 @@ function displayBookLayout(id) {
         addToCart.disabled=false;
       }
     });
+
+  // tắt bằng modal
+  document.querySelectorAll(".modal__overlay").forEach((item)=>{
+    item.addEventListener("click",()=>{
+        bookLayout.style.display = "none";
+    });
+  });
 }
 
 // LOGIN, REGISTER
@@ -1458,7 +1469,7 @@ document.addEventListener("keydown", (event) => {
 // Register form
 
 function validateEmail(email) {
-  let regex = /^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/;
+  let regex = /^\w+@[a-zA-Z_]+?(\.[a-zA-Z]{2,3}){1,3}$/;
   return regex.test(email);
 }
 function validateUser(user) {
@@ -1487,6 +1498,17 @@ function checkInputFromSignup(event) {
   else errorElement.innerHTML = "";
 }
 
+function checkSignup(event) {
+  let inputElement = event.value;
+  if (event.id === "username" && !validateUser(inputElement))
+    return false;
+  else if (event.id === "password" && inputElement.length <6)
+    return false;
+  else if (event.id === "email" && !validateEmail(inputElement))
+    return false;
+  return true;
+}
+
 inputUsernameSignUp.addEventListener("blur", checkInputFromSignup);
 inputEmailSignUp.addEventListener("blur", checkInputFromSignup);
 inputPasswordSignup.addEventListener("blur", checkInputFromSignup);
@@ -1506,13 +1528,21 @@ function createUser(event) {
     alert("Vui lòng nhập đủ thông tin đăng ký!");
     return false;
   }
+  if (!checkSignup(inputUsernameSignUp) || !checkSignup(inputPasswordSignup) || !checkSignup(inputEmailSignUp))
+  {
+    alert("Vui lòng nhập đúng thông tin!!!");
+    return false;
+  }
+
   if (password != passwordAgain) {
+    alert("Vui lòng nhập lại đúng mật khẩu")
     return false;
   }
   let newUser = {
     username: username,
     password: password,
     email: email,
+    cart: [],
     id: userList.length + 1,
     dateSignUp: "",
   };
@@ -1549,12 +1579,11 @@ function login(event) {
   }
 
   for (let i = 0; i < userList.length; i++) {
-    if (
-      userLogin.value == userList[i].username &&
-      passLogin.value == userList[i].password
-    ) {
+    if (userLogin.value == userList[i].username &&passLogin.value == userList[i].password) 
+    {
       localStorage.setItem("userLogin", JSON.stringify(userList[i]));
       currentCustomer = userList[i];
+      localStorage.setItem("cartCustomer",JSON.stringify(userList[i].cart));
       window.location.reload();
       return true;
     }
@@ -1565,7 +1594,20 @@ function login(event) {
 
 userLogout.forEach((item) => {
   item.addEventListener("click", () => {
+    let userLogin=JSON.parse(localStorage.getItem("userLogin"));
+    let cartCurrent=JSON.parse(localStorage.getItem("cartCustomer"));
+    let userCurrent=JSON.parse(localStorage.getItem("user"));
+    console.log(cartCurrent);
+    for( let i=0; i < userCurrent.length;i++)
+    {
+      if ( userCurrent[i].username== userLogin.username && userCurrent[i].password == userLogin.password)
+      {
+        userCurrent[i].cart=cartCurrent;
+      }
+    }
+    localStorage.setItem("user", JSON.stringify(userCurrent));
     localStorage.removeItem("userLogin");
+    localStorage.removeItem("cartCustomer");
     location.href = "index.html";
   });
 });
@@ -1734,6 +1776,13 @@ window.onscroll = function()
 // add to cart and show
 
 function addToCart(book, quantityBook) {
+  if ( !localStorage.getItem("userLogin"))
+  {
+    alert("Vui lòng đăng nhập để thêm sản phẩm !!!!");
+    let bookLayout = document.querySelector("#bookLayout");
+    bookLayout.style.display="none";
+    return ;
+  }
   let productArray = JSON.parse(localStorage.getItem("product"));
   let productArrayLength = productArray.length;
 
