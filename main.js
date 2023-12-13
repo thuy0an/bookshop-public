@@ -2563,13 +2563,13 @@ const manipulateBookInfo = (book) => {
     changeBookInfo.type = bookType;
     changeBookInfo.price = bookPrice;
     changeBookInfo.rating = bookRating;
-    if (/^\d*$/.test(manipulatePriceInput)) {
-      window.alert("Price only contain number");
+    if (!/^\d*$/.test(manipulatePriceInput)) {
+      window.alert("Giá chỉ được phép là số");
       manipulatePriceInput.value = "";
     } else {
       document.removeEventListener("keydown", handleEnterKey);
       localStorage.setItem("product", JSON.stringify(bookListArray));
-      window.alert("Book info has been changed!");
+      window.alert("Thông tin sách đã được thay đổi!");
       toggleHidden(layout);
       toggleHidden(containerManipulateDetail);
       containerManipulateDetail.remove();
@@ -2820,9 +2820,9 @@ const addBookToListEvent = () => {
       localStorage.setItem("product", JSON.stringify(bookListArray));
       containerManipulateAdd.remove();
       insertBookSection(main);
-      message = "Added new book to File~";
+      message = "Đã thêm sách mới thành công";
     } else if (!containLetter) {
-      message = "Price only contain number";
+      message = "Giá chỉ được phép là số";
     } else if (
       !bookName ||
       !bookAuthor ||
