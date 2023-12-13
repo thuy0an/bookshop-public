@@ -32,8 +32,8 @@ const navContainerHeight = navContainer.clientHeight;
 
 let totalRevenue = 0;
 let totalSold = 0;
-let btnManipulateImageDeleteOld//=document.querySelector(".btn-image_old");
-let btnManipulateImageDeleteNew//=document.querySelector(".btn-image_new");
+let btnManipulateImageDeleteOld; //=document.querySelector(".btn-image_old");
+let btnManipulateImageDeleteNew; //=document.querySelector(".btn-image_new");
 let statisticRevenueLabel; //=document.querySelector(".statistic-revenue");
 let statisticSoldLabel; //=document.querySelector(".statistic-sold");
 let btnDeleteUserList; //=document.querySelectorAll(".user-data_button");
@@ -56,7 +56,9 @@ let containerStatisticSection; //= document.querySelector(".statistic-section");
 let btnNavigationOrder = document.querySelector(".btn-navigation_order");
 let btnNavigationProduct = document.querySelector(".btn-navigation_product");
 let btnStatistic; //=document.querySelector("btn-statistic");
-let btnNavigationStatistic = document.querySelector(".btn-navigation_statistic");
+let btnNavigationStatistic = document.querySelector(
+  ".btn-navigation_statistic"
+);
 let btnDateSearch; //=document.querySelector("btn-date_search");
 let btnNavigationUser = document.querySelector(".btn-navigation_user");
 let btnOrderClose; //=document.querySelector(".btn-order_close");
@@ -83,6 +85,17 @@ let inputDateStart; //=document.querySelector("input-date_start");
 let inputDateEnd; //=document.querySelector("input-date_end");
 // Ultility
 
+let advanceMinValue = null;
+let advanceMaxValue = null;
+let btnSearch = document.querySelector(".header-search_search");
+let previousInputSearch = null;
+let inputSearch = document.querySelector(".header-search_input");
+
+let selectAdvanceType; //=document.querySelector(".search-type_select");
+let selectAdvanceRating; //=document.querySelector(".search-rating_select");
+let inputAdvanceValueMax; //=document.querySelector(".max-value_input");
+let inputAdvanceValueMin; //=document.querySelector(".min-value_input");
+
 const layout = document.querySelector(".layout");
 const bookPerPage = 15;
 let bookSecionInnerContainer;
@@ -108,7 +121,7 @@ function createAdmin() {
       email: "admin@gmail.com",
       password: "admin",
       id: 1,
-      cart:[],
+      cart: [],
       dateSignUp: "11/11/2023",
     };
     userList.push(user);
@@ -608,7 +621,6 @@ function createProduct() {
   }
 }
 
-
 createOrderTemp();
 function createOrderTemp() {
   if (localStorage.getItem("orderCustomer") == null) {
@@ -880,15 +892,14 @@ function createOrderTemp() {
 }
 
 // Reset Page
- document.addEventListener("click", () => {
-   let logoBtn = document.querySelector(".header-utility_logo");
-   logoBtn.addEventListener("click", () => {
-     window.location.reload();
-   });
-  }
- );
+document.addEventListener("click", () => {
+  let logoBtn = document.querySelector(".header-utility_logo");
+  logoBtn.addEventListener("click", () => {
+    window.location.reload();
+  });
+});
 // Reset Page
- document.addEventListener("click", () => {
+document.addEventListener("click", () => {
   let logoBtn = document.querySelector(".header-utility_logo");
   logoBtn.addEventListener("click", () => {
     window.location.reload();
@@ -1037,7 +1048,15 @@ document.querySelector(".header-search_input").addEventListener("keyup", () => {
     else li[i].style.display = "none";
   }
 });
-
+btnSearch.addEventListener("click", () => {
+  const input = inputSearch.value;
+  if (input == "") return;
+  else {
+    filterProducts = bookListArray.filter((book) => book.name.includes(input));
+    displayPageBook();
+    displayContentBook();
+  }
+});
 document.querySelector(".header-search_input").addEventListener("blur", () => {
   setTimeout(function () {
     document.querySelector(".myUL").style.display = "none";
@@ -1084,7 +1103,9 @@ function showProducts(type) {
   let container = document.querySelector(".book-section_container");
   container.innerHTML = ""; // Clear the container
   let bookListArray = JSON.parse(localStorage.getItem("product"));
-  bookListArray.filter((book) => book.type === type).forEach((book) => {
+  bookListArray
+    .filter((book) => book.type === type)
+    .forEach((book) => {
       var html = `
         <div class="book-outer_container">
           <div class="book-inner_container">
@@ -1109,7 +1130,7 @@ function showProducts(type) {
   bookBtn.forEach((item) => {
     item.addEventListener("click", () => displayBookLayout(item.id));
   });
-  filterProducts=bookListArray.filter((book) => book.type === type);
+  filterProducts = bookListArray.filter((book) => book.type === type);
   displayPageBook();
 }
 
@@ -1144,14 +1165,13 @@ function showProductsByName(name) {
   bookBtn.forEach((item) => {
     item.addEventListener("click", () => displayBookLayout(item.id));
   });
-  filterProducts=0;
+  filterProducts = 0;
   displayPageBook();
 }
 
 // Filter in dropdown
 
 var flag = 0; // cờ kiểm tra nếu là lọc theo loại
-
 
 function filter(typeBook, typeSort) {
   let bookListArray = JSON.parse(localStorage.getItem("product"));
@@ -1294,9 +1314,8 @@ function displayPageBook() {
   const productContainer = document.querySelector(".product-btn_container");
   productContainer.innerHTML = "";
   totalPages = Math.ceil(filterProducts.length / bookPerPages);
-  
-  if ( totalPages > 1 )
-  {
+
+  if (totalPages > 1) {
     productContainer.innerHTML += `<button class="product-btn product-btn_prev">&lt;</button>`;
     for (let i = 0; i < totalPages; i++) {
       let html = `
@@ -1305,11 +1324,9 @@ function displayPageBook() {
       }</button>
         `;
       productContainer.innerHTML += html;
-
-    
     }
     productContainer.innerHTML += `<button class="product-btn product-btn_next">&gt;</button>`;
-      // xử lý ấn chuyển trang
+    // xử lý ấn chuyển trang
     let pageBtn = document.querySelectorAll(".product-btn_page");
     let prevBtn = document.querySelector(".product-btn_prev");
     let nextBtn = document.querySelector(".product-btn_next");
@@ -1400,39 +1417,37 @@ function displayBookLayout(id) {
   document.querySelector(".btn-ins").addEventListener("click", () => {
     valueQuantity.value++;
   });
-  document.querySelector(".add-to-cart").addEventListener("click", () =>
+  document
+    .querySelector(".add-to-cart")
+    .addEventListener("click", () =>
       addToCart(bookInfo[0], valueQuantity.value)
     );
-    valueQuantity.addEventListener("blur",()=>{
-      let addToCart=document.querySelector(".add-to-cart");
-      if ( valueQuantity.value < 0)
-      {
-        addToCart.style.opacity="0.4";
-        addToCart.disabled=true;
-      }
-      else 
-      {
-        addToCart.style.opacity="1";
-        addToCart.disabled=false;
-      }
-    });
+  valueQuantity.addEventListener("blur", () => {
+    let addToCart = document.querySelector(".add-to-cart");
+    if (valueQuantity.value < 0) {
+      addToCart.style.opacity = "0.4";
+      addToCart.disabled = true;
+    } else {
+      addToCart.style.opacity = "1";
+      addToCart.disabled = false;
+    }
+  });
 
   // tắt bằng modal
-  document.querySelectorAll(".modal__overlay").forEach((item)=>{
-    item.addEventListener("click",()=>{
-        bookLayout.style.display = "none";
+  document.querySelectorAll(".modal__overlay").forEach((item) => {
+    item.addEventListener("click", () => {
+      bookLayout.style.display = "none";
     });
   });
 }
 
 // LOGIN, REGISTER
-document.querySelectorAll(".modal__overlay").forEach((form)=>{
-  form.addEventListener("click", () =>{
+document.querySelectorAll(".modal__overlay").forEach((form) => {
+  form.addEventListener("click", () => {
     modalRegister.style.display = "none";
     modalLogin.style.display = "none";
   });
-})
-
+});
 
 accountBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -1500,12 +1515,9 @@ function checkInputFromSignup(event) {
 
 function checkSignup(event) {
   let inputElement = event.value;
-  if (event.id === "username" && !validateUser(inputElement))
-    return false;
-  else if (event.id === "password" && inputElement.length <6)
-    return false;
-  else if (event.id === "email" && !validateEmail(inputElement))
-    return false;
+  if (event.id === "username" && !validateUser(inputElement)) return false;
+  else if (event.id === "password" && inputElement.length < 6) return false;
+  else if (event.id === "email" && !validateEmail(inputElement)) return false;
   return true;
 }
 
@@ -1528,14 +1540,17 @@ function createUser(event) {
     alert("Vui lòng nhập đủ thông tin đăng ký!");
     return false;
   }
-  if (!checkSignup(inputUsernameSignUp) || !checkSignup(inputPasswordSignup) || !checkSignup(inputEmailSignUp))
-  {
+  if (
+    !checkSignup(inputUsernameSignUp) ||
+    !checkSignup(inputPasswordSignup) ||
+    !checkSignup(inputEmailSignUp)
+  ) {
     alert("Vui lòng nhập đúng thông tin!!!");
     return false;
   }
 
   if (password != passwordAgain) {
-    alert("Vui lòng nhập lại đúng mật khẩu")
+    alert("Vui lòng nhập lại đúng mật khẩu");
     return false;
   }
   let newUser = {
@@ -1579,11 +1594,13 @@ function login(event) {
   }
 
   for (let i = 0; i < userList.length; i++) {
-    if (userLogin.value == userList[i].username &&passLogin.value == userList[i].password) 
-    {
+    if (
+      userLogin.value == userList[i].username &&
+      passLogin.value == userList[i].password
+    ) {
       localStorage.setItem("userLogin", JSON.stringify(userList[i]));
       currentCustomer = userList[i];
-      localStorage.setItem("cartCustomer",JSON.stringify(userList[i].cart));
+      localStorage.setItem("cartCustomer", JSON.stringify(userList[i].cart));
       window.location.reload();
       return true;
     }
@@ -1594,15 +1611,16 @@ function login(event) {
 
 userLogout.forEach((item) => {
   item.addEventListener("click", () => {
-    let userLogin=JSON.parse(localStorage.getItem("userLogin"));
-    let cartCurrent=JSON.parse(localStorage.getItem("cartCustomer"));
-    let userCurrent=JSON.parse(localStorage.getItem("user"));
+    let userLogin = JSON.parse(localStorage.getItem("userLogin"));
+    let cartCurrent = JSON.parse(localStorage.getItem("cartCustomer"));
+    let userCurrent = JSON.parse(localStorage.getItem("user"));
     console.log(cartCurrent);
-    for( let i=0; i < userCurrent.length;i++)
-    {
-      if ( userCurrent[i].username== userLogin.username && userCurrent[i].password == userLogin.password)
-      {
-        userCurrent[i].cart=cartCurrent;
+    for (let i = 0; i < userCurrent.length; i++) {
+      if (
+        userCurrent[i].username == userLogin.username &&
+        userCurrent[i].password == userLogin.password
+      ) {
+        userCurrent[i].cart = cartCurrent;
       }
     }
     localStorage.setItem("user", JSON.stringify(userCurrent));
@@ -1637,10 +1655,9 @@ function checklogin() {
   }
 }
 // another
-function innerIntroduce()
-{
-  let mainContent=document.querySelector(".main-content");
-  mainContent.innerHTML=`
+function innerIntroduce() {
+  let mainContent = document.querySelector(".main-content");
+  mainContent.innerHTML = `
   <div class="introduce-content">      
   <section class="introduce-section">
   <div class="introduce-container">
@@ -1699,9 +1716,9 @@ function innerIntroduce()
 </div>
 `;
 }
-function innerService(){
-  let mainContent=document.querySelector(".main-content");
-  mainContent.innerHTML=`               
+function innerService() {
+  let mainContent = document.querySelector(".main-content");
+  mainContent.innerHTML = `               
   <div class="service-content">
   <h2 class="service-tittle">Chính sách Đổi Trả</h2>
   <section class="service-section">
@@ -1748,40 +1765,40 @@ function innerService(){
           <li>Đổi trả do lỗi vận chuyển: Chúng tôi hoàn toàn chịu trách nhiệm bồi thường và đổi mới nếu có lỗi do bên vận chuyển.</li>
       </ul>
   </section>
-</div>`
+</div>`;
 }
 
-document.querySelector(".introduce-page").addEventListener("click",innerIntroduce);
-document.querySelector(".service-page").addEventListener("click",innerService);
-document.querySelector(".contact-page").addEventListener("click", ()=>{
-  document.querySelector(".footer").scrollIntoView({behavior:"smooth"});
+document
+  .querySelector(".introduce-page")
+  .addEventListener("click", innerIntroduce);
+document.querySelector(".service-page").addEventListener("click", innerService);
+document.querySelector(".contact-page").addEventListener("click", () => {
+  document.querySelector(".footer").scrollIntoView({ behavior: "smooth" });
 });
-document.querySelectorAll(".policy-info").forEach((e)=>{
-  e.addEventListener("click",innerService)
+document.querySelectorAll(".policy-info").forEach((e) => {
+  e.addEventListener("click", innerService);
 });
 // go to Top web
-document.querySelector(".goToTop").addEventListener("click",()=>{
-  document.querySelector(".header-container").scrollIntoView({behavior:"smooth"});
+document.querySelector(".goToTop").addEventListener("click", () => {
+  document
+    .querySelector(".header-container")
+    .scrollIntoView({ behavior: "smooth" });
 });
-window.onscroll = function()
-{
-  let gotoTop=document.querySelector(".goToTop");
-  if (document.documentElement.scrollTop > 900)
-      gotoTop.style.display = "block";
-  else 
-       gotoTop.style.display = "none";
-}
+window.onscroll = function () {
+  let gotoTop = document.querySelector(".goToTop");
+  if (document.documentElement.scrollTop > 900) gotoTop.style.display = "block";
+  else gotoTop.style.display = "none";
+};
 
 //cart
 // add to cart and show
 
 function addToCart(book, quantityBook) {
-  if ( !localStorage.getItem("userLogin"))
-  {
+  if (!localStorage.getItem("userLogin")) {
     alert("Vui lòng đăng nhập để thêm sản phẩm !!!!");
     let bookLayout = document.querySelector("#bookLayout");
-    bookLayout.style.display="none";
-    return ;
+    bookLayout.style.display = "none";
+    return;
   }
   let productArray = JSON.parse(localStorage.getItem("product"));
   let productArrayLength = productArray.length;
@@ -2504,10 +2521,10 @@ const manipulateBookInfo = (book) => {
   let selectRating = null;
   let inputFile = null;
   manipulateImageInput.addEventListener("change", (event) => {
-    btnManipulateImageDeleteOld.style.opacity="0.2";
-    btnManipulateImageDeleteOld.disabled=true;
-    btnManipulateImageDeleteNew.style.opacity="1";
-    btnManipulateImageDeleteNew.disabled=false;
+    btnManipulateImageDeleteOld.style.opacity = "0.2";
+    btnManipulateImageDeleteOld.disabled = true;
+    btnManipulateImageDeleteNew.style.opacity = "1";
+    btnManipulateImageDeleteNew.disabled = false;
     const selectedFile = event.target.files[0];
     if (selectedFile) {
       const reader = new FileReader();
@@ -2523,14 +2540,14 @@ const manipulateBookInfo = (book) => {
     }
   });
 
-  btnManipulateImageDeleteOld.addEventListener("click",()=>{
-    inputFile="Img/blank_img.png";
+  btnManipulateImageDeleteOld.addEventListener("click", () => {
+    inputFile = "Img/blank_img.png";
     document.querySelector(".manipulate-image_old").src = "Img/blank_img.png";
-  })
-btnManipulateImageDeleteNew.addEventListener("click",()=>{
-  inputFile= "Img/blank_img.png"
-  document.querySelector(".manipulate-image_new").src = "Img/blank_img.png";
-})
+  });
+  btnManipulateImageDeleteNew.addEventListener("click", () => {
+    inputFile = "Img/blank_img.png";
+    document.querySelector(".manipulate-image_new").src = "Img/blank_img.png";
+  });
 
   confirmManipulate.addEventListener("click", () => {
     const bookImg = inputFile || book.url;
@@ -2642,10 +2659,10 @@ const openProductManipulateDetail = (btn) => {
   `;
 
   main.insertAdjacentHTML("afterbegin", html);
-  btnManipulateImageDeleteOld=document.querySelector(".btn-image_old ");
-  btnManipulateImageDeleteNew=document.querySelector(".btn-image_new");
-  btnManipulateImageDeleteNew.style.opacity="0.2";
-  btnManipulateImageDeleteNew.disabled=true;
+  btnManipulateImageDeleteOld = document.querySelector(".btn-image_old ");
+  btnManipulateImageDeleteNew = document.querySelector(".btn-image_new");
+  btnManipulateImageDeleteNew.style.opacity = "0.2";
+  btnManipulateImageDeleteNew.disabled = true;
   containerManipulateDetail = document.querySelector(".manipulate-detail");
   toggleHidden(layout);
   return book; //Khi bat div chinh sua sach len thi return ve cuon sach de cho viec thay doi thong tin sach trong bookFile
@@ -3057,34 +3074,73 @@ const orderSortEvent = () => {
 
     if (startDate == "" && endDate != "") {
       orderListSort = orderListArray.slice().filter((ord) => {
-        const endValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(endDate)).split("/");
-        const [inputDay,inputMonth,inputYear]=endValue;
+        const endValue = new Intl.DateTimeFormat("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+          .format(new Date(endDate))
+          .split("/");
+        const [inputDay, inputMonth, inputYear] = endValue;
         const [day, month, year] = ord.dateOrder.split("/");
-        console.log(day,month,year)
-        return new Date(year,month-1,day) - new Date(inputYear,inputMonth-1,inputDay) <= 0;
+        console.log(day, month, year);
+        return (
+          new Date(year, month - 1, day) -
+            new Date(inputYear, inputMonth - 1, inputDay) <=
+          0
+        );
       });
       insertOrderData(orderListSort);
     } else if (startDate != "" && endDate == "") {
       orderListSort = orderListArray.slice().filter((ord) => {
-        const startValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(startDate)).split("/");
-        const [inputDay,inputMonth,inputYear]=startValue;
+        const startValue = new Intl.DateTimeFormat("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+          .format(new Date(startDate))
+          .split("/");
+        const [inputDay, inputMonth, inputYear] = startValue;
         const [day, month, year] = ord.dateOrder.split("/");
         // console.log(new Date(day,month-1,year) -new Date(startDate) );
-        console.log(new Date(year,month-1,day) -  new Date(inputYear,inputMonth-1,inputDay));
+        console.log(
+          new Date(year, month - 1, day) -
+            new Date(inputYear, inputMonth - 1, inputDay)
+        );
         // console.log( new Date(year, month - 1, day) - new Date(startDate) ,ord.id);
-        return new Date(year,month-1,day)- new Date(inputYear,inputMonth-1,inputDay) >= 0;
+        return (
+          new Date(year, month - 1, day) -
+            new Date(inputYear, inputMonth - 1, inputDay) >=
+          0
+        );
       });
       insertOrderData(orderListSort);
     } else if (startDate != "" && endDate != "") {
       orderListSort = orderListArray.slice().filter((ord) => {
         const [day, month, year] = ord.dateOrder.split("/");
-        const startValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(startDate)).split("/");
-        const [inputDayStart,inputMonthStart,inputYearStart]=startValue;
-        const endValue=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"},).format(new Date(endDate)).split("/");
-        const [inputDayEnd,inputMonthEnd,inputYearEnd]=endValue;
+        const startValue = new Intl.DateTimeFormat("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+          .format(new Date(startDate))
+          .split("/");
+        const [inputDayStart, inputMonthStart, inputYearStart] = startValue;
+        const endValue = new Intl.DateTimeFormat("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+          .format(new Date(endDate))
+          .split("/");
+        const [inputDayEnd, inputMonthEnd, inputYearEnd] = endValue;
         return (
-          new Date(year,month-1,day)- new Date(inputYearEnd,inputMonthEnd-1,inputDayEnd) <= 0 &&
-          new Date(year,month-1,day) - new Date(inputYearStart,inputMonthStart-1,inputDayStart) >= 0
+          new Date(year, month - 1, day) -
+            new Date(inputYearEnd, inputMonthEnd - 1, inputDayEnd) <=
+            0 &&
+          new Date(year, month - 1, day) -
+            new Date(inputYearStart, inputMonthStart - 1, inputDayStart) >=
+            0
         );
       });
       insertOrderData(orderListSort);
@@ -3196,9 +3252,6 @@ const insertUserData = () => {
   });
   btnDeleteUserList = document.querySelectorAll(".user-data_button");
 };
-
-
-
 const insertStatisticSection = () => {
   const statisticSectionHtml = `
   <section class="admin-statistic_container">
@@ -3414,3 +3467,157 @@ const addNavigationAdminEvent = () => {
 };
 
 addNavigationAdminEvent();
+
+
+const openAdvanceSearch = () => {
+  let mainContent = document.querySelector(".main-content");
+  const advanceSearchHtml = ` <div class="advance-search_container">
+  <section class="advance-search_item">
+    <div>
+    <label for="">Loại sách: </label>
+    <select name="" id=""class="search-type_select">
+      <option value="English">English</option>
+      <option value="Finance">Finance</option>
+      <option value="Chinese">Chinese</option>
+      <option value="Japanese">Japanese</option>
+      <option value="Manga">Manga</option>
+      <option value="Psychology">Psychology</option>
+    </select>
+  </div>
+  <div>
+    <label for=""> Khoảng giá: </label><input type="number" name="" id="" class="min-value_input search-value_input" /> <label for=""> - </label>
+    <input type="number" name="" id="" class="max-value_input search-value_input" />
+  </div>
+  <div>
+    <label for="">Đánh giá: </label>
+    <select name="" id="" style="text-align: center;" class="search-rating_select">
+      <option value="1">⭐ </option>
+      <option value="2">⭐⭐</option>
+      <option value="3">⭐⭐⭐</option>
+      <option value="4">⭐⭐⭐⭐</option>
+      <option value="5">⭐⭐⭐⭐⭐</option>
+    </select>
+  </div>
+  </section>
+  
+</div>
+<div class="container-book">
+          <div class="book-section_container"></div>
+          <div class="product-btn_container"></div>
+        </div>`;
+  mainContent.innerHTML = advanceSearchHtml;
+  selectAdvanceType = document.querySelector(".search-type_select");
+  selectAdvanceRating = document.querySelector(".search-rating_select");
+  inputAdvanceValueMax = document.querySelector(".max-value_input");
+  inputAdvanceValueMin = document.querySelector(".min-value_input");
+  displayPageBook();
+  displayContentBook();
+  addAdvanceSearchEvent();
+};
+const addAdvanceSearchEvent = () => {
+  let filterProductClone = filterProducts.slice();
+  let selectTypeStatus = 0;
+  let selectRatingStatus = 0;
+  let advanceType = null;
+  let advanceRating = null;
+  let advanceMax=null;
+  let advanceMin=null;
+  const checkValidRange=()=>{
+    if(advanceMax!=null && advanceMin!=null){
+      if(advanceMax<advanceMin){
+        return false;
+      }
+    }
+    return true;
+  }
+  selectAdvanceRating.addEventListener("change", () => {
+    filterProducts = filterProductClone;
+    advanceRating = selectAdvanceRating.value;
+    selectRatingStatus = 1;
+    if (selectTypeStatus != 0) {
+      filterProducts = filterProducts.filter(
+        (book) => book.type == advanceType
+      );
+    }
+    if(advanceMin!=null){
+      filterProducts = filterProducts.filter(
+        (book) => book.price >= advanceMin
+      );
+    }
+    if(advanceMax!=null){
+      filterProducts = filterProducts.filter(
+        (book) => book.price <= advanceMax
+      );
+    }
+    filterProducts = filterProducts.filter(
+      (book) => book.rating >= advanceRating
+    );
+    displayPageBook();
+    displayContentBook();
+  });
+  selectAdvanceType.addEventListener("change", () => {
+    filterProducts = filterProductClone;
+    advanceType = selectAdvanceType.value;
+    selectTypeStatus = 1;
+    if (selectRatingStatus != 0){
+      filterProducts = filterProducts.filter(
+        (book) => book.rating >= advanceRating
+      );}
+    filterProducts = filterProducts.filter((book) => book.type == advanceType);
+    displayPageBook();
+    displayContentBook();
+  });
+  inputAdvanceValueMin.addEventListener("keyup", () => {
+
+    filterProducts = filterProductClone;
+    advanceMin=inputAdvanceValueMin.value;
+    
+    if (selectTypeStatus != 0) {
+      filterProducts = filterProducts.filter(
+        (book) => book.type == advanceType
+      );
+    }
+    if (selectRatingStatus != 0){
+      filterProducts = filterProducts.filter(
+        (book) => book.rating >= advanceRating
+      );}
+    if(advanceMax!=null){
+      if(checkValidRange()==false) return;
+      filterProducts = filterProducts.filter(
+        (book) => book.price <= advanceMax
+      );
+    }
+    filterProducts = filterProducts.filter(
+      (book) => book.price >= advanceMin
+    );
+    displayPageBook();
+    displayContentBook();
+  });
+  inputAdvanceValueMax.addEventListener("keyup", () => {
+    filterProducts = filterProductClone;
+    advanceMax=inputAdvanceValueMax.value;
+    if(checkValidRange()==false) return;
+    if (selectTypeStatus != 0) {
+      filterProducts = filterProducts.filter(
+        (book) => book.type == advanceType
+      );
+    }
+    if (selectRatingStatus != 0){
+      filterProducts = filterProducts.filter(
+        (book) => book.rating >= advanceRating
+      );}
+    if(advanceMin!=null){if(checkValidRange()==false) return;
+      filterProducts = filterProducts.filter(
+        (book) => book.price >= advanceMin
+      );
+    }
+    filterProducts = filterProducts.filter(
+      (book) => book.price <= advanceMax
+    );
+    displayPageBook();
+    displayContentBook();
+  });
+
+};
+const btnAdvanceSearch = document.querySelector(".advanceSearch");
+btnAdvanceSearch.addEventListener("click", openAdvanceSearch);
